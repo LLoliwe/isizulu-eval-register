@@ -1,0 +1,17 @@
+# isiZulu / isiXhosa evaluation register and harness
+
+An open log of the data sources, evaluation harness and runs behind Pryntor's isiZulu language-model work. Everything here is small, reproducible on free compute, and labelled with what was verified and what was not.
+
+## Contents
+- `eval/eval_harness.ipynb`: MTEB-style harness for the public isiZulu news-classification task. Known issue: its MTEB call fails on current `mteb` releases (API change); the baseline in the register was produced with a manual replica of the same encoder with the model revision pinned.
+- `data_pull/data_pull.ipynb`: card-read and load checks for the public isiZulu / isiXhosa corpora, with licences.
+- `register/DATA_REGISTER.md`: data sources, counts, licences, split checks.
+- `register/RUN_REGISTER.md`: every run with model revision, data, settings, numbers and caveats, including runs that were later found invalid.
+
+## Rules these runs follow
+- A number appears only with its task, model path or revision, and date.
+- A failed load or a wrong task name is an unverified result, not a zero.
+- Baselines are labelled as baselines. Nothing here is a claim about a finished model.
+- Free compute only. Public data only. No gated-data synthesis (the Swivuriso licence forbids TTS, voice cloning and synthesis; it is not used in any listed run).
+
+Licences of the listed datasets and base models apply to anything derived from them; attribution is given in the registers.
