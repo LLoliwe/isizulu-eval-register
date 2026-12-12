@@ -27,6 +27,7 @@ That reads the dsfsi-anv NCHLT mirror through the Hugging Face datasets server a
 - `data_pull/data_pull.ipynb`: card-read and load checks for the public isiZulu / isiXhosa corpora, with licences.
 - `register/DATA_REGISTER.md`: data sources, counts, licences, split checks.
 - `register/RUN_REGISTER.md`: every run with model revision, data, settings, numbers and caveats, including runs that were later found invalid.
+- `register/CROISSANT-NOTES.md`: what the Croissant files declare, the two defects that made a valid file return nothing, and how the loader check was run.
 
 ## Rules these runs follow
 - A number appears only with its task, model path or revision, and date.
