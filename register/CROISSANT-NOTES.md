@@ -40,3 +40,14 @@ The consumer fix is one line:
     language = row['nchlt-languages/language'].decode('utf-8') if isinstance(row['nchlt-languages/language'], bytes) else row['nchlt-languages/language']
 
 Nothing in the file was changed for this. When a loader release stops mapping Text to bytes, the decode becomes a no-op rather than a break.
+
+## One quantity, one answer
+
+The two recordSets read the same transcript counts from two different files: `nchlt-languages.test_transcripts` and `.train_transcripts` come from `nchlt_split_overlap.json`, while `nchlt-splits.distinct_transcripts` comes from `nchlt_hours.json`. One edit to one source could therefore produce a file whose two recordSets disagree about the same quantity, and it would still validate, still load, and still return 33 rows.
+
+`scripts/croissant_rows.py` now checks the two files against each other before it writes anything, and exits without writing if they disagree:
+
+    the two source files disagree about the same transcript counts, so the two recordSets would contradict each other. Nothing was written.
+      zul test: hours says 2132, overlap says 2131
+
+Verified both ways: a perturbed copy of one source stops the generator and leaves the rows files untouched, and the unperturbed sources regenerate the committed rows byte for byte.

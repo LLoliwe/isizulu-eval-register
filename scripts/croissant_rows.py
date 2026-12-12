@@ -56,6 +56,24 @@ def main() -> None:
                 "shared_transcripts": o["shared_transcripts"] if split == "test" else None,
             })
 
+    # One quantity, one answer. The languages recordSet reads the transcript counts from the overlap file
+    # while the splits recordSet reads the same counts from the hours file, so a single edit to one source
+    # can leave the two recordSets disagreeing about the same quantity while the file still validates and
+    # still loads. Checked before anything is written, because a derived artefact that can contradict itself
+    # silently is worse than one that fails.
+    disagreements = []
+    for code in languages:
+        for split, field in (("test", "test_transcripts"), ("train", "train_transcripts")):
+            in_hours = hours["languages"][code][split]["distinct_transcripts"]
+            in_overlap = overlap["languages"][code][field]
+            if in_hours != in_overlap:
+                disagreements.append(f"{code} {split}: hours says {in_hours}, overlap says {in_overlap}")
+    if disagreements:
+        raise SystemExit(
+            "the two source files disagree about the same transcript counts, so the two recordSets would "
+            "contradict each other. Nothing was written.\n  " + "\n  ".join(disagreements)
+        )
+
     # Two files, each a root array: a recordSet reads a JSON file as a list of records, so a wrapper
     # object would leave the rows unreadable even though it validates.
     OUT_LANGS.write_text(json.dumps(language_rows, indent=1, ensure_ascii=False) + "\n")
