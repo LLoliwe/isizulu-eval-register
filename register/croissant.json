@@ -104,8 +104,8 @@
       "description": "Audit of which public artefact called NCHLT supports which comparison across the eleven South African languages, with the method used to count each figure.",
       "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/register/COMPARABILITY_AUDIT.md",
       "encodingFormat": "text/markdown",
-      "sha256": "19649080320d6ab7de1cedc715e988c55b265d35c28f6571c5ad817713642acd",
-      "contentSize": "13574 B"
+      "sha256": "dc7e0d2d305b12ad532a07e5e9ceccfea347f60a1ec1740bc97449512d9b72db",
+      "contentSize": "14331 B"
     },
     {
       "@type": "cr:FileObject",

@@ -36,7 +36,7 @@ Every row measured from that language's own archive. "Table 4" is the total hour
 
 Every row reproduces Table 4 within about a minute, which sits inside the rounding of the per-file durations. A language that comes back far off those totals means the extraction is wrong, not the corpus.
 
-All eleven rows were measured by one lane, from the eleven archives, on 12 December 2026. They have not yet been independently reproduced by a second person. The method is written so that they can be, and the Table 4 column is there so that a reader can see the check pass before trusting anything else in the row.
+All eleven rows were measured by one lane, from the eleven archives, on 12 December 2026. Three of them have since been independently reproduced by an outside party on 12 December 2026, working from the official SADiLaR archives without using this lane's code: it range read the ZIP central directories, extracted only the test XML members, and checked each against its stored CRC32. The three are isiZulu, 8 test speakers, 2,802 test recordings, 2,131 distinct transcripts; isiXhosa, 8, 2,770, 2,066; and siSwati, 8, 2,794, 2,459. All three match this page exactly. The remaining eight rows are still one lane only. What was reproduced is the counts in Tables 1 and 2. The split-overlap and licence findings were not reproduced, so the leak described above remains unreproduced by anyone but this lane.
 
 Every archive also states in its README that test-suite speaker identifiers are 500 to 507. All eleven test sets are therefore eight speakers.
 
@@ -91,7 +91,7 @@ The range-read method above reaches the same XMLs without pulling the audio.
 
 ## Not verified
 
-- Independent reproduction. The eleven rows come from one lane's measurement. Nobody else has run this method over these archives yet.
+- Independent reproduction. Three rows, isiZulu, isiXhosa and siSwati, have been independently reproduced by an outside party from the official archives, by range reads and CRC32 checks, without using our code, and they match this page. The other eight rows come from one lane's measurement only. The split-overlap and licence findings have not been reproduced at all, so the leak remains unreproduced.
 - Full filename-set equality between the mirror and the official XML, and stored-byte equality of the audio. Both are bounded jobs and neither is done. The mirror claim is therefore stated as consistent with a re-split, not as established.
 - Whether any individual published paper used the official 8-speaker split or a re-split. This page measures the artifacts, not the papers.
 - The mirror's isiXhosa distinct-transcript and hours figures, which its statistics endpoint does not expose.
