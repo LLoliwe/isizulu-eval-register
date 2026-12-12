@@ -36,7 +36,7 @@ Every row measured from that language's own archive. "Table 4" is the total hour
 
 Every row reproduces Table 4 within about a minute, which sits inside the rounding of the per-file durations. A language that comes back far off those totals means the extraction is wrong, not the corpus.
 
-All eleven rows were measured by one lane, from the eleven archives, on 12 December 2026. Four of them have since been independently reproduced, by two parties working separately, from the official SADiLaR archives without using this lane's code: each range read the ZIP central directories, extracted only the test XML members, and checked each against its stored CRC32. The first party reproduced isiZulu, release https://hdl.handle.net/20.500.12185/275, bitstream 5c4d5c3f-b0af-4c9a-81ed-f62601666020, member transcriptions/nchlt_zul.tst.xml, 8 test speakers, 2,802 test recordings, 2,131 distinct transcripts; isiXhosa, release https://hdl.handle.net/20.500.12185/279, bitstream 9e5423b8-1482-4e58-a588-1062bd7914e8, member nchlt_xho/transcriptions/nchlt_xho.tst.xml, 8, 2,770, 2,066; and siSwati, release https://hdl.handle.net/20.500.12185/271, bitstream 9e966e2f-42f1-41ec-8ceb-025d0d02ff45, member nchlt_ssw/transcriptions/nchlt_ssw.tst.xml, 8, 2,794, 2,459. It read revision 177365e2 of this page, which predates the eleven row version, and its counts come from its own XML reads rather than from any published row, so that reproduction is a check against the archive and not a comparison against this text. The second party, an independent QA reviewer working over the register, reproduced isiZulu, isiXhosa and Setswana from the same archives. Setswana matters most, because two findings below rest on its 1,307 distinct test transcripts, and it is no longer a single lane figure. isiZulu and isiXhosa were each reproduced twice, by both parties working separately, which is a stronger check than a fifth row would be. These handles are release citations: they identify the corpus a reader should open, and they are not verification of the bitstreams, of the train and test speaker separation, or of any figure on this page. Each handle was resolved by this lane on 12 December 2026 and lands on the item named beside it; the siSwati handle timed out when the reproducing party checked it and resolved for this lane, so a reader who finds it slow should retry rather than conclude it is dead. The remaining seven rows are still one lane only. What was reproduced is the counts in Tables 1 and 2. Neither party makes a claim about train and test speaker overlap, and the split overlap and licence findings were not reproduced at all, so the leak described below remains unreproduced by anyone but this lane.
+All eleven rows were measured by one lane, from the eleven archives, on 12 December 2026. Four of their test splits have since been independently reproduced, by two parties working separately, from the official SADiLaR archives without using this lane's code: each range read the ZIP central directories, extracted only the test XML members, and checked each against its stored CRC32. What those parties reproduced is the test split counts, speakers, recordings and distinct transcripts, for those four rows. Nothing on the training side was re-derived by either party: every training speaker count, training recording count, distinct training transcript count and training hour figure on this page remains one lane's measurement, and so does every mirror figure. The first party reproduced isiZulu, release https://hdl.handle.net/20.500.12185/275, bitstream 5c4d5c3f-b0af-4c9a-81ed-f62601666020, member transcriptions/nchlt_zul.tst.xml, 8 test speakers, 2,802 test recordings, 2,131 distinct transcripts; isiXhosa, release https://hdl.handle.net/20.500.12185/279, bitstream 9e5423b8-1482-4e58-a588-1062bd7914e8, member nchlt_xho/transcriptions/nchlt_xho.tst.xml, 8, 2,770, 2,066; and siSwati, release https://hdl.handle.net/20.500.12185/271, bitstream 9e966e2f-42f1-41ec-8ceb-025d0d02ff45, member nchlt_ssw/transcriptions/nchlt_ssw.tst.xml, 8, 2,794, 2,459. It read revision 177365e2 of this page, which predates the eleven row version, and its counts come from its own XML reads rather than from any published row, so that reproduction is a check against the archive and not a comparison against this text. The second party, an independent QA reviewer working over the register, reproduced isiZulu, isiXhosa and Setswana from the same archives. Setswana matters most, because two findings below rest on its 1,307 distinct test transcripts, and it is no longer a single lane figure. isiZulu and isiXhosa were each reproduced twice, by both parties working separately, which is a stronger check than a fifth row would be. These handles are release citations: they identify the corpus a reader should open, and they are not verification of the bitstreams, of the train and test speaker separation, or of any figure on this page. Each handle was resolved by this lane on 12 December 2026 and lands on the item named beside it; the siSwati handle timed out when the reproducing party checked it and resolved for this lane, so a reader who finds it slow should retry rather than conclude it is dead. The remaining seven rows are still one lane only. What was reproduced is the test split counts of four rows in Table 1. Everything else here, including all of Table 2, is this lane's own measurement. Neither party makes a claim about train and test speaker overlap, and the split overlap and licence findings were not reproduced at all, so the leak described below remains unreproduced by anyone but this lane.
 
 Every archive also states in its README that test-suite speaker identifiers are 500 to 507. All eleven test sets are therefore eight speakers.
 
@@ -45,7 +45,7 @@ Every archive also states in its README that test-suite speaker identifiers are 
 | Artifact | Speakers | Recordings | Distinct transcripts | Hours | Licence as declared | Comparable to |
 |---|---|---|---|---|---|---|
 | Official `zul` train, `transcriptions/nchlt_zul.trn.xml` | 202 | 41,871 | 11,686 | 52.23 | CC BY 3.0 | Baselines trained on the corpus |
-| Official `zul` test, `transcriptions/nchlt_zul.tst.xml` | 8 (500-507) | 2,802 | 2,131 | 4.02 | CC BY 3.0 | The WER/CER numbers published with the corpus in 2014 |
+| Official `zul` test, `transcriptions/nchlt_zul.tst.xml` | 8 (500-507) | 2,802 | 2,131 | 4.02 | CC BY 3.0 | The word error rate and phone accuracy the 2014 paper reports; it does not report a character error rate, so no character error rate is comparable to it |
 | Mirror `zul` train | 143 | 29,847 | 9,853 (derived) | 38.20 (derived) | CC-BY-4.0 | Nothing published |
 | Mirror `zul` validation | 33 | 6,881 | 3,759 (derived) | 8.54 (derived) | CC-BY-4.0 | Nothing published |
 | Mirror `zul` test | 34 | 7,945 | 4,791 (derived) | 9.51 (derived) | CC-BY-4.0 | Nothing published |
@@ -54,6 +54,26 @@ Every archive also states in its README that test-suite speaker identifiers are 
 | Mirror `xho` test | 6 (006, 011, 013, 018, 022, 023) | 1,833 | not measured | not measured | CC-BY-4.0 | Nothing published |
 
 "Derived" means the figure comes from the official XML restricted to that split's speakers, not from the mirror's own statistics, which do not expose distinct-text counts or total duration.
+
+## Table 5: what the mirror actually holds, per language
+
+Row counts read from the dataset's own size endpoint at the pinned revision `54a88c9a52e275e5e9d609f17ff504a3a2eb0ab6` on 12 December 2026, compared with the official recording totals in Table 1. This is the completeness check the page was missing, and it is the strongest single statement in the audit: for three of the eleven languages the mirror is not a re-split at all.
+
+| Language | Official recordings | Mirror rows, all splits | Share | What the mirror is |
+|---|---|---|---|---|
+| isiZulu | 44,673 | 44,673 | 100.0 per cent | Complete |
+| isiXhosa | 46,651 | 7,173 | 15.4 per cent | A fragment |
+| isiNdebele | 42,523 | 6,624 | 15.6 per cent | A fragment |
+| siSwati | 43,502 | 43,502 | 100.0 per cent | Complete |
+| Afrikaans | 66,133 | 66,133 | 100.0 per cent | Complete |
+| English | 77,412 | no config | 0 per cent | Absent |
+| Sepedi | 59,113 | 59,113 | 100.0 per cent | Complete |
+| Sesotho | 57,539 | 57,539 | 100.0 per cent | Complete |
+| Setswana | 58,404 | 58,404 | 100.0 per cent | Complete |
+| Tshivenda | 49,748 | 49,748 | 100.0 per cent | Complete |
+| Xitsonga | 47,829 | 47,829 | 100.0 per cent | Complete |
+
+Seven languages are complete, two are fragments holding about fifteen per cent of the corpus, and English has no config at all. The isiNdebele fragment was not on this page until this check: the page reported the isiXhosa one and missed a slightly larger one beside it, which is the argument for running a completeness check across all eleven rather than looking at the languages that happened to come up.
 
 ## Findings
 
