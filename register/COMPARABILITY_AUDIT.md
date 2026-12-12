@@ -98,7 +98,7 @@ The range-read method above reaches the same XMLs without pulling the audio.
 
 ## Sources
 
-SADiLaR item identifiers for the eleven archives. Zip bytes were read on 12 December 2026 from each item's bundle metadata through the repository API, not from the download. Xitsonga's size is still absent because the repository refused the request in bursts at that point, which is a known behaviour recorded in the method note; it is one call to fill when the repository is answering.
+SADiLaR item identifiers for the eleven archives. Zip bytes were read on 12 December 2026 from each item's bundle metadata and bitstream record through the repository API, not from the download.
 
 | Language | Item uuid | Zip bytes |
 |---|---|---|
@@ -109,7 +109,7 @@ SADiLaR item identifiers for the eleven archives. Zip bytes were read on 12 Dece
 | Setswana | c090a203-9341-4879-a77b-8dbb2851aaf9 | 5,147,538,851 |
 | Siswati | 20724a9d-5fef-4aff-8ca6-824e249697bb | 4,675,934,111 |
 | Tshivenda | 06a6df23-fd00-4c95-b696-c5d99b564e88 | 4,724,571,913 |
-| Xitsonga | 5a6587ad-3067-49ff-bf2a-05ab171f4807 | not recorded |
+| Xitsonga | 5a6587ad-3067-49ff-bf2a-05ab171f4807 | 4,748,770,206 |
 | isiNdebele | 7069f7b4-eadb-4029-b71b-5ea59f6ee825 | 4,669,151,540 |
 | isiXhosa | aef88952-9682-4b3a-a4cb-f25166729179 | 5,013,413,061 |
 | isiZulu | 49959109-d0b6-4900-9292-8493d0039206 | 4,683,189,802 |

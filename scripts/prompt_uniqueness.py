@@ -36,7 +36,7 @@ def norm(s):
 def report(label, rows):
     txt = [r.get("text", "") for r in rows]
     ex, nm = len(set(txt)), len(set(norm(t) for t in txt))
-    spk = len({r.get("speaker_id") for r in rows})
+    spk = len({r.get("speaker") for r in rows})
     pct = 100.0 * ex / max(1, len(txt))
     print(f"{label}: rows {len(txt)}, speakers {spk}, unique exact {ex} ({pct:.1f}%), unique normalised {nm}")
     return ex, nm
@@ -64,10 +64,13 @@ def main():
     ex, nm = report("every 1000th row within the first 20000", rows)
 
     print()
-    print("What this supports: duplication is substantial and grows with speaker coverage.")
-    print("What it does not support: any single precise ratio quoted without its sample.")
-    print("Exact and normalised counts agree because the corpus text was already lowercased")
-    print("and stripped of some punctuation when the prompts were generated (Barnard et al., SLTU 2014).")
+    print("What this supports: duplication is substantial on the mirror's train split, and the exact")
+    print("and normalised counts come out close to each other but not equal, which is the honest")
+    print("result: normalisation removes a small amount of duplication, not the bulk of it.")
+    print("What it does not support: any single precise ratio quoted without its sample, or any claim")
+    print("that duplication grows with speaker coverage. The speaker count printed beside each sample")
+    print("is a count of distinct values in the sampled rows, and a small sample can show one speaker")
+    print("for every row while the split holds hundreds.")
     return 0
 
 if __name__ == "__main__":

@@ -7,6 +7,14 @@ An open log of the data sources, evaluation harness and runs behind Pryntor's is
 Nothing needs installing. Every script here uses the Python standard library only, on Python 3.9 or later, and needs no account and no key.
 
 ```
+python3 scripts/nchlt_archive_counts.py --lang zul
+```
+
+That reads the official SADiLaR archive for one language by range request, without downloading the 4.7 GB file, and prints the speakers, recordings, distinct transcripts and hours for the train and test splits, with the item uuid, the bitstream id, the member path and the sha256 of the exact bytes read, plus the Table 4 check against Barnard et al., SLTU 2014. Run it for any of the eleven language codes in the script and you reproduce Table 1 of `register/COMPARABILITY_AUDIT.md`. It exits 2 rather than printing a number if the archive cannot be reached or does not reproduce its published totals.
+
+The second script samples the mirror rather than the archives:
+
+```
 python3 scripts/prompt_uniqueness.py
 ```
 

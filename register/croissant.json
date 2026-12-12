@@ -22,7 +22,16 @@
   "dateModified": "2026-12-12",
   "inLanguage": [
     "zu",
-    "xh"
+    "xh",
+    "nr",
+    "ss",
+    "af",
+    "en",
+    "nso",
+    "st",
+    "tn",
+    "ve",
+    "ts"
   ],
   "keywords": [
     "isiZulu",
@@ -84,8 +93,8 @@
       "description": "Data sources, counts, licences and split checks for the isiZulu and isiXhosa corpora used in this register.",
       "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/register/DATA_REGISTER.md",
       "encodingFormat": "text/markdown",
-      "sha256": "593f0370481b6ab203912ccd158f2c5e0f9b56c791edf24ea8159651a15a24c9",
-      "contentSize": "4732 B"
+      "sha256": "652cdb4b213a5e798334214df882fbc26b2144022fdb912d81d1b349b43c886b",
+      "contentSize": "5260 B"
     },
     {
       "@type": "cr:FileObject",
@@ -94,8 +103,8 @@
       "description": "Every run with model revision, data, settings, numbers and caveats, including runs later found invalid.",
       "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/register/RUN_REGISTER.md",
       "encodingFormat": "text/markdown",
-      "sha256": "39fdc61db3769c5850fb2830dc24f02f6701ff2e79d8e9883bff9ddeaad651a5",
-      "contentSize": "2274 B"
+      "sha256": "3adf7472cec5c971ee8f6ac241c261c5f3246e29fd02e52e8dc72ae1154ce211",
+      "contentSize": "2167 B"
     },
     {
       "@type": "cr:FileObject",
@@ -104,8 +113,8 @@
       "description": "Audit of which public artefact called NCHLT supports which comparison across the eleven South African languages, with the method used to count each figure.",
       "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/register/COMPARABILITY_AUDIT.md",
       "encodingFormat": "text/markdown",
-      "sha256": "eb095a203d0c140df79cf2ff9d9ac34c2364060be8520cf404b92ea804efe0cd",
-      "contentSize": "16399 B"
+      "sha256": "6c6618ed8705c10c12bf969452980cd54caa921876e13584ebd64a8743c24cfa",
+      "contentSize": "16208 B"
     },
     {
       "@type": "cr:FileObject",
@@ -114,8 +123,8 @@
       "description": "Script that measures prompt repetition in the NCHLT isiZulu mirror, written because a withdrawn figure had no sample or script behind it.",
       "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/scripts/prompt_uniqueness.py",
       "encodingFormat": "text/x-python",
-      "sha256": "102b3910a3dfc453d754012f0fd57b7efcc1f87bdfa20866d97a9e640e747598",
-      "contentSize": "2840 B"
+      "sha256": "26f7f07de3e419f8eb1ba0830914afc1efc17c1e48ef1e783a628d7eb69fae90",
+      "contentSize": "3188 B"
     },
     {
       "@type": "cr:FileObject",
@@ -134,8 +143,8 @@
       "description": "How to install and run what is here, and the rules these runs follow.",
       "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/README.md",
       "encodingFormat": "text/markdown",
-      "sha256": "91e08bd5c6d7887080ea01d884caab84aa3cd5d73f652646f3c14d3aec478315",
-      "contentSize": "2080 B"
+      "sha256": "6eaa8f2cbe00cf56696d29ca3eae308f9093dbb441a753f66808913e617a8f43",
+      "contentSize": "2808 B"
     },
     {
       "@type": "cr:FileObject",
@@ -166,6 +175,16 @@
       "encodingFormat": "application/x-ipynb+json",
       "sha256": "6e2cd72c6e7e3b1c9f865f1b8a5402172a6594b3b925b9f9e4410a74876129d6",
       "contentSize": "8622 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "nchlt_archive_counts.py",
+      "name": "nchlt_archive_counts.py",
+      "description": "Reproduces Table 1 from the official archive by range request, with provenance and the Table 4 check.",
+      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/scripts/nchlt_archive_counts.py",
+      "encodingFormat": "text/x-python",
+      "sha256": "899e60860079fe77e6fe93286ce6e64fb1f7f02d8d91faa93d8001aadd5ef636",
+      "contentSize": "11311 B"
     }
   ]
 }
