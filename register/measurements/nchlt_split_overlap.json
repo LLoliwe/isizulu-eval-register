@@ -1,0 +1,297 @@
+{
+ "what": "Train-to-test transcript overlap for the eleven official NCHLT archives",
+ "harness": "python3 scripts/split_overlap.py --lang <code> --json, from the repository root",
+ "method": "transcript strings compared after whitespace collapse and case folding; a match means the same sentence appears in both splits",
+ "not_measured": "duplicate audio; two speakers reading one prompt share text and not recording, so nothing here is an audio-duplicate claim",
+ "loader_check": "each language's transcript counts are compared against the published split counts before overlap is reported",
+ "self_test": "--self-test injects a normalised duplicate and requires the detector to fire",
+ "measured_on": "2026-12-12",
+ "languages": {
+  "afr": {
+   "test_transcripts": 2513,
+   "train_transcripts": 12295,
+   "shared_transcripts": 2465,
+   "test_share_pct": 98.09,
+   "test_hours_share_pct": 98.247,
+   "shared_transcripts_ge5_words": 0,
+   "test_transcripts_ge5_words": 0,
+   "buckets": {
+    "1-2 words": {
+     "test": 187,
+     "shared": 183,
+     "share_pct": 97.86
+    },
+    "3-4 words": {
+     "test": 2326,
+     "shared": 2282,
+     "share_pct": 98.11
+    },
+    "5-99 words": {
+     "test": 0,
+     "shared": 0,
+     "share_pct": 0.0
+    }
+   }
+  },
+  "eng": {
+   "test_transcripts": 2904,
+   "train_transcripts": 10020,
+   "shared_transcripts": 2861,
+   "test_share_pct": 98.519,
+   "test_hours_share_pct": 98.441,
+   "shared_transcripts_ge5_words": 103,
+   "test_transcripts_ge5_words": 109,
+   "buckets": {
+    "1-2 words": {
+     "test": 501,
+     "shared": 496,
+     "share_pct": 99.0
+    },
+    "3-4 words": {
+     "test": 2294,
+     "shared": 2262,
+     "share_pct": 98.61
+    },
+    "5-99 words": {
+     "test": 109,
+     "shared": 103,
+     "share_pct": 94.5
+    }
+   }
+  },
+  "nbl": {
+   "test_transcripts": 2922,
+   "train_transcripts": 14470,
+   "shared_transcripts": 2199,
+   "test_share_pct": 75.257,
+   "test_hours_share_pct": 72.729,
+   "shared_transcripts_ge5_words": 249,
+   "test_transcripts_ge5_words": 351,
+   "buckets": {
+    "1-2 words": {
+     "test": 72,
+     "shared": 55,
+     "share_pct": 76.39
+    },
+    "3-4 words": {
+     "test": 2499,
+     "shared": 1895,
+     "share_pct": 75.83
+    },
+    "5-99 words": {
+     "test": 351,
+     "shared": 249,
+     "share_pct": 70.94
+    }
+   }
+  },
+  "nso": {
+   "test_transcripts": 2321,
+   "train_transcripts": 17028,
+   "shared_transcripts": 2053,
+   "test_share_pct": 88.453,
+   "test_hours_share_pct": 87.029,
+   "shared_transcripts_ge5_words": 2038,
+   "test_transcripts_ge5_words": 2296,
+   "buckets": {
+    "1-2 words": {
+     "test": 1,
+     "shared": 0,
+     "share_pct": 0.0
+    },
+    "3-4 words": {
+     "test": 24,
+     "shared": 15,
+     "share_pct": 62.5
+    },
+    "5-99 words": {
+     "test": 2296,
+     "shared": 2038,
+     "share_pct": 88.76
+    }
+   }
+  },
+  "sot": {
+   "test_transcripts": 1889,
+   "train_transcripts": 13383,
+   "shared_transcripts": 1690,
+   "test_share_pct": 89.465,
+   "test_hours_share_pct": 90.819,
+   "shared_transcripts_ge5_words": 1577,
+   "test_transcripts_ge5_words": 1762,
+   "buckets": {
+    "1-2 words": {
+     "test": 46,
+     "shared": 44,
+     "share_pct": 95.65
+    },
+    "3-4 words": {
+     "test": 81,
+     "shared": 69,
+     "share_pct": 85.19
+    },
+    "5-99 words": {
+     "test": 1762,
+     "shared": 1577,
+     "share_pct": 89.5
+    }
+   }
+  },
+  "ssw": {
+   "test_transcripts": 2459,
+   "train_transcripts": 13606,
+   "shared_transcripts": 2257,
+   "test_share_pct": 91.785,
+   "test_hours_share_pct": 92.232,
+   "shared_transcripts_ge5_words": 87,
+   "test_transcripts_ge5_words": 97,
+   "buckets": {
+    "1-2 words": {
+     "test": 256,
+     "shared": 242,
+     "share_pct": 94.53
+    },
+    "3-4 words": {
+     "test": 2106,
+     "shared": 1928,
+     "share_pct": 91.55
+    },
+    "5-99 words": {
+     "test": 97,
+     "shared": 87,
+     "share_pct": 89.69
+    }
+   }
+  },
+  "tsn": {
+   "test_transcripts": 1307,
+   "train_transcripts": 15402,
+   "shared_transcripts": 851,
+   "test_share_pct": 65.111,
+   "test_hours_share_pct": 79.884,
+   "shared_transcripts_ge5_words": 765,
+   "test_transcripts_ge5_words": 1202,
+   "buckets": {
+    "1-2 words": {
+     "test": 59,
+     "shared": 51,
+     "share_pct": 86.44
+    },
+    "3-4 words": {
+     "test": 46,
+     "shared": 35,
+     "share_pct": 76.09
+    },
+    "5-99 words": {
+     "test": 1202,
+     "shared": 765,
+     "share_pct": 63.64
+    }
+   }
+  },
+  "tso": {
+   "test_transcripts": 2658,
+   "train_transcripts": 13840,
+   "shared_transcripts": 2490,
+   "test_share_pct": 93.679,
+   "test_hours_share_pct": 93.405,
+   "shared_transcripts_ge5_words": 2254,
+   "test_transcripts_ge5_words": 2387,
+   "buckets": {
+    "1-2 words": {
+     "test": 43,
+     "shared": 38,
+     "share_pct": 88.37
+    },
+    "3-4 words": {
+     "test": 228,
+     "shared": 198,
+     "share_pct": 86.84
+    },
+    "5-99 words": {
+     "test": 2387,
+     "shared": 2254,
+     "share_pct": 94.43
+    }
+   }
+  },
+  "ven": {
+   "test_transcripts": 2768,
+   "train_transcripts": 17967,
+   "shared_transcripts": 2257,
+   "test_share_pct": 81.539,
+   "test_hours_share_pct": 81.4,
+   "shared_transcripts_ge5_words": 2210,
+   "test_transcripts_ge5_words": 2703,
+   "buckets": {
+    "1-2 words": {
+     "test": 30,
+     "shared": 26,
+     "share_pct": 86.67
+    },
+    "3-4 words": {
+     "test": 35,
+     "shared": 21,
+     "share_pct": 60.0
+    },
+    "5-99 words": {
+     "test": 2703,
+     "shared": 2210,
+     "share_pct": 81.76
+    }
+   }
+  },
+  "xho": {
+   "test_transcripts": 2066,
+   "train_transcripts": 14883,
+   "shared_transcripts": 1444,
+   "test_share_pct": 69.894,
+   "test_hours_share_pct": 75.745,
+   "shared_transcripts_ge5_words": 0,
+   "test_transcripts_ge5_words": 4,
+   "buckets": {
+    "1-2 words": {
+     "test": 61,
+     "shared": 49,
+     "share_pct": 80.33
+    },
+    "3-4 words": {
+     "test": 2001,
+     "shared": 1395,
+     "share_pct": 69.72
+    },
+    "5-99 words": {
+     "test": 4,
+     "shared": 0,
+     "share_pct": 0.0
+    }
+   }
+  },
+  "zul": {
+   "test_transcripts": 2131,
+   "train_transcripts": 11686,
+   "shared_transcripts": 1754,
+   "test_share_pct": 82.309,
+   "test_hours_share_pct": 83.501,
+   "shared_transcripts_ge5_words": 0,
+   "test_transcripts_ge5_words": 9,
+   "buckets": {
+    "1-2 words": {
+     "test": 86,
+     "shared": 76,
+     "share_pct": 88.37
+    },
+    "3-4 words": {
+     "test": 2036,
+     "shared": 1678,
+     "share_pct": 82.42
+    },
+    "5-99 words": {
+     "test": 9,
+     "shared": 0,
+     "share_pct": 0.0
+    }
+   }
+  }
+ }
+}

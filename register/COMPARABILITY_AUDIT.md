@@ -75,6 +75,28 @@ Row counts read from the dataset's own size endpoint at the pinned revision `54a
 
 Seven languages are complete, two are fragments holding about fifteen per cent of the corpus, and English has no config at all. The isiNdebele fragment was not on this page until this check: the page reported the isiXhosa one and missed a slightly larger one beside it, which is the argument for running a completeness check across all eleven rather than looking at the languages that happened to come up.
 
+## Table 6: how much of each test split the training split has already read
+
+| language | test transcripts | train transcripts | in both splits | share of test | share of test hours | shared at 5+ words |
+|---|---|---|---|---|---|---|
+| isiZulu | 2131 | 11686 | 1754 | 82.3% | 83.5% | 0 of 9 |
+| isiXhosa | 2066 | 14883 | 1444 | 69.9% | 75.7% | 0 of 4 |
+| isiNdebele | 2922 | 14470 | 2199 | 75.3% | 72.7% | 249 of 351 |
+| siSwati | 2459 | 13606 | 2257 | 91.8% | 92.2% | 87 of 97 |
+| Afrikaans | 2513 | 12295 | 2465 | 98.1% | 98.2% | 0 of 0 |
+| English | 2904 | 10020 | 2861 | 98.5% | 98.4% | 103 of 109 |
+| Sepedi | 2321 | 17028 | 2053 | 88.5% | 87.0% | 2038 of 2296 |
+| Sesotho | 1889 | 13383 | 1690 | 89.5% | 90.8% | 1577 of 1762 |
+| Setswana | 1307 | 15402 | 851 | 65.1% | 79.9% | 765 of 1202 |
+| Tshivenda | 2768 | 17967 | 2257 | 81.5% | 81.4% | 2210 of 2703 |
+| Xitsonga | 2658 | 13840 | 2490 | 93.7% | 93.4% | 2254 of 2387 |
+
+Measured on 12 December 2026 by `scripts/split_overlap.py`, which reads both splits of each official archive, collapses whitespace and case, and compares the transcript strings. The measurement is published with its per-language record in `register/measurements/nchlt_split_overlap.json`. It verifies its own loader against the published split counts before reporting, and its `--self-test` injects a duplicate and requires the detector to fire, so it is a check that has been shown to fail.
+
+What it measures, and what it does not. It counts transcript strings that appear in both splits. It does not count duplicate audio: two speakers reading the same prompt produce the same text and different recordings, and this tool cannot tell those from a genuinely repeated recording, so nothing here should be read as an audio-duplicate claim. What it does establish is that between 65 and 98 per cent of each test split's distinct transcripts also occur in that language's training split. The corpora are built on a shared prompt list, so this is a property of the corpus rather than a defect in the split, but it is still the reason a word error rate on these test sets is not a measurement on unseen text: for most languages, most of the sentences have been read before, by a different speaker.
+
+Speaker disjointness does not see this, which is why the split is described as speaker-disjoint and not as clean. The last column separates the two phenomena: in isiZulu and isiXhosa almost every test utterance is three or four words long and none of the few longer ones is shared, while in Sepedi, Sesotho, Xitsonga and Tshivenda the overlap extends to the long utterances, where memorisation would matter most.
+
 ## Findings
 
 1. Equal hours are not equal evidence. The corpus is balanced to about 56 hours per language, and on that measure the eleven are near-identical: 56.24 to 56.43 hours, a spread of 0.3 per cent. On distinct transcripts they are not close. Training pools run from 10,020 to 17,967, a 79 per cent range. Test pools run from 1,307 to 2,922, a 124 per cent range, and test duplication runs from 1.0 to 2.2.
@@ -83,7 +105,7 @@ Seven languages are complete, two are fragments holding about fifteen per cent o
 
 3. Repetition is not a low-resource problem. English, the best-resourced language in the set, has the highest training duplication at 7.4 and the fewest distinct training transcripts at 10,020. The two least repetitive training sets are Tshivenda at 2.6 and isiNdebele at 2.7.
 
-4. Test-set duplication is the number nobody reports. Setswana's test set repeats each transcript 2.2 times on average, against 1.0 for Tshivenda, so a model can score well on Setswana by memorising 1,307 strings.
+4. Cross-split transcript overlap is the number nobody reports, and it is larger than duplication. Test-set duplication, the number of times a test set repeats each transcript internally, runs from 1.0 in Tshivenda to 2.2 in Setswana. The larger figure is how much of the test split also occurs in training: from 65.1 per cent of Setswana's distinct test transcripts to 98.5 per cent of English's, with a share of test hours between 72.7 and 98.4 per cent. So a model does not have to memorise a test string to have read it: for most of these languages the training split already contains the sentence, spoken by someone else. Table 6 carries the eleven rows. The two numbers answer different questions and only the second one is about unseen text.
 
 5. The official evaluation sets are small. Eight speakers in every language, between 2.24 and 4.66 hours of audio, between 1,307 and 2,922 distinct transcripts. Whatever the 56-hour corpus size suggests, a number reported against a corpus test set rests on that.
 
@@ -95,7 +117,7 @@ Seven languages are complete, two are fragments holding about fifteen per cent o
 
 9. The mirror's name, size and contents disagree. Its display name is "NCHLT Auxiliary Speech Corpus", and the auxiliary corpus is by definition the data left out of the clean release; for isiZulu its contents match the clean corpus exactly at speaker level. Its card declares a size category of 1M to 10M rows, while its own frontmatter's per-split counts sum to 440,738 rows across ten configs. There are eleven languages in the official corpus and ten configs here: English has no config in the mirror, so any cross language total on this page is over ten of the eleven.
 
-10. The isiXhosa side of the mirror is a fragment, not a corpus, and it is not even a clean re-split. It holds 23 speakers (IDs 001-023, all from the training range), 7,173 rows across the three splits, and no official test speaker at all. Its train and validation splits match the official XML exactly per speaker, but its test split holds 187 of speaker 023's 354 recordings, so one speaker is partially present and that split cannot be derived from the official XML at all. Evaluating on this config is speaker-contaminated by construction, and comparing it with the isiZulu config compares 23 speakers against 210.
+10. The isiXhosa side of the mirror is a fragment, not a corpus, and it is not even a clean re-split. It holds 23 speakers (IDs 001-023, all from the training range), 7,173 rows across the three splits, and no official test speaker at all. Its train and validation splits match the official XML exactly per speaker, but its test split holds 187 of speaker 023's 354 recordings, so one speaker is partially present and that split cannot be derived from the official XML at all. Evaluating on this config is speaker-contaminated by construction, and comparing it with the isiZulu config compares 23 speakers against 210. The official corpus has the same weakness one level down, so speaker separation is not the protection it looks like: 69.9 per cent of the official isiXhosa test transcripts already occur in the official isiXhosa training split (Table 6).
 
 11. A previously published claim in this register is withdrawn. Earlier text said that 20,000 streamed training rows contained only 1,362 unique transcripts. Measured now, the official isiZulu training set has 41,871 recordings and 11,686 distinct transcripts, and the test set 2,802 recordings and 2,131 distinct transcripts. The 20,000/1,362 figure matches neither artifact and should not be cited.
 

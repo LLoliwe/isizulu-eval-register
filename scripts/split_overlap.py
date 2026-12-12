@@ -60,7 +60,8 @@ def transcripts(xml_bytes):
             except ValueError:
                 continue
             key = normalise(text)
-            entry = out.setdefault(key, {"verbatim": text, "seconds": 0.0, "recordings": 0})
+            entry = out.setdefault(key, {"verbatim": text, "seconds": 0.0, "recordings": 0,
+                                         "words": len(key.split())})
             entry["seconds"] += seconds
             entry["recordings"] += 1
     return out
@@ -104,6 +105,24 @@ def measure(lang):
     # Verbatim is stricter than normalised, and the difference is worth seeing: two texts that differ
     # only in case or spacing are the same sentence to a reader and to a language model.
     verbatim = sum(1 for k in shared if train[k]["verbatim"] == test[k]["verbatim"])
+    # A shared "yes" is not the same finding as a shared sentence. The strata below separate them, so
+    # a reader can see whether the overlap is the corpus sharing a prompt list or the corpus sharing
+    # content, and the second one is what makes a test score meaningless.
+    long_test = {k: v for k, v in test.items() if v["words"] >= 5}
+    long_shared = [k for k in shared if test[k]["words"] >= 5]
+    long_test_seconds = sum(v["seconds"] for v in long_test.values())
+    long_shared_seconds = sum(test[k]["seconds"] for k in long_shared)
+    longest = sorted(shared, key=lambda k: -test[k]["words"])[:5]
+    # The corpus is built on a shared prompt list, and most utterances are three or four words long, so
+    # a single percentage hides whether the overlap is one-word answers or real sentences. Buckets keep
+    # that visible without another run.
+    buckets = {}
+    for low, high in ((1, 2), (3, 4), (5, 99)):
+        keys = [k for k, v in test.items() if low <= v["words"] <= high]
+        hit = [k for k in keys if k in set(shared)]
+        buckets["%d-%d words" % (low, high)] = {
+            "test": len(keys), "shared": len(hit),
+            "share_pct": round(100.0 * len(hit) / len(keys), 2) if keys else 0.0}
     return {
         "language": lang,
         "language_name": base.ARCHIVES[lang]["name"],
@@ -116,7 +135,15 @@ def measure(lang):
         "test_seconds": round(test_seconds, 1),
         "shared_test_seconds": round(shared_seconds, 1),
         "test_hours_share_pct": round(100.0 * shared_seconds / test_seconds, 3) if test_seconds else 0.0,
-        "examples": [test[k]["verbatim"] for k in shared[:5]],
+        "test_transcripts_ge5_words": len(long_test),
+        "shared_transcripts_ge5_words": len(long_shared),
+        "test_ge5_share_pct": round(100.0 * len(long_shared) / len(long_test), 3) if long_test else 0.0,
+        "test_ge5_hours_share_pct": round(100.0 * long_shared_seconds / long_test_seconds, 3) if long_test_seconds else 0.0,
+        "shared_words_median": sorted(test[k]["words"] for k in shared)[len(shared) // 2] if shared else 0,
+        "unshared_words_median": sorted(v["words"] for k, v in test.items() if k not in set(shared))[
+            len([1 for k in test if k not in set(shared)]) // 2] if len(shared) < len(test) else 0,
+        "buckets": buckets,
+        "examples_longest": [test[k]["verbatim"] for k in longest],
     }
 
 
@@ -167,9 +194,12 @@ def main(argv=None):
         try:
             rows.append(measure(lang))
             r = rows[-1]
-            print("%-4s %6d train / %6d test transcripts, %4d shared (%.2f%% of test, %.2f%% of test hours)"
+            print("%-4s %6d train / %6d test transcripts, %4d shared (%.2f%% of test, %.2f%% of test hours); "
+                  "at five words or more %d of %d shared (%.2f%%)"
                   % (lang, r["train_transcripts"], r["test_transcripts"], r["shared_transcripts"],
-                     r["test_share_pct"], r["test_hours_share_pct"]), file=sys.stderr)
+                     r["test_share_pct"], r["test_hours_share_pct"],
+                     r["shared_transcripts_ge5_words"], r["test_transcripts_ge5_words"], r["test_ge5_share_pct"]),
+                  file=sys.stderr)
         except Exception as exc:  # noqa: BLE001 - a language that cannot be read is a reported gap
             failed.append({"language": lang, "error": "%s: %s" % (type(exc).__name__, exc)})
             print("%-4s FAILED %s" % (lang, exc), file=sys.stderr)
@@ -181,12 +211,13 @@ def main(argv=None):
     if args.json:
         print(json.dumps(record, indent=1, ensure_ascii=False))
     else:
-        print("| language | train | test | shared | % of test | % of test hours |")
-        print("|---|---|---|---|---|---|")
+        print("| language | train | test | shared | % of test | % of test hours | shared at 5+ words | % of 5+ word test |")
+        print("|---|---|---|---|---|---|---|---|")
         for r in rows:
-            print("| %s | %d | %d | %d | %.2f%% | %.2f%% |"
+            print("| %s | %d | %d | %d | %.2f%% | %.2f%% | %d of %d | %.2f%% |"
                   % (r["language"], r["train_transcripts"], r["test_transcripts"],
-                     r["shared_transcripts"], r["test_share_pct"], r["test_hours_share_pct"]))
+                     r["shared_transcripts"], r["test_share_pct"], r["test_hours_share_pct"],
+                     r["shared_transcripts_ge5_words"], r["test_transcripts_ge5_words"], r["test_ge5_share_pct"]))
         for f in failed:
             print("| %s | not read | | | | |" % f["language"])
 
