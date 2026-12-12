@@ -22,3 +22,21 @@ Two record sets:
 `mlcroissant` 1.1.1, reading from the pinned URLs in the file rather than from the local working tree, returns 33 rows: 11 from `nchlt-languages` and 22 from `nchlt-splits`. Rows out equals rows in. That check is the one that counts, because it is the one that uses the same path a downstream reader would use.
 
 A validator passing is not that check. The file validated with no errors while returning nothing, twice.
+
+## Text cells come back as bytes, and that is the loader, not the dataset
+
+Read with `mlcroissant` 1.1.1, every text cell is `bytes`: `row['nchlt-languages/language']` is `b'afr'`, not `'afr'`. Numbers are typed correctly, so the file looks half-right and a consumer filtering or joining on a language code silently matches nothing.
+
+The cause is the library. Its own type table maps schema.org Text to bytes:
+
+    # mlcroissant/_src/core/data_types.py
+    DataType.TEXT: bytes,
+    DataType.URL: bytes,
+
+So this is a property of `mlcroissant` 1.1.1, not of this dataset. Three file-side variants were tried and all return bytes: the JSON rows file as it stands, the same file with `dataType` written as the full IRI `https://schema.org/Text`, and a CSV rows file with `encodingFormat: text/csv`. No `dataType` or `encodingFormat` in a Croissant file changes the cast, because the cast happens after the read.
+
+The consumer fix is one line:
+
+    language = row['nchlt-languages/language'].decode('utf-8') if isinstance(row['nchlt-languages/language'], bytes) else row['nchlt-languages/language']
+
+Nothing in the file was changed for this. When a loader release stops mapping Text to bytes, the decode becomes a no-op rather than a break.
