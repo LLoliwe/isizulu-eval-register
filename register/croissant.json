@@ -2,14 +2,113 @@
   "@context": {
     "@language": "en",
     "@vocab": "https://schema.org/",
+    "sc": "https://schema.org/",
     "cr": "http://mlcommons.org/croissant/",
-    "dct": "http://purl.org/dc/terms/",
-    "sc": "https://schema.org/"
+    "recordSet": {
+      "@id": "http://mlcommons.org/croissant/recordSet",
+      "@container": "@set"
+    },
+    "field": {
+      "@id": "http://mlcommons.org/croissant/field",
+      "@container": "@set"
+    },
+    "data": {
+      "@id": "http://mlcommons.org/croissant/data",
+      "@container": "@set"
+    },
+    "fileObject": {
+      "@id": "http://mlcommons.org/croissant/fileObject",
+      "@container": "@set"
+    },
+    "fileSet": {
+      "@id": "http://mlcommons.org/croissant/fileSet",
+      "@container": "@set"
+    },
+    "source": {
+      "@id": "http://mlcommons.org/croissant/source",
+      "@container": "@set"
+    },
+    "extract": {
+      "@id": "http://mlcommons.org/croissant/extract"
+    },
+    "jsonPath": {
+      "@id": "http://mlcommons.org/croissant/jsonPath"
+    },
+    "format": {
+      "@id": "http://mlcommons.org/croissant/format"
+    },
+    "dataType": {
+      "@id": "http://mlcommons.org/croissant/dataType"
+    },
+    "subField": {
+      "@id": "http://mlcommons.org/croissant/subField"
+    },
+    "parentField": {
+      "@id": "http://mlcommons.org/croissant/parentField"
+    },
+    "references": {
+      "@id": "http://mlcommons.org/croissant/references"
+    },
+    "isLiveDataset": {
+      "@id": "http://mlcommons.org/croissant/isLiveDataset"
+    },
+    "samplingRate": {
+      "@id": "http://mlcommons.org/croissant/samplingRate"
+    },
+    "separator": {
+      "@id": "http://mlcommons.org/croissant/separator"
+    },
+    "key": {
+      "@id": "http://mlcommons.org/croissant/key"
+    },
+    "replace": {
+      "@id": "http://mlcommons.org/croissant/replace"
+    },
+    "regex": {
+      "@id": "http://mlcommons.org/croissant/regex"
+    },
+    "transform": {
+      "@id": "http://mlcommons.org/croissant/transform"
+    },
+    "includes": {
+      "@id": "http://mlcommons.org/croissant/includes"
+    },
+    "examples": {
+      "@id": "http://mlcommons.org/croissant/examples",
+      "@container": "@set"
+    },
+    "md5": {
+      "@id": "http://mlcommons.org/croissant/md5"
+    },
+    "path": {
+      "@id": "http://mlcommons.org/croissant/path"
+    },
+    "column": {
+      "@id": "http://mlcommons.org/croissant/column"
+    },
+    "fileProperty": {
+      "@id": "http://mlcommons.org/croissant/fileProperty"
+    },
+    "equivalentProperty": {
+      "@id": "http://mlcommons.org/croissant/equivalentProperty"
+    },
+    "citeAs": {
+      "@id": "http://mlcommons.org/croissant/citeAs"
+    },
+    "conformsTo": {
+      "@id": "http://mlcommons.org/croissant/conformsTo"
+    },
+    "rai": {
+      "@id": "http://mlcommons.org/croissant/rai"
+    },
+    "repeated": {
+      "@id": "http://mlcommons.org/croissant/repeated"
+    }
   },
   "@type": "sc:Dataset",
   "name": "isizulu-eval-register",
   "conformsTo": "http://mlcommons.org/croissant/1.1",
-  "description": "Machine-readable description of the evaluation register for the eleven South African NCHLT languages: an open log of the data sources, evaluation harness and runs behind Pryntor's isiZulu language-model work. This document describes the register's own published files, with a sha256 for each. It does not describe the third-party corpora themselves, which are listed by name, URL and licence under isBasedOn. It describes the repository tree at commit 5fb4cfdcb6b40c47ae3e47079aca05e523263d7a, and every contentUrl is pinned to that commit rather than to a moving branch.",
+  "description": "Machine-readable description of the evaluation register for the eleven South African NCHLT languages: an open log of the data sources, evaluation harness and runs behind Pryntor's isiZulu language-model work. This document describes the register's own published files, with a sha256 for each. It does not describe the third-party corpora themselves, which are listed by name, URL and licence under isBasedOn. It describes the repository tree at commit 5fb4cfdcb6b40c47ae3e47079aca05e523263d7a, and every contentUrl is pinned to that commit rather than to a moving branch. Known limitation, stated plainly: the recordSets carry a data block pointing at register/measurements/croissant_rows.json and every field carries a source with a jsonPath, and mlcroissant validate reports no errors, but the mlcroissant 1.1.1 loader reports zero record sets for this document, so a consumer using that loader gets nothing and should read register/measurements/croissant_rows.json directly. The rows are real and the fields point at them; what is unproven is the loader binding.",
   "license": "https://spdx.org/licenses/MIT.html",
   "url": "https://github.com/LLoliwe/isizulu-eval-register",
   "creator": [
