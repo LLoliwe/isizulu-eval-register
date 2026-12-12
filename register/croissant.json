@@ -250,7 +250,7 @@
       "@id": "croissant_languages_rows.json",
       "name": "croissant_languages_rows.json",
       "description": "Derived file: the rows the nchlt-languages recordSet reads. A root JSON array, one object per language, generated only by scripts/croissant_rows.py from register/measurements/nchlt_hours.json at commit d912251 and register/measurements/nchlt_split_overlap.json at commit 500d6c9. Do not edit by hand; regenerate.",
-      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/cecdcb8cb55e6a6d00852f975a546b4e54af8bb9/croissant_languages_rows.json",
+      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/cecdcb8cb55e6a6d00852f975a546b4e54af8bb9/register/measurements/croissant_languages_rows.json",
       "encodingFormat": "application/json",
       "sha256": "afa2a551da3394da610d65047f6736fe62489efced6c93c15495622da4b8bf02",
       "contentSize": "2604"
@@ -260,7 +260,7 @@
       "@id": "croissant_splits_rows.json",
       "name": "croissant_splits_rows.json",
       "description": "Derived file: the rows the nchlt-splits recordSet reads. A root JSON array, one object per language and split, generated only by scripts/croissant_rows.py from register/measurements/nchlt_hours.json at commit d912251, with shared_transcripts from register/measurements/nchlt_split_overlap.json at commit 500d6c9. Do not edit by hand; regenerate.",
-      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/cecdcb8cb55e6a6d00852f975a546b4e54af8bb9/croissant_splits_rows.json",
+      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/cecdcb8cb55e6a6d00852f975a546b4e54af8bb9/register/measurements/croissant_splits_rows.json",
       "encodingFormat": "application/json",
       "sha256": "aed2ce83f8b447fbac1c3d74098eb73758f2297802ce586d1bdf9f817f3aad3e",
       "contentSize": "2895"
