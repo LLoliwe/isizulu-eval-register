@@ -1,10 +1,10 @@
 {
   "@context": {
     "@language": "en",
-    "@vocab": "http://schema.org/",
+    "@vocab": "https://schema.org/",
     "cr": "http://mlcommons.org/croissant/",
     "dct": "http://purl.org/dc/terms/",
-    "sc": "http://schema.org/"
+    "sc": "https://schema.org/"
   },
   "@type": "sc:Dataset",
   "name": "isizulu-eval-register",
@@ -87,7 +87,7 @@
   ],
   "distribution": [
     {
-      "@type": "cr:FileObject",
+      "@type": "sc:FileObject",
       "@id": "DATA_REGISTER.md",
       "name": "DATA_REGISTER.md",
       "description": "Data sources, counts, licences and split checks for the isiZulu and isiXhosa corpora used in this register.",
@@ -97,7 +97,7 @@
       "contentSize": "5260 B"
     },
     {
-      "@type": "cr:FileObject",
+      "@type": "sc:FileObject",
       "@id": "RUN_REGISTER.md",
       "name": "RUN_REGISTER.md",
       "description": "Every run with model revision, data, settings, numbers and caveats, including runs later found invalid.",
@@ -107,7 +107,7 @@
       "contentSize": "2167 B"
     },
     {
-      "@type": "cr:FileObject",
+      "@type": "sc:FileObject",
       "@id": "COMPARABILITY_AUDIT.md",
       "name": "COMPARABILITY_AUDIT.md",
       "description": "Audit of which public artefact called NCHLT supports which comparison across the eleven South African languages, with the method used to count each figure.",
@@ -117,7 +117,7 @@
       "contentSize": "19200 B"
     },
     {
-      "@type": "cr:FileObject",
+      "@type": "sc:FileObject",
       "@id": "prompt_uniqueness.py",
       "name": "prompt_uniqueness.py",
       "description": "Script that measures prompt repetition in the NCHLT isiZulu mirror, written because a withdrawn figure had no sample or script behind it.",
@@ -127,7 +127,7 @@
       "contentSize": "3188 B"
     },
     {
-      "@type": "cr:FileObject",
+      "@type": "sc:FileObject",
       "@id": "METHOD-nchlt-archive.md",
       "name": "METHOD-nchlt-archive.md",
       "description": "How the NCHLT archive counts are reproduced: the range-read of the central directory, the ZIP64 route, the prefix difference, the field order in the record, and the server's burst refusal.",
@@ -137,7 +137,7 @@
       "contentSize": "3919 B"
     },
     {
-      "@type": "cr:FileObject",
+      "@type": "sc:FileObject",
       "@id": "README.md",
       "name": "README.md",
       "description": "How to install and run what is here, and the rules these runs follow.",
@@ -147,7 +147,7 @@
       "contentSize": "3439 B"
     },
     {
-      "@type": "cr:FileObject",
+      "@type": "sc:FileObject",
       "@id": "LICENSE",
       "name": "LICENSE",
       "description": "The licence this register is published under.",
@@ -157,7 +157,7 @@
       "contentSize": "1072 B"
     },
     {
-      "@type": "cr:FileObject",
+      "@type": "sc:FileObject",
       "@id": "eval_harness.ipynb",
       "name": "eval_harness.ipynb",
       "description": "MTEB style harness for the public isiZulu news classification task, with its known issue stated.",
@@ -167,7 +167,7 @@
       "contentSize": "5481 B"
     },
     {
-      "@type": "cr:FileObject",
+      "@type": "sc:FileObject",
       "@id": "data_pull.ipynb",
       "name": "data_pull.ipynb",
       "description": "Card read and load checks for the public isiZulu and isiXhosa corpora, with licences.",
@@ -177,7 +177,7 @@
       "contentSize": "8622 B"
     },
     {
-      "@type": "cr:FileObject",
+      "@type": "sc:FileObject",
       "@id": "nchlt_archive_counts.py",
       "name": "nchlt_archive_counts.py",
       "description": "Reproduces Table 1 from the official archive by range request, with provenance and the Table 4 check.",
@@ -186,5 +186,344 @@
       "sha256": "a93d553f3f87199f99a221dff28cc6ace192e6c0bd387a51dcf889d7d2358cfd",
       "contentSize": "16458 B"
     }
-  ]
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "name": "nchlt-languages",
+      "description": "One row per NCHLT language: total recording hours, speaker count, the paper Table 4 figure, and the transcript counts and train-to-test overlap measured in this register. Every value is read from register/measurements/nchlt_hours.json and register/measurements/nchlt_split_overlap.json at the commit named in the distribution, not from the audit prose.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "name": "language",
+          "description": "NCHLT three letter language code",
+          "dataType": "sc:Text",
+          "example": [
+            "afr",
+            "eng",
+            "nbl",
+            "nso",
+            "sot",
+            "ssw",
+            "tsn",
+            "tso",
+            "ven",
+            "xho",
+            "zul"
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "name": "language_name",
+          "description": "Language name as written in the register",
+          "dataType": "sc:Text",
+          "example": [
+            "Afrikaans",
+            "English",
+            "isiNdebele",
+            "Sepedi",
+            "Sesotho",
+            "siSwati",
+            "Setswana",
+            "Xitsonga",
+            "Tshivenda",
+            "isiXhosa",
+            "isiZulu"
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "name": "hours",
+          "description": "Total recording hours summed from the archive and divided by 3600 once",
+          "dataType": "sc:Float",
+          "example": [
+            56.37,
+            56.43,
+            56.24,
+            56.33,
+            56.32,
+            56.24,
+            56.33,
+            56.27,
+            56.28,
+            56.26,
+            56.25
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "name": "speakers",
+          "description": "Distinct speakers in the archive",
+          "dataType": "sc:Integer",
+          "example": [
+            210,
+            210,
+            148,
+            210,
+            210,
+            197,
+            210,
+            198,
+            208,
+            209,
+            210
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "name": "paper_hours",
+          "description": "The paper's own Table 4 hours converted from hh:mm",
+          "dataType": "sc:Float",
+          "example": [
+            56.3667,
+            56.4167,
+            56.2333,
+            56.3167,
+            56.3167,
+            56.2333,
+            56.3167,
+            56.2667,
+            56.2667,
+            56.25,
+            56.2333
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "name": "test_transcripts",
+          "description": "Distinct transcripts in the test split",
+          "dataType": "sc:Integer",
+          "example": [
+            2513,
+            2904,
+            2922,
+            2321,
+            1889,
+            2459,
+            1307,
+            2658,
+            2768,
+            2066,
+            2131
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "name": "train_transcripts",
+          "description": "Distinct transcripts in the train split",
+          "dataType": "sc:Integer",
+          "example": [
+            12295,
+            10020,
+            14470,
+            17028,
+            13383,
+            13606,
+            15402,
+            13840,
+            17967,
+            14883,
+            11686
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "name": "shared_transcripts",
+          "description": "Transcripts that appear in both splits after whitespace collapse and case folding",
+          "dataType": "sc:Integer",
+          "example": [
+            2465,
+            2861,
+            2199,
+            2053,
+            1690,
+            2257,
+            851,
+            2490,
+            2257,
+            1444,
+            1754
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "name": "test_share_pct",
+          "description": "Percentage of test transcripts that also appear in train",
+          "dataType": "sc:Float",
+          "example": [
+            98.09,
+            98.519,
+            75.257,
+            88.453,
+            89.465,
+            91.785,
+            65.111,
+            93.679,
+            81.539,
+            69.894,
+            82.309
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "name": "nchlt-splits",
+      "description": "One row per language and split: recordings and distinct transcripts in that split, and for the test row the number of transcripts that also appear in train. Counts are read from register/measurements/nchlt_hours.json.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "name": "language",
+          "description": "NCHLT three letter language code",
+          "dataType": "sc:Text",
+          "example": [
+            "afr",
+            "afr",
+            "eng",
+            "eng",
+            "nbl",
+            "nbl",
+            "nso",
+            "nso",
+            "sot",
+            "sot",
+            "ssw",
+            "ssw",
+            "tsn",
+            "tsn",
+            "tso",
+            "tso",
+            "ven",
+            "ven",
+            "xho",
+            "xho",
+            "zul",
+            "zul"
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "name": "split",
+          "description": "train or test",
+          "dataType": "sc:Text",
+          "example": [
+            "train",
+            "test",
+            "train",
+            "test",
+            "train",
+            "test",
+            "train",
+            "test",
+            "train",
+            "test",
+            "train",
+            "test",
+            "train",
+            "test",
+            "train",
+            "test",
+            "train",
+            "test",
+            "train",
+            "test",
+            "train",
+            "test"
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "name": "recordings",
+          "description": "Recording files in this split",
+          "dataType": "sc:Integer",
+          "example": [
+            63131,
+            3002,
+            74180,
+            3232,
+            39415,
+            3108,
+            56284,
+            2829,
+            54817,
+            2722,
+            40708,
+            2794,
+            55515,
+            2889,
+            44924,
+            2905,
+            46943,
+            2805,
+            43881,
+            2770,
+            41871,
+            2802
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "name": "distinct_transcripts",
+          "description": "Distinct transcripts in this split",
+          "dataType": "sc:Integer",
+          "example": [
+            12295,
+            2513,
+            10020,
+            2904,
+            14470,
+            2922,
+            17028,
+            2321,
+            13383,
+            1889,
+            13606,
+            2459,
+            15402,
+            1307,
+            13840,
+            2658,
+            17967,
+            2768,
+            14883,
+            2066,
+            11686,
+            2131
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "name": "shared_transcripts",
+          "description": "For the test row, transcripts that also appear in train; null on the train row",
+          "dataType": "sc:Integer",
+          "example": [
+            null,
+            2465,
+            null,
+            2861,
+            null,
+            2199,
+            null,
+            2053,
+            null,
+            1690,
+            null,
+            2257,
+            null,
+            851,
+            null,
+            2490,
+            null,
+            2257,
+            null,
+            1444,
+            null,
+            1754
+          ]
+        }
+      ]
+    }
+  ],
+  "version": "1.0",
+  "citation": "Loliwe, Lebohang. isizulu-eval-register: evaluation register for eleven South African NCHLT languages. GitHub, 2026. https://github.com/LLoliwe/isizulu-eval-register"
 }
