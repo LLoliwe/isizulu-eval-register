@@ -82,7 +82,7 @@
       "@id": "DATA_REGISTER.md",
       "name": "DATA_REGISTER.md",
       "description": "Data sources, counts, licences and split checks for the isiZulu and isiXhosa corpora used in this register.",
-      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/44dd21efef39bd98617742f8d63332920d2bf7d3/register/DATA_REGISTER.md",
+      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/register/DATA_REGISTER.md",
       "encodingFormat": "text/markdown",
       "sha256": "593f0370481b6ab203912ccd158f2c5e0f9b56c791edf24ea8159651a15a24c9",
       "contentSize": "4732 B"
@@ -92,7 +92,7 @@
       "@id": "RUN_REGISTER.md",
       "name": "RUN_REGISTER.md",
       "description": "Every run with model revision, data, settings, numbers and caveats, including runs later found invalid.",
-      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/44dd21efef39bd98617742f8d63332920d2bf7d3/register/RUN_REGISTER.md",
+      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/register/RUN_REGISTER.md",
       "encodingFormat": "text/markdown",
       "sha256": "39fdc61db3769c5850fb2830dc24f02f6701ff2e79d8e9883bff9ddeaad651a5",
       "contentSize": "2274 B"
@@ -102,20 +102,30 @@
       "@id": "COMPARABILITY_AUDIT.md",
       "name": "COMPARABILITY_AUDIT.md",
       "description": "Audit of which public artefact called NCHLT isiZulu or isiXhosa supports which comparison, with the method used to count each figure.",
-      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/44dd21efef39bd98617742f8d63332920d2bf7d3/register/COMPARABILITY_AUDIT.md",
+      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/register/COMPARABILITY_AUDIT.md",
       "encodingFormat": "text/markdown",
-      "sha256": "3902bec514b8122668231cc5222d9e18d91502c506e53806cf928a79a9d0ebfa",
-      "contentSize": "9068 B"
+      "sha256": "29fa8712320d7be065b253c87f44eeb760ac2c06b09c13952e37bf54a92bb524",
+      "contentSize": "10707 B"
     },
     {
       "@type": "cr:FileObject",
       "@id": "prompt_uniqueness.py",
       "name": "prompt_uniqueness.py",
       "description": "Script that measures prompt repetition in the NCHLT isiZulu mirror, written because a withdrawn figure had no sample or script behind it.",
-      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/44dd21efef39bd98617742f8d63332920d2bf7d3/scripts/prompt_uniqueness.py",
+      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/scripts/prompt_uniqueness.py",
       "encodingFormat": "text/x-python",
       "sha256": "102b3910a3dfc453d754012f0fd57b7efcc1f87bdfa20866d97a9e640e747598",
       "contentSize": "2840 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "METHOD-nchlt-archive.md",
+      "name": "METHOD-nchlt-archive.md",
+      "description": "How the NCHLT archive counts are reproduced: the range-read of the central directory, the ZIP64 route, the prefix difference, the field order in the record, and the server's burst refusal.",
+      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/register/METHOD-nchlt-archive.md",
+      "encodingFormat": "text/markdown",
+      "sha256": "ff68de87ad9869519c3b94ce8a442b3f31fce06c8dcbbb436845dfaebd7855af",
+      "contentSize": "3919 B"
     }
   ]
 }
