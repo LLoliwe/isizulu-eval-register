@@ -98,7 +98,14 @@ class HttpFile(io.RawIOBase):
             req = urllib.request.Request(self.url, headers={"Range": "bytes=%d-%d" % (start, end)})
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as r:
-                    return r.read()
+                    # A server that ignores Range answers 200 with the whole file. Reading that as the
+                    # requested slice would corrupt every count downstream, so it is a failure.
+                    if r.status != 206:
+                        raise Unavailable("range request answered %d, not 206: the server did not honour Range" % r.status)
+                    body = r.read()
+                    if len(body) != end - start + 1:
+                        raise Unavailable("range request for %d-%d returned %d bytes" % (start, end, len(body)))
+                    return body
             except (urllib.error.URLError, OSError, ValueError) as exc:
                 last = exc
         raise Unavailable("range request failed after %d attempts: %s" % (RETRIES, last))
@@ -170,58 +177,140 @@ def fetch_members(meta):
 
 
 def parse(xml_bytes):
+    """Count one transcription XML. Seconds are summed and divided once, never per record."""
     root = ET.fromstring(xml_bytes)
-    speakers, recordings, hours, texts = set(), 0, 0.0, set()
+    speakers, recordings, seconds, texts, textless = set(), 0, 0.0, set(), 0
     for speaker in root.iter("speaker"):
         speakers.add(speaker.get("id"))
         for rec in speaker.iter("recording"):
+            recordings += 1
             orth = rec.findtext("orth")
-            if orth is None:
-                continue
-            text = orth.strip()
+            text = (orth or "").strip()
             if not text:
+                textless += 1
                 continue
             try:
-                hours += float(rec.get("duration") or 0.0) / 3600.0
+                seconds += float(rec.get("duration") or 0.0)
             except ValueError:
-                pass
-            recordings += 1
+                textless += 1
+                continue
             texts.add(text)
-    return {"speakers": len(speakers), "recordings": recordings,
-            "distinct_transcripts": len(texts), "hours": round(hours, 2)}
+    return {"speakers": sorted(x for x in speakers if x is not None), "recordings": recordings,
+            "distinct_transcripts": len(texts), "seconds": seconds,
+            "hours": round(seconds / 3600.0, 2), "recordings_without_text": textless}
+
+
+# Per split expectations, from Table 1 of register/COMPARABILITY_AUDIT.md, itself read from these
+# archives. Every one of them is a number this script must reproduce, not a number it may assume:
+# a split that comes back different is a loader fault or a different archive, and either way the
+# command must fail rather than print a figure.
+EXPECTED = {
+    "zul": {"train": (41871, 11686), "test": (2802, 2131)},
+    "xho": {"train": (43881, 14883), "test": (2770, 2066)},
+    "nbl": {"train": (39415, 14470), "test": (3108, 2922)},
+    "ssw": {"train": (40708, 13606), "test": (2794, 2459)},
+    "afr": {"train": (63131, 12295), "test": (3002, 2513)},
+    "eng": {"train": (74180, 10020), "test": (3232, 2904)},
+    "nso": {"train": (56284, 17028), "test": (2829, 2321)},
+    "sot": {"train": (54817, 13383), "test": (2722, 1889)},
+    "tsn": {"train": (55515, 15402), "test": (2889, 1307)},
+    "ven": {"train": (46943, 17967), "test": (2805, 2768)},
+    "tso": {"train": (44924, 13840), "test": (2905, 2658)},
+}
+
+
+def table4_hours(text):
+    """The paper prints hours and minutes as hh:mm; turn it into hours so the comparison is to the
+    paper's own figure rather than to a copy of our total. Reading it as mm:ss made this check fail on
+    a correct archive, which is the useful kind of failure: the check was wrong, not the corpus."""
+    hours, minutes = text.split(":")
+    return int(hours) + int(minutes) / 60.0
+
+
+def check(lang, train, test):
+    """Every way this command could succeed while proving nothing, closed. Returns a list of faults."""
+    meta = ARCHIVES[lang]
+    faults = []
+    for name, got in (("train", train), ("test", test)):
+        if got["recordings_without_text"]:
+            faults.append("%s holds %d recordings with no usable text; dropping them silently would change the counts"
+                          % (name, got["recordings_without_text"]))
+        want = EXPECTED[lang][name]
+        if (got["recordings"], got["distinct_transcripts"]) != want:
+            faults.append("%s gives %d recordings and %d distinct transcripts, the published split is %d and %d"
+                          % (name, got["recordings"], got["distinct_transcripts"], want[0], want[1]))
+    overlap = set(train["speakers"]) & set(test["speakers"])
+    if overlap:
+        faults.append("the train and test splits share %d speaker ids (%s); official splits do not overlap, so this is not the official split"
+                      % (len(overlap), ", ".join(sorted(overlap)[:6])))
+    speakers = len(set(train["speakers"]) | set(test["speakers"]))
+    seconds = train["seconds"] + test["seconds"]
+    hours = round(seconds / 3600.0, 2)          # summed in seconds, rounded once
+    paper = table4_hours(meta["table4"])
+    if speakers != meta["speakers"]:
+        faults.append("%d speakers across both splits, Table 4 says %d" % (speakers, meta["speakers"]))
+    if abs(hours - paper) > HOURS_TOLERANCE:
+        faults.append("%.2f hours summed from seconds, the paper's Table 4 figure %s is %.4f hours" % (hours, meta["table4"], paper))
+    return faults, {"speakers": speakers, "seconds": seconds, "hours": hours, "table4_hours": paper}
 
 
 def counts(lang):
     meta = ARCHIVES[lang]
     members = fetch_members(meta)
     train, test = parse(members["train"]["data"]), parse(members["test"]["data"])
-    speakers = train["speakers"] + test["speakers"]
-    hours = round(train["hours"] + test["hours"], 2)
-    speakers_ok = abs(speakers - meta["speakers"]) <= SPEAKER_TOLERANCE
-    hours_ok = abs(hours - meta["hours"]) <= HOURS_TOLERANCE
+    faults, totals = check(lang, train, test)
+    if faults:
+        raise Provenance("%s does not reproduce its published figures: %s" % (lang, "; ".join(faults)))
+    for got in (train, test):
+        got["speakers"] = len(got["speakers"])
+        got.pop("seconds", None)
     rec = {
         "language": lang, "language_name": meta["name"], "item_uuid": meta["item"],
         "bitstream_id": members["_archive"]["bitstream_id"], "zip_bytes": members["_archive"]["zip_bytes"],
         "members": {k: {kk: vv for kk, vv in members[k].items() if kk != "data"} for k in ("train", "test")},
         "train": train, "test": test,
-        "totals": {"speakers": speakers, "hours": hours},
-        "convention": CONVENTION,
-        "table4_check": {"expected_speakers": meta["speakers"], "measured_speakers": speakers,
-                         "expected_hours": meta["hours"], "measured_hours": hours,
+        "totals": {"speakers": totals["speakers"], "hours": totals["hours"]},
+        "convention": CONVENTION + "; totals are summed in seconds and rounded once",
+        "table4_check": {"expected_speakers": meta["speakers"], "measured_speakers": totals["speakers"],
+                         "expected_hours": round(totals["table4_hours"], 4), "measured_hours": totals["hours"],
                          "table4_hours": meta["table4"],
-                         "speakers_ok": speakers_ok, "hours_ok": hours_ok},
+                         "speakers_ok": totals["speakers"] == meta["speakers"],
+                         "hours_ok": abs(totals["hours"] - totals["table4_hours"]) <= HOURS_TOLERANCE},
     }
-    if not (speakers_ok and hours_ok):
-        raise Provenance("%s does not reproduce its published totals: speakers %d expected %d, hours %.2f expected %.2f"
-                         % (lang, speakers, meta["speakers"], hours, meta["hours"]))
     return rec
+
+
+def self_test():
+    """Feed the checker a wrong split and require it to fail. A check never shown to fail is decoration."""
+    good = {"speakers": ["500", "501"], "recordings": 10, "distinct_transcripts": 9, "seconds": 3600.0,
+            "hours": 1.0, "recordings_without_text": 0}
+    cases = {
+        "overlapping splits": (dict(good), dict(good, speakers=["501", "502"])),
+        "wrong recording count": (dict(good, recordings=11), dict(good)),
+        "a recording with no text": (dict(good, recordings_without_text=1), dict(good)),
+    }
+    failures = []
+    for name, (train, test) in cases.items():
+        faults, _ = check("zul", train, test)
+        if not faults:
+            failures.append(name)
+    if failures:
+        print("self test FAILED: the checker accepted %s" % ", ".join(failures), file=sys.stderr)
+        return 1
+    print("self test ok: the checker rejects %s" % ", ".join(cases))
+    return 0
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Reproduce Table 1 of the comparability audit from the official archive.")
-    ap.add_argument("--lang", required=True, choices=sorted(ARCHIVES), help="language code, for example zul")
+    ap.add_argument("--lang", choices=sorted(ARCHIVES), help="language code, for example zul")
     ap.add_argument("--json", action="store_true", help="print the whole record as JSON")
+    ap.add_argument("--self-test", action="store_true", help="feed the checker wrong splits and require it to reject them")
     args = ap.parse_args(argv)
+    if args.self_test:
+        return self_test()
+    if not args.lang:
+        ap.error("--lang is required unless --self-test is given")
     try:
         rec = counts(args.lang)
     except (Unavailable, Provenance) as exc:

@@ -143,8 +143,8 @@
       "description": "How to install and run what is here, and the rules these runs follow.",
       "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/README.md",
       "encodingFormat": "text/markdown",
-      "sha256": "6eaa8f2cbe00cf56696d29ca3eae308f9093dbb441a753f66808913e617a8f43",
-      "contentSize": "2808 B"
+      "sha256": "56e57c96f6a3921d628b32b53525b7ad8c1c877d550235ac3954aed1974b3603",
+      "contentSize": "3439 B"
     },
     {
       "@type": "cr:FileObject",
@@ -183,8 +183,8 @@
       "description": "Reproduces Table 1 from the official archive by range request, with provenance and the Table 4 check.",
       "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/scripts/nchlt_archive_counts.py",
       "encodingFormat": "text/x-python",
-      "sha256": "899e60860079fe77e6fe93286ce6e64fb1f7f02d8d91faa93d8001aadd5ef636",
-      "contentSize": "11311 B"
+      "sha256": "a93d553f3f87199f99a221dff28cc6ace192e6c0bd387a51dcf889d7d2358cfd",
+      "contentSize": "16458 B"
     }
   ]
 }

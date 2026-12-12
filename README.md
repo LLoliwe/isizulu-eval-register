@@ -12,6 +12,8 @@ python3 scripts/nchlt_archive_counts.py --lang zul
 
 That reads the official SADiLaR archive for one language by range request, without downloading the 4.7 GB file, and prints the speakers, recordings, distinct transcripts and hours for the train and test splits, with the item uuid, the bitstream id, the member path and the sha256 of the exact bytes read, plus the Table 4 check against Barnard et al., SLTU 2014. Run it for any of the eleven language codes in the script and you reproduce Table 1 of `register/COMPARABILITY_AUDIT.md`. It exits 2 rather than printing a number if the archive cannot be reached or does not reproduce its published totals.
 
+The script fails rather than reporting a number when any of these is true: the archive cannot be reached, the server answers a range request with anything other than a 206, a split comes back with a different recording or transcript count from the published one, the two splits share a speaker id, a recording carries no usable text, or the totals do not match the paper's own Table 4 figure within three minutes. Its checker has a self test: `python3 scripts/nchlt_archive_counts.py --self-test` feeds it deliberately wrong splits and requires it to reject them, because a check that has never been shown to fail proves nothing.
+
 The second script samples the mirror rather than the archives:
 
 ```
