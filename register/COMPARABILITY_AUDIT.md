@@ -1,4 +1,4 @@
-# Comparability audit: NCHLT isiZulu and isiXhosa
+# Comparability audit: the NCHLT speech corpora
 
 Measured 12 December 2026. Every number below carries the file it came from and the method used to count it, so a reader can re-derive it without trusting this page.
 
@@ -6,83 +6,115 @@ Measured 12 December 2026. Every number below carries the file it came from and 
 
 The authors of the NCHLT corpus documented in 2014 that prompt repetition inflated their recognition accuracies and that the numbers had not yet been validated on unrelated speech (Barnard, Davel, van Heerden, de Wet and Badenhorst, SLTU 2014, sections 5 and 7). This page is not a discovery about the corpus and does not claim to be.
 
-It is an audit of what each public artifact called "NCHLT isiZulu" or "NCHLT isiXhosa" can support, and whether results reported on one can be compared with results reported on another. The audit found that the most reachable download re-splits the recordings so that most of the official held-out speakers appear in its training split, which makes results reported on the two artifacts incomparable.
+It is an audit of what each public artifact called "NCHLT" can support, and whether results reported on one can be compared with results reported on another. Two findings came out of it. Within a language, the most reachable download re-splits the recordings so that most of the official held-out speakers appear in its training split. Across languages, the corpus is balanced on hours of audio and not on information, so equal-sized test sets measure very different amounts of distinct material.
 
 ## Method
 
-Official artifacts. The corpus archives are large (4.68 GB for isiZulu, 5.01 GB for isiXhosa) and the transcription files are small. Instead of downloading an archive, range-read its last 3,000,000 bytes (12,000,000 for isiXhosa, whose central directory is larger than 3 MB), parse the ZIP64 central directory records to locate the transcription entries, then range-read only those local file entries and inflate them with zlib. This works from any machine with curl and Python and takes seconds. The archive answered a few dozen requests and then refused connections for several minutes at a time, so requests are spaced; a refusal is retried, not worked around.
+Official artifacts. The archives are 4.6 to 5.0 GB each and the transcription files are under 20 MB together. Instead of downloading an archive, range-read its last 12,000,000 bytes, parse the ZIP64 central directory records to locate the transcription entries, then range-read only those local file entries and inflate them with zlib. This works from any machine with curl and Python and takes seconds per language. A companion method note records the four traps: the central directory is not always small enough for a 3 MB tail, the layout differs between languages (isiZulu at the archive root, isiXhosa and the others under their own prefix), the central directory record's last two 4-byte fields are external attributes then local header offset, and the server refuses in bursts that present as TLS resets rather than 429s.
 
-Counts, per transcription file: speakers = distinct `<speaker id="...">` elements; recordings = `<recording ...>` elements; distinct transcripts = distinct `<orth>` text values after stripping whitespace; hours = sum of the `duration` attributes divided by 3600. Duplication is recordings divided by distinct transcripts, so 3.6 means the average transcript appears 3.6 times.
+Counts, per transcription file: speakers = distinct `<speaker id="...">` elements; recordings = `<recording ...>` elements; distinct transcripts = distinct `<orth>` text values after stripping whitespace; hours = sum of the `duration` attributes divided by 3600. Duplication is recordings divided by distinct transcripts, so 2.2 means the average transcript appears 2.2 times.
 
 Mirror artifacts. Row counts and per-column statistics were read from the Hugging Face datasets-server statistics endpoint for the dataset `dsfsi-anv/multilingual-nchlt-dataset`, pinned at revision `54a88c9a52e275e5e9d609f17ff504a3a2eb0ab6`, last modified 6 January 2026.
 
-## Table 1: isiZulu
+## Table 1: the eleven official archives
+
+Every row measured from that language's own archive. "Table 4" is the total hours and speaker count printed in Barnard et al., SLTU 2014, given here as the check that the extraction worked.
+
+| Language | Train speakers | Train recordings | Train distinct | Train hours | Train dup | Test recordings | Test distinct | Test hours | Test dup | Total speakers | Total hours | Table 4 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| isiZulu | 202 | 41,871 | 11,686 | 52.23 | 3.6 | 2,802 | 2,131 | 4.02 | 1.3 | 210 | 56.25 | 56:14 |
+| isiXhosa | 201 | 43,881 | 14,883 | 53.15 | 2.9 | 2,770 | 2,066 | 3.11 | 1.3 | 209 | 56.26 | 56:15 |
+| isiNdebele | 140 | 39,415 | 14,470 | 51.58 | 2.7 | 3,108 | 2,922 | 4.66 | 1.1 | 148 | 56.24 | 56:14 |
+| siSwati | 189 | 40,708 | 13,606 | 53.00 | 3.0 | 2,794 | 2,459 | 3.24 | 1.1 | 197 | 56.24 | 56:14 |
+| Afrikaans | 202 | 63,131 | 12,295 | 53.70 | 5.1 | 3,002 | 2,513 | 2.66 | 1.2 | 210 | 56.36 | 56:22 |
+| English | 202 | 74,180 | 10,020 | 54.19 | 7.4 | 3,232 | 2,904 | 2.24 | 1.1 | 210 | 56.43 | 56:25 |
+| Sepedi | 202 | 56,284 | 17,028 | 53.41 | 3.3 | 2,829 | 2,321 | 2.92 | 1.2 | 210 | 56.33 | 56:19 |
+| Sesotho | 202 | 54,817 | 13,383 | 53.78 | 4.1 | 2,722 | 1,889 | 2.54 | 1.4 | 210 | 56.32 | 56:19 |
+| Setswana | 202 | 55,515 | 15,402 | 53.56 | 3.6 | 2,889 | 1,307 | 2.76 | 2.2 | 210 | 56.32 | 56:19 |
+| Tshivenda | 200 | 46,943 | 17,967 | 53.15 | 2.6 | 2,805 | 2,768 | 3.13 | 1.0 | 208 | 56.28 | 56:16 |
+| Xitsonga | 190 | 44,924 | 13,840 | 52.66 | 3.2 | 2,905 | 2,658 | 3.61 | 1.1 | 198 | 56.27 | 56:16 |
+
+Every row reproduces Table 4 within about a minute, which sits inside the rounding of the per-file durations. A language that comes back far off those totals means the extraction is wrong, not the corpus.
+
+All eleven rows were measured by one lane, from the eleven archives, on 12 December 2026. They have not yet been independently reproduced by a second person. The method is written so that they can be, and the Table 4 column is there so that a reader can see the check pass before trusting anything else in the row.
+
+Every archive also states in its README that test-suite speaker identifiers are 500 to 507. All eleven test sets are therefore eight speakers.
+
+## Table 2: the mirror
 
 | Artifact | Speakers | Recordings | Distinct transcripts | Hours | Licence as declared | Comparable to |
 |---|---|---|---|---|---|---|
-| Official `nchlt.speech.corpus.zul.zip`, `transcriptions/nchlt_zul.trn.xml` | 202 | 41,871 | 11,686 | 52.23 | CC BY 3.0 (`LICENSE.txt`) | Baselines trained on the corpus |
-| Official `nchlt.speech.corpus.zul.zip`, `transcriptions/nchlt_zul.tst.xml` | 8 (IDs 500-507) | 2,802 | 2,131 | 4.02 | CC BY 3.0 (`LICENSE.txt`) | The WER/CER numbers published with the corpus in 2014 |
+| Official `zul` train, `transcriptions/nchlt_zul.trn.xml` | 202 | 41,871 | 11,686 | 52.23 | CC BY 3.0 | Baselines trained on the corpus |
+| Official `zul` test, `transcriptions/nchlt_zul.tst.xml` | 8 (500-507) | 2,802 | 2,131 | 4.02 | CC BY 3.0 | The WER/CER numbers published with the corpus in 2014 |
 | Mirror `zul` train | 143 | 29,847 | 9,853 (derived) | 38.20 (derived) | CC-BY-4.0 | Nothing published |
 | Mirror `zul` validation | 33 | 6,881 | 3,759 (derived) | 8.54 (derived) | CC-BY-4.0 | Nothing published |
 | Mirror `zul` test | 34 | 7,945 | 4,791 (derived) | 9.51 (derived) | CC-BY-4.0 | Nothing published |
+| Mirror `xho` train | 14 (001-021) | 4,173 | 1,012 (derived) | 3.75 (derived) | CC-BY-4.0 | Nothing published |
+| Mirror `xho` validation | 3 (002, 003, 017) | 1,167 | 619 (derived) | 1.21 (derived) | CC-BY-4.0 | Nothing published |
+| Mirror `xho` test | 6 (006, 011, 013, 018, 022, 023) | 1,833 | not measured | not measured | CC-BY-4.0 | Nothing published |
 
 "Derived" means the figure comes from the official XML restricted to that split's speakers, not from the mirror's own statistics, which do not expose distinct-text counts or total duration.
 
-Totals: we measure 210 speakers, 44,673 recordings and 56.25 hours; Table 4 of SLTU 2014 gives 210 speakers and 56:14. The difference is under a minute and sits inside the rounding of the per-file durations, since our two splits are 52.23 and 4.02 hours.
-
-## Table 2: isiXhosa
-
-| Artifact | Speakers | Recordings | Distinct transcripts | Hours | Licence as declared | Comparable to |
-|---|---|---|---|---|---|---|
-| Official `nchlt.speech.corpus.xho.zip`, `nchlt_xho/transcriptions/nchlt_xho.trn.xml` | 201 | 43,881 | 14,883 | 53.15 | CC BY 3.0 (`nchlt_xho/LICENSE.txt`) | Baselines trained on the corpus |
-| Official `nchlt.speech.corpus.xho.zip`, `nchlt_xho/transcriptions/nchlt_xho.tst.xml` | 8 (IDs 500-507) | 2,770 | 2,066 | 3.11 | CC BY 3.0 (`nchlt_xho/LICENSE.txt`) | The WER/CER numbers published with the corpus in 2014 |
-| Mirror `xho` train | 14 (IDs 001-021) | 4,173 | not measured | not measured | CC-BY-4.0 | Nothing published |
-| Mirror `xho` validation | 3 (IDs 002, 003, 017) | 1,167 | not measured | not measured | CC-BY-4.0 | Nothing published |
-| Mirror `xho` test | 6 (IDs 006, 011, 013, 018, 022, 023) | 1,833 | not measured | not measured | CC-BY-4.0 | Nothing published |
-
-Totals: 209 speakers, 46,651 recordings, 56.26 hours, against 209 speakers and 56:15 in Table 4 of SLTU 2014. The isiXhosa archive nests its files under an `nchlt_xho/` prefix, unlike the isiZulu archive, which is worth knowing before writing a script that assumes one layout.
-
 ## Findings
 
-1. The official evaluation sets are small. isiZulu: 8 speakers, 2,802 recordings, 2,131 distinct transcripts, 4.02 hours. isiXhosa: 8 speakers, 2,770 recordings, 2,066 distinct transcripts, 3.11 hours. Both README files state that test-suite speaker identifiers are 500 to 507. Whatever the 56-hour corpus size suggests, any number reported against the corpus's own test set rests on that.
+1. Equal hours are not equal evidence. The corpus is balanced to about 56 hours per language, and on that measure the eleven are near-identical: 56.24 to 56.43 hours, a spread of 0.3 per cent. On distinct transcripts they are not close. Training pools run from 10,020 to 17,967, a 79 per cent range. Test pools run from 1,307 to 2,922, a 124 per cent range, and test duplication runs from 1.0 to 2.2.
 
-2. The mirror is consistent with a pure re-split of the same recordings, with no counter-evidence found. Three checks support that and none settles it:
-   - Per-speaker recording counts match the official XML for all 210 isiZulu speakers, zero mismatches.
-   - The first 3,200 mirror filenames pulled are all present in the official training XML, zero missing.
-   - Full filename-set equality across all 44,673 rows was not completed: the datasets-server rate-limited at 3,200 rows. That is the check that would settle it, and it is a bounded job, not a hard one.
-   - A stored-byte comparison was attempted and is not usable as evidence either way. Hashing the audio the datasets-server serves gave 20 mismatches in 20 files against the `md5sum` attributes in the XML, because that endpoint serves a converted audio stream rather than the bytes held in the parquet. Comparing stored bytes requires reading the `audio` column out of the parquet files directly.
+2. Two papers can describe the same-sized test set and measure very different things. Setswana has 2,889 test recordings and Tshivenda 2,805, within 3 per cent of each other. Their distinct-transcript pools are 1,307 and 2,768, a 112 per cent difference. A comparison that reports speakers or recordings and not distinct transcripts is comparing different things.
 
-3. The re-split leaks the official held-out speakers into training, and this does not depend on any of the above. Five of the eight official isiZulu test speakers (500, 501, 502, 503, 506) sit in the mirror's train split, speaker 504 sits in its validation split, and only 505 and 507 sit in its test split, which is 34 speakers. Anyone training on the mirror's train split has already seen five of the eight speakers the published baselines held out. Nothing on the dataset page states this. The finding rests on speaker identifiers alone.
+3. Repetition is not a low-resource problem. English, the best-resourced language in the set, has the highest training duplication at 7.4 and the fewest distinct training transcripts at 10,020. The two least repetitive training sets are Tshivenda at 2.6 and isiNdebele at 2.7.
 
-4. The licence declaration does not match the corpus. `LICENSE.txt` and `README.txt` in both archives state CC BY 3.0. The mirror declares CC-BY-4.0. Both permit commercial use with attribution, so this is a provenance defect rather than a blocker, but it is the first thing a reviewer with legal training notices.
+4. Test-set duplication is the number nobody reports. Setswana's test set repeats each transcript 2.2 times on average, against 1.0 for Tshivenda, so a model can score well on Setswana by memorising 1,307 strings.
 
-5. The mirror's name, size and contents disagree. Its display name is "NCHLT Auxiliary Speech Corpus", and the auxiliary corpus is by definition the data left out of the clean release; for isiZulu its contents match the clean corpus exactly at speaker level. Its card declares a size category of 1M to 10M rows, while the frontmatter's own per-split counts sum to 440,738 rows across all eleven languages. A user cannot tell from the page which corpus they have or how big it is.
+5. The official evaluation sets are small. Eight speakers in every language, between 2.24 and 4.66 hours of audio, between 1,307 and 2,922 distinct transcripts. Whatever the 56-hour corpus size suggests, a number reported against a corpus test set rests on that.
 
-6. The isiXhosa side of the mirror is a fragment, not a corpus. It holds 23 speakers (IDs 001-023, all from the training range), 7,173 rows across the three splits, and no official test speaker at all. Evaluating on it is speaker-contaminated by construction, and comparing it with the isiZulu config compares 23 speakers against 210.
+6. The mirror is consistent with a pure re-split of the same recordings, with no counter-evidence found. Three checks support that and none settles it: per-speaker recording counts match the official XML for all 210 isiZulu speakers with zero mismatches; the first 3,200 mirror filenames pulled are all present in the official training XML with zero missing; and full filename-set equality across all 44,673 rows was not completed because the datasets-server rate-limited at 3,200 rows. A stored-byte comparison was attempted and is not usable as evidence either way, because the datasets-server serves a converted audio stream rather than the bytes held in the parquet: 20 of 20 hashes differed from the XML's `md5sum` attributes.
 
-7. A previously published claim in this register is withdrawn. Earlier text said that 20,000 streamed training rows contained only 1,362 unique transcripts. Measured now: the official isiZulu training set has 41,871 recordings and 11,686 distinct transcripts, and the official test set has 2,802 recordings and 2,131 distinct transcripts. The 20,000/1,362 figure matches neither artifact and should not be cited.
+7. The re-split leaks the official held-out speakers into training, and this does not depend on any of the above. Five of the eight official isiZulu test speakers (500, 501, 502, 503, 506) sit in the mirror's train split, speaker 504 sits in its validation split, and only 505 and 507 sit in its test split, which is 34 speakers. Anyone training on the mirror's train split has already seen five of the eight speakers the published baselines held out. Nothing on the dataset page states this. The finding rests on speaker identifiers alone.
+
+8. The licence declaration does not match the corpus. `LICENSE.txt` and `README.txt` in the archives state CC BY 3.0. The mirror declares CC-BY-4.0. Both permit commercial use with attribution, so this is a provenance defect rather than a blocker.
+
+9. The mirror's name, size and contents disagree. Its display name is "NCHLT Auxiliary Speech Corpus", and the auxiliary corpus is by definition the data left out of the clean release; for isiZulu its contents match the clean corpus exactly at speaker level. Its card declares a size category of 1M to 10M rows, while its own frontmatter's per-split counts sum to 440,738 rows across all eleven languages.
+
+10. The isiXhosa side of the mirror is a fragment, not a corpus, and it is not even a clean re-split. It holds 23 speakers (IDs 001-023, all from the training range), 7,173 rows across the three splits, and no official test speaker at all. Its train and validation splits match the official XML exactly per speaker, but its test split holds 187 of speaker 023's 354 recordings, so one speaker is partially present and that split cannot be derived from the official XML at all. Evaluating on this config is speaker-contaminated by construction, and comparing it with the isiZulu config compares 23 speakers against 210.
+
+11. A previously published claim in this register is withdrawn. Earlier text said that 20,000 streamed training rows contained only 1,362 unique transcripts. Measured now, the official isiZulu training set has 41,871 recordings and 11,686 distinct transcripts, and the test set 2,802 recordings and 2,131 distinct transcripts. The 20,000/1,362 figure matches neither artifact and should not be cited.
 
 ## What a reader can reproduce, in about an hour
 
-1. Download `nchlt.speech.corpus.zul.zip` from the SADiLaR item "NCHLT isiZulu Speech Corpus" (public, no account, CC BY 3.0).
-2. Open `transcriptions/nchlt_zul.tst.xml`. Count `<speaker>` elements: 8, IDs 500-507. Count `<recording>` elements: 2,802. Count distinct `<orth>` values: 2,131.
-3. Open `transcriptions/nchlt_zul.trn.xml`. Count speakers: 202. Count recordings: 41,871. Count distinct `<orth>` values: 11,686. The most repeated transcript in this file appears 43 times.
-4. Read `README.txt` for the test-suite speaker convention and `LICENSE.txt` for the licence.
-5. Compare with the Hugging Face mirror's `zul` test split at the pinned revision, which reports 34 speakers and 7,945 rows, and check which of its speaker IDs fall in 500-507.
+1. Open the SADiLaR item for a language (identifiers in Sources) and download its zip. No account is needed and the licence is CC BY 3.0.
+2. Open the `.tst.xml` file in its transcriptions directory. Count `<speaker>` elements (8, IDs 500-507), `<recording>` elements, and distinct `<orth>` values. Compare with Table 1.
+3. Open the `.trn.xml` file and do the same.
+4. Read `README.txt` for the 500-507 test convention and `LICENSE.txt` for the licence.
+5. For the mirror finding, compare the mirror's `zul` test split at the pinned revision (34 speakers, 7,945 rows) against the official test speaker range, and check which of its speaker IDs fall in 500-507.
 
-If the download is unwanted, the range-read method above reaches the same XMLs without pulling the audio.
+The range-read method above reaches the same XMLs without pulling the audio.
 
 ## Not verified
 
+- Independent reproduction. The eleven rows come from one lane's measurement. Nobody else has run this method over these archives yet.
 - Full filename-set equality between the mirror and the official XML, and stored-byte equality of the audio. Both are bounded jobs and neither is done. The mirror claim is therefore stated as consistent with a re-split, not as established.
 - Whether any individual published paper used the official 8-speaker split or a re-split. This page measures the artifacts, not the papers.
-- The other nine NCHLT languages. Each is a separate archive of roughly 4.6 GB and the same server was refusing connections in bursts during the audit window. The method is identical and the audit extends one archive at a time.
+- The mirror's isiXhosa distinct-transcript and hours figures, which its statistics endpoint does not expose.
 
 ## Sources
 
+SADiLaR item identifiers for the eleven archives (each item page lists the zip and its bitstream id):
+
+| Language | Item uuid | Zip bytes |
+|---|---|---|
+| Afrikaans | 2bf723bc-7420-439e-a55d-833e10b0c776 | not recorded |
+| English | d944b028-6a86-4edf-a7d9-7f5e21544a41 | not recorded |
+| Sepedi | 711cdda3-20a9-4fa2-86f0-b5ff391e12ae | not recorded |
+| Sesotho | 2b719bf1-a1cb-4e83-a2ad-e30cf77549a2 | not recorded |
+| Setswana | c090a203-9341-4879-a77b-8dbb2851aaf9 | not recorded |
+| Siswati | 20724a9d-5fef-4aff-8ca6-824e249697bb | 4,675,934,111 |
+| Tshivenda | 06a6df23-fd00-4c95-b696-c5d99b564e88 | not recorded |
+| Xitsonga | 5a6587ad-3067-49ff-bf2a-05ab171f4807 | not recorded |
+| isiNdebele | 7069f7b4-eadb-4029-b71b-5ea59f6ee825 | 4,669,151,540 |
+| isiXhosa | aef88952-9682-4b3a-a4cb-f25166729179 | 5,013,413,061 |
+| isiZulu | 49959109-d0b6-4900-9292-8493d0039206 | 4,683,189,802 |
+
 - Barnard, Davel, van Heerden, de Wet and Badenhorst, "The NCHLT Speech Corpus of the South African languages", SLTU 2014. Section 4 describes the 8-speaker test set; Table 4 gives per-language totals; sections 5 and 7 report that repetition inflated the accuracies.
-- SADiLaR item "NCHLT isiZulu Speech Corpus", `nchlt.speech.corpus.zul.zip`, 4,683,189,802 bytes, bitstream `5c4d5c3f-b0af-4c9a-81ed-f62601666020`.
-- SADiLaR item "NCHLT isiXhosa Speech Corpus", `nchlt.speech.corpus.xho.zip`, 5,013,413,061 bytes, bitstream `9e5423b8-1482-4e58-a588-1062bd7914e8`.
 - Hugging Face dataset `dsfsi-anv/multilingual-nchlt-dataset`, revision `54a88c9a52e275e5e9d609f17ff504a3a2eb0ab6`, configs `zul` and `xho`, splits `train`, `validation`, `test`.
 
 Maintained by Pryntor. Corrections welcome as issues; a corrected number replaces this one rather than sitting beside it.

@@ -101,11 +101,11 @@
       "@type": "cr:FileObject",
       "@id": "COMPARABILITY_AUDIT.md",
       "name": "COMPARABILITY_AUDIT.md",
-      "description": "Audit of which public artefact called NCHLT isiZulu or isiXhosa supports which comparison, with the method used to count each figure.",
+      "description": "Audit of which public artefact called NCHLT supports which comparison across the eleven South African languages, with the method used to count each figure.",
       "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/register/COMPARABILITY_AUDIT.md",
       "encodingFormat": "text/markdown",
-      "sha256": "29fa8712320d7be065b253c87f44eeb760ac2c06b09c13952e37bf54a92bb524",
-      "contentSize": "10707 B"
+      "sha256": "19649080320d6ab7de1cedc715e988c55b265d35c28f6571c5ad817713642acd",
+      "contentSize": "13574 B"
     },
     {
       "@type": "cr:FileObject",
