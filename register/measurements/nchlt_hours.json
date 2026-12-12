@@ -1,0 +1,166 @@
+{
+ "what": "Hours and split sizes recomputed from the official NCHLT archives, one row per language, against Table 1 and Table 4 of register/COMPARABILITY_AUDIT.md",
+ "why": "A review model (Pyrum) reported that the audit's hours column was asserted rather than reproduced. Every figure here comes from the archive itself, not from the paper and not from an earlier copy of this table.",
+ "found_by": "Pyrum, finding 2 on the register at 29af5cc, relayed by Main at 07:58 on 12 Dec 2026",
+ "measured_on": "2026-12-12",
+ "harness": "python3 scripts/nchlt_archive_counts.py --lang <code> --json, run from the repository root against the public NCHLT archive bitstreams; totals summed in seconds and rounded once",
+ "convention": "hours are the sum of recording durations divided by 3600 once; paper_hours is the paper's own Table 4 figure converted from hh:mm, so the comparison is against the paper rather than against a copy of our own total",
+ "tolerance": "0.02 h, which is the rounding of a two-decimal hour figure",
+ "all_match": true,
+ "languages": {
+  "afr": {
+   "hours": 56.37,
+   "speakers": 210,
+   "table4": "56:22",
+   "paper_hours": 56.3667,
+   "train": {
+    "recordings": 63131,
+    "distinct_transcripts": 12295
+   },
+   "test": {
+    "recordings": 3002,
+    "distinct_transcripts": 2513
+   }
+  },
+  "eng": {
+   "hours": 56.43,
+   "speakers": 210,
+   "table4": "56:25",
+   "paper_hours": 56.4167,
+   "train": {
+    "recordings": 74180,
+    "distinct_transcripts": 10020
+   },
+   "test": {
+    "recordings": 3232,
+    "distinct_transcripts": 2904
+   }
+  },
+  "nbl": {
+   "hours": 56.24,
+   "speakers": 148,
+   "table4": "56:14",
+   "paper_hours": 56.2333,
+   "train": {
+    "recordings": 39415,
+    "distinct_transcripts": 14470
+   },
+   "test": {
+    "recordings": 3108,
+    "distinct_transcripts": 2922
+   }
+  },
+  "nso": {
+   "hours": 56.33,
+   "speakers": 210,
+   "table4": "56:19",
+   "paper_hours": 56.3167,
+   "train": {
+    "recordings": 56284,
+    "distinct_transcripts": 17028
+   },
+   "test": {
+    "recordings": 2829,
+    "distinct_transcripts": 2321
+   }
+  },
+  "sot": {
+   "hours": 56.32,
+   "speakers": 210,
+   "table4": "56:19",
+   "paper_hours": 56.3167,
+   "train": {
+    "recordings": 54817,
+    "distinct_transcripts": 13383
+   },
+   "test": {
+    "recordings": 2722,
+    "distinct_transcripts": 1889
+   }
+  },
+  "ssw": {
+   "hours": 56.24,
+   "speakers": 197,
+   "table4": "56:14",
+   "paper_hours": 56.2333,
+   "train": {
+    "recordings": 40708,
+    "distinct_transcripts": 13606
+   },
+   "test": {
+    "recordings": 2794,
+    "distinct_transcripts": 2459
+   }
+  },
+  "tsn": {
+   "hours": 56.33,
+   "speakers": 210,
+   "table4": "56:19",
+   "paper_hours": 56.3167,
+   "train": {
+    "recordings": 55515,
+    "distinct_transcripts": 15402
+   },
+   "test": {
+    "recordings": 2889,
+    "distinct_transcripts": 1307
+   }
+  },
+  "tso": {
+   "hours": 56.27,
+   "speakers": 198,
+   "table4": "56:16",
+   "paper_hours": 56.2667,
+   "train": {
+    "recordings": 44924,
+    "distinct_transcripts": 13840
+   },
+   "test": {
+    "recordings": 2905,
+    "distinct_transcripts": 2658
+   }
+  },
+  "ven": {
+   "hours": 56.28,
+   "speakers": 208,
+   "table4": "56:16",
+   "paper_hours": 56.2667,
+   "train": {
+    "recordings": 46943,
+    "distinct_transcripts": 17967
+   },
+   "test": {
+    "recordings": 2805,
+    "distinct_transcripts": 2768
+   }
+  },
+  "xho": {
+   "hours": 56.26,
+   "speakers": 209,
+   "table4": "56:15",
+   "paper_hours": 56.25,
+   "train": {
+    "recordings": 43881,
+    "distinct_transcripts": 14883
+   },
+   "test": {
+    "recordings": 2770,
+    "distinct_transcripts": 2066
+   }
+  },
+  "zul": {
+   "hours": 56.25,
+   "speakers": 210,
+   "table4": "56:14",
+   "paper_hours": 56.2333,
+   "train": {
+    "recordings": 41871,
+    "distinct_transcripts": 11686
+   },
+   "test": {
+    "recordings": 2802,
+    "distinct_transcripts": 2131
+   }
+  }
+ }
+}
