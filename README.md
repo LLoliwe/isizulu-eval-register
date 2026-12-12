@@ -2,6 +2,16 @@
 
 An open log of the data sources, evaluation harness and runs behind Pryntor's isiZulu language-model work. Everything here is small, reproducible on free compute, and labelled with what was verified and what was not.
 
+## Install and run
+
+Nothing needs installing. Every script here uses the Python standard library only, on Python 3.9 or later, and needs no account and no key.
+
+```
+python3 scripts/prompt_uniqueness.py
+```
+
+That reads the dsfsi-anv NCHLT mirror through the Hugging Face datasets server and prints the unique transcript counts and the speaker counts behind the mirror duplication figures on the comparability audit page. It needs network access and nothing else. The archive counts on that page are produced by the range read described in `register/METHOD-nchlt-archive.md`, which is a recipe rather than a shipped script.
+
 ## Contents
 - `eval/eval_harness.ipynb`: MTEB-style harness for the public isiZulu news-classification task. Known issue: its MTEB call fails on current `mteb` releases (API change); the baseline in the register was produced with a manual replica of the same encoder with the model revision pinned.
 - `data_pull/data_pull.ipynb`: card-read and load checks for the public isiZulu / isiXhosa corpora, with licences.

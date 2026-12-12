@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""Measure how much the NCHLT isiZulu mirror repeats its prompts.
+"""Measure how much the dsfsi-anv NCHLT mirror repeats its prompts.
 
-Reads rows from the Hugging Face datasets server for danielshaps/nchlt_speech_zul
-and reports unique transcripts under exact and normalised matching, with the
-speaker count for each sample. Written because a duplication figure in this
-register was published without a sample or a script behind it, and a number
-nobody can re-run is a number nobody should quote.
+Reads rows from the Hugging Face datasets server for the dataset the comparability
+audit analyses, dsfsi-anv/multilingual-nchlt-dataset, config zul, and reports the
+unique transcripts under exact and normalised matching, with the speaker count for
+each sample. It samples rows; it does not read the whole config, and it does not
+touch the official SADiLaR archives, which the audit reads separately by range
+request.
 
-    python3 duplication_check.py
+    python3 scripts/prompt_uniqueness.py
 """
 import json, re, sys, time, unicodedata, urllib.error, urllib.request
 
-DATASET = "danielshaps%2Fnchlt_speech_zul"
+DATASET = "dsfsi-anv%2Fmultilingual-nchlt-dataset"
 URL = ("https://datasets-server.huggingface.co/rows"
-       "?dataset=" + DATASET + "&config=default&split=train&offset={off}&length={n}")
+       "?dataset=" + DATASET + "&config=zul&split=train&offset={off}&length={n}")
 
 def fetch(off, n=100, tries=4):
     """One page of rows, with backoff: the datasets server rate-limits bursts."""

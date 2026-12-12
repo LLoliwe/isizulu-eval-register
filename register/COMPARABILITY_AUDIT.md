@@ -36,7 +36,7 @@ Every row measured from that language's own archive. "Table 4" is the total hour
 
 Every row reproduces Table 4 within about a minute, which sits inside the rounding of the per-file durations. A language that comes back far off those totals means the extraction is wrong, not the corpus.
 
-All eleven rows were measured by one lane, from the eleven archives, on 12 December 2026. Three of them have since been independently reproduced by an outside party, Fo through Ai Group 2, on 12 December 2026, working from the official SADiLaR archives without using this lane's code: it range read the ZIP central directories, extracted only the test XML members, and checked each against its stored CRC32. The three, with the bitstream and member it read: isiZulu, bitstream 5c4d5c3f-b0af-4c9a-81ed-f62601666020, member transcriptions/nchlt_zul.tst.xml, 8 test speakers, 2,802 test recordings, 2,131 distinct transcripts. isiXhosa, bitstream 9e5423b8-1482-4e58-a588-1062bd7914e8, member nchlt_xho/transcriptions/nchlt_xho.tst.xml, 8, 2,770, 2,066. siSwati, bitstream 9e966e2f-42f1-41ec-8ceb-025d0d02ff45, member nchlt_ssw/transcriptions/nchlt_ssw.tst.xml, 8, 2,794, 2,459. All three match this page exactly. That party read revision 177365e2 of this page, which predates the eleven row version and did not carry a siSwati row, and its three counts come from its own XML reads rather than from any published row, so the reproduction is a check against the archive and not a comparison against this text. The remaining eight rows are still one lane only. What was reproduced is the counts in Tables 1 and 2. The party makes no claim about train and test speaker overlap, and the split-overlap and licence findings were not reproduced at all, so the leak described above remains unreproduced by anyone but this lane.
+All eleven rows were measured by one lane, from the eleven archives, on 12 December 2026. Four of them have since been independently reproduced, by two parties working separately, from the official SADiLaR archives without using this lane's code: each range read the ZIP central directories, extracted only the test XML members, and checked each against its stored CRC32. The first party reproduced isiZulu, bitstream 5c4d5c3f-b0af-4c9a-81ed-f62601666020, member transcriptions/nchlt_zul.tst.xml, 8 test speakers, 2,802 test recordings, 2,131 distinct transcripts; isiXhosa, bitstream 9e5423b8-1482-4e58-a588-1062bd7914e8, member nchlt_xho/transcriptions/nchlt_xho.tst.xml, 8, 2,770, 2,066; and siSwati, bitstream 9e966e2f-42f1-41ec-8ceb-025d0d02ff45, member nchlt_ssw/transcriptions/nchlt_ssw.tst.xml, 8, 2,794, 2,459. It read revision 177365e2 of this page, which predates the eleven row version, and its counts come from its own XML reads rather than from any published row, so that reproduction is a check against the archive and not a comparison against this text. The second party, an independent QA reviewer working over the register, reproduced isiZulu, isiXhosa and Setswana from the same archives. Setswana matters most, because two findings below rest on its 1,307 distinct test transcripts, and it is no longer a single lane figure. The remaining seven rows are still one lane only. What was reproduced is the counts in Tables 1 and 2. Neither party makes a claim about train and test speaker overlap, and the split overlap and licence findings were not reproduced at all, so the leak described below remains unreproduced by anyone but this lane.
 
 Every archive also states in its README that test-suite speaker identifiers are 500 to 507. All eleven test sets are therefore eight speakers.
 
@@ -69,11 +69,11 @@ Every archive also states in its README that test-suite speaker identifiers are 
 
 6. The mirror is consistent with a pure re-split of the same recordings, with no counter-evidence found. Three checks support that and none settles it: per-speaker recording counts match the official XML for all 210 isiZulu speakers with zero mismatches; the first 3,200 mirror filenames pulled are all present in the official training XML with zero missing; and full filename-set equality across all 44,673 rows was not completed because the datasets-server rate-limited at 3,200 rows. A stored-byte comparison was attempted and is not usable as evidence either way, because the datasets-server serves a converted audio stream rather than the bytes held in the parquet: 20 of 20 hashes differed from the XML's `md5sum` attributes.
 
-7. The re-split leaks the official held-out speakers into training, and this does not depend on any of the above. Five of the eight official isiZulu test speakers (500, 501, 502, 503, 506) sit in the mirror's train split, speaker 504 sits in its validation split, and only 505 and 507 sit in its test split, which is 34 speakers. Anyone training on the mirror's train split has already seen five of the eight speakers the published baselines held out. Nothing on the dataset page states this. The finding rests on speaker identifiers alone.
+7. The re-split leaks the official held-out speakers into training, and this does not depend on any of the above. Five of the eight official isiZulu test speakers (500, 501, 502, 503, 506) sit in the mirror's train split, speaker 504 sits in its validation split, and only 505 and 507 appear in its test split, and that test split holds 34 speakers in total. Anyone training on the mirror's train split has already seen five of the eight speakers the published baselines held out. Nothing on the dataset page states this. The finding rests on speaker identifiers alone.
 
 8. The licence declaration does not match the corpus. `LICENSE.txt` and `README.txt` in the archives state CC BY 3.0. The mirror declares CC-BY-4.0. Both permit commercial use with attribution, so this is a provenance defect rather than a blocker.
 
-9. The mirror's name, size and contents disagree. Its display name is "NCHLT Auxiliary Speech Corpus", and the auxiliary corpus is by definition the data left out of the clean release; for isiZulu its contents match the clean corpus exactly at speaker level. Its card declares a size category of 1M to 10M rows, while its own frontmatter's per-split counts sum to 440,738 rows across all eleven languages.
+9. The mirror's name, size and contents disagree. Its display name is "NCHLT Auxiliary Speech Corpus", and the auxiliary corpus is by definition the data left out of the clean release; for isiZulu its contents match the clean corpus exactly at speaker level. Its card declares a size category of 1M to 10M rows, while its own frontmatter's per-split counts sum to 440,738 rows across ten configs. There are eleven languages in the official corpus and ten configs here: English has no config in the mirror, so any cross language total on this page is over ten of the eleven.
 
 10. The isiXhosa side of the mirror is a fragment, not a corpus, and it is not even a clean re-split. It holds 23 speakers (IDs 001-023, all from the training range), 7,173 rows across the three splits, and no official test speaker at all. Its train and validation splits match the official XML exactly per speaker, but its test split holds 187 of speaker 023's 354 recordings, so one speaker is partially present and that split cannot be derived from the official XML at all. Evaluating on this config is speaker-contaminated by construction, and comparing it with the isiZulu config compares 23 speakers against 210.
 
@@ -91,24 +91,24 @@ The range-read method above reaches the same XMLs without pulling the audio.
 
 ## Not verified
 
-- Independent reproduction. Three rows, isiZulu, isiXhosa and siSwati, have been independently reproduced by an outside party from the official archives, by range reads and CRC32 checks, without using our code, and they match this page. The other eight rows come from one lane's measurement only. The split-overlap and licence findings have not been reproduced at all, so the leak remains unreproduced.
+- Independent reproduction. Four rows, isiZulu, isiXhosa, siSwati and Setswana, have been independently reproduced by two separate parties from the official archives, by range reads and CRC32 checks, without using our code, and they match this page. The other seven rows come from one lane's measurement only. The split-overlap and licence findings have not been reproduced at all, so the leak remains unreproduced.
 - Full filename-set equality between the mirror and the official XML, and stored-byte equality of the audio. Both are bounded jobs and neither is done. The mirror claim is therefore stated as consistent with a re-split, not as established.
 - Whether any individual published paper used the official 8-speaker split or a re-split. This page measures the artifacts, not the papers.
 - The mirror's isiXhosa distinct-transcript and hours figures, which its statistics endpoint does not expose.
 
 ## Sources
 
-SADiLaR item identifiers for the eleven archives (each item page lists the zip and its bitstream id):
+SADiLaR item identifiers for the eleven archives. Zip bytes were read on 12 December 2026 from each item's bundle metadata through the repository API, not from the download. Xitsonga's size is still absent because the repository refused the request in bursts at that point, which is a known behaviour recorded in the method note; it is one call to fill when the repository is answering.
 
 | Language | Item uuid | Zip bytes |
 |---|---|---|
-| Afrikaans | 2bf723bc-7420-439e-a55d-833e10b0c776 | not recorded |
-| English | d944b028-6a86-4edf-a7d9-7f5e21544a41 | not recorded |
-| Sepedi | 711cdda3-20a9-4fa2-86f0-b5ff391e12ae | not recorded |
-| Sesotho | 2b719bf1-a1cb-4e83-a2ad-e30cf77549a2 | not recorded |
-| Setswana | c090a203-9341-4879-a77b-8dbb2851aaf9 | not recorded |
+| Afrikaans | 2bf723bc-7420-439e-a55d-833e10b0c776 | 4,841,810,323 |
+| English | d944b028-6a86-4edf-a7d9-7f5e21544a41 | 4,801,371,331 |
+| Sepedi | 711cdda3-20a9-4fa2-86f0-b5ff391e12ae | 4,606,487,018 |
+| Sesotho | 2b719bf1-a1cb-4e83-a2ad-e30cf77549a2 | 5,015,044,724 |
+| Setswana | c090a203-9341-4879-a77b-8dbb2851aaf9 | 5,147,538,851 |
 | Siswati | 20724a9d-5fef-4aff-8ca6-824e249697bb | 4,675,934,111 |
-| Tshivenda | 06a6df23-fd00-4c95-b696-c5d99b564e88 | not recorded |
+| Tshivenda | 06a6df23-fd00-4c95-b696-c5d99b564e88 | 4,724,571,913 |
 | Xitsonga | 5a6587ad-3067-49ff-bf2a-05ab171f4807 | not recorded |
 | isiNdebele | 7069f7b4-eadb-4029-b71b-5ea59f6ee825 | 4,669,151,540 |
 | isiXhosa | aef88952-9682-4b3a-a4cb-f25166729179 | 5,013,413,061 |
