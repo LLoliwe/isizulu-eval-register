@@ -1,0 +1,123 @@
+[
+ {
+  "language": "afr",
+  "language_name": "Afrikaans",
+  "hours": 56.37,
+  "speakers": 210,
+  "paper_hours": 56.3667,
+  "test_transcripts": 2513,
+  "train_transcripts": 12295,
+  "shared_transcripts": 2465,
+  "test_share_pct": 98.09
+ },
+ {
+  "language": "eng",
+  "language_name": "English",
+  "hours": 56.43,
+  "speakers": 210,
+  "paper_hours": 56.4167,
+  "test_transcripts": 2904,
+  "train_transcripts": 10020,
+  "shared_transcripts": 2861,
+  "test_share_pct": 98.519
+ },
+ {
+  "language": "nbl",
+  "language_name": "isiNdebele",
+  "hours": 56.24,
+  "speakers": 148,
+  "paper_hours": 56.2333,
+  "test_transcripts": 2922,
+  "train_transcripts": 14470,
+  "shared_transcripts": 2199,
+  "test_share_pct": 75.257
+ },
+ {
+  "language": "nso",
+  "language_name": "Sepedi",
+  "hours": 56.33,
+  "speakers": 210,
+  "paper_hours": 56.3167,
+  "test_transcripts": 2321,
+  "train_transcripts": 17028,
+  "shared_transcripts": 2053,
+  "test_share_pct": 88.453
+ },
+ {
+  "language": "sot",
+  "language_name": "Sesotho",
+  "hours": 56.32,
+  "speakers": 210,
+  "paper_hours": 56.3167,
+  "test_transcripts": 1889,
+  "train_transcripts": 13383,
+  "shared_transcripts": 1690,
+  "test_share_pct": 89.465
+ },
+ {
+  "language": "ssw",
+  "language_name": "siSwati",
+  "hours": 56.24,
+  "speakers": 197,
+  "paper_hours": 56.2333,
+  "test_transcripts": 2459,
+  "train_transcripts": 13606,
+  "shared_transcripts": 2257,
+  "test_share_pct": 91.785
+ },
+ {
+  "language": "tsn",
+  "language_name": "Setswana",
+  "hours": 56.33,
+  "speakers": 210,
+  "paper_hours": 56.3167,
+  "test_transcripts": 1307,
+  "train_transcripts": 15402,
+  "shared_transcripts": 851,
+  "test_share_pct": 65.111
+ },
+ {
+  "language": "tso",
+  "language_name": "Xitsonga",
+  "hours": 56.27,
+  "speakers": 198,
+  "paper_hours": 56.2667,
+  "test_transcripts": 2658,
+  "train_transcripts": 13840,
+  "shared_transcripts": 2490,
+  "test_share_pct": 93.679
+ },
+ {
+  "language": "ven",
+  "language_name": "Tshivenda",
+  "hours": 56.28,
+  "speakers": 208,
+  "paper_hours": 56.2667,
+  "test_transcripts": 2768,
+  "train_transcripts": 17967,
+  "shared_transcripts": 2257,
+  "test_share_pct": 81.539
+ },
+ {
+  "language": "xho",
+  "language_name": "isiXhosa",
+  "hours": 56.26,
+  "speakers": 209,
+  "paper_hours": 56.25,
+  "test_transcripts": 2066,
+  "train_transcripts": 14883,
+  "shared_transcripts": 1444,
+  "test_share_pct": 69.894
+ },
+ {
+  "language": "zul",
+  "language_name": "isiZulu",
+  "hours": 56.25,
+  "speakers": 210,
+  "paper_hours": 56.2333,
+  "test_transcripts": 2131,
+  "train_transcripts": 11686,
+  "shared_transcripts": 1754,
+  "test_share_pct": 82.309
+ }
+]
