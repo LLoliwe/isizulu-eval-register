@@ -1,0 +1,121 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "http://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "dct": "http://purl.org/dc/terms/",
+    "sc": "http://schema.org/"
+  },
+  "@type": "sc:Dataset",
+  "name": "isizulu-eval-register",
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "description": "Machine-readable description of the isiZulu and isiXhosa evaluation register: an open log of the data sources, evaluation harness and runs behind Pryntor's isiZulu language-model work. This document describes the register's own published files, with a sha256 for each. It does not describe the third-party corpora themselves, which are listed by name, URL and licence under isBasedOn.",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "url": "https://github.com/LLoliwe/isizulu-eval-register",
+  "creator": [
+    {
+      "@type": "Person",
+      "name": "Lebohang Loliwe"
+    }
+  ],
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-12",
+  "inLanguage": [
+    "zu",
+    "xh"
+  ],
+  "keywords": [
+    "isiZulu",
+    "isiXhosa",
+    "evaluation register",
+    "NCHLT",
+    "reproducibility",
+    "low-resource NLP"
+  ],
+  "isBasedOn": [
+    {
+      "@type": "Dataset",
+      "name": "danielshaps/nchlt_speech_zul",
+      "url": "https://huggingface.co/datasets/danielshaps/nchlt_speech_zul",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    {
+      "@type": "Dataset",
+      "name": "nwu-ctext/isizulu_ner_corpus",
+      "url": "https://huggingface.co/datasets/nwu-ctext/isizulu_ner_corpus",
+      "license": "https://creativecommons.org/licenses/by/2.5/za/"
+    },
+    {
+      "@type": "Dataset",
+      "name": "nwu-ctext/isixhosa_ner_corpus",
+      "url": "https://huggingface.co/datasets/nwu-ctext/isixhosa_ner_corpus",
+      "license": "https://creativecommons.org/licenses/by/2.5/za/"
+    },
+    {
+      "@type": "Dataset",
+      "name": "dsfsi/za-isizulu-siswati-news",
+      "url": "https://huggingface.co/datasets/dsfsi/za-isizulu-siswati-news",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "@type": "Dataset",
+      "name": "google/fleurs",
+      "url": "https://huggingface.co/datasets/google/fleurs",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "Dataset",
+      "name": "NCHLT speech corpus (SADiLAR)",
+      "url": "https://repo.sadilar.org/handle/20.500.12185/49959109-d0b6-4900-9292-8493d0039206",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    {
+      "@type": "Dataset",
+      "name": "dsfsi-anv/za-african-next-voices",
+      "url": "https://huggingface.co/datasets/dsfsi-anv/za-african-next-voices",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "DATA_REGISTER.md",
+      "name": "DATA_REGISTER.md",
+      "description": "Data sources, counts, licences and split checks for the isiZulu and isiXhosa corpora used in this register.",
+      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/44dd21efef39bd98617742f8d63332920d2bf7d3/register/DATA_REGISTER.md",
+      "encodingFormat": "text/markdown",
+      "sha256": "593f0370481b6ab203912ccd158f2c5e0f9b56c791edf24ea8159651a15a24c9",
+      "contentSize": "4732 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "RUN_REGISTER.md",
+      "name": "RUN_REGISTER.md",
+      "description": "Every run with model revision, data, settings, numbers and caveats, including runs later found invalid.",
+      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/44dd21efef39bd98617742f8d63332920d2bf7d3/register/RUN_REGISTER.md",
+      "encodingFormat": "text/markdown",
+      "sha256": "39fdc61db3769c5850fb2830dc24f02f6701ff2e79d8e9883bff9ddeaad651a5",
+      "contentSize": "2274 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "COMPARABILITY_AUDIT.md",
+      "name": "COMPARABILITY_AUDIT.md",
+      "description": "Audit of which public artefact called NCHLT isiZulu or isiXhosa supports which comparison, with the method used to count each figure.",
+      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/44dd21efef39bd98617742f8d63332920d2bf7d3/register/COMPARABILITY_AUDIT.md",
+      "encodingFormat": "text/markdown",
+      "sha256": "3902bec514b8122668231cc5222d9e18d91502c506e53806cf928a79a9d0ebfa",
+      "contentSize": "9068 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "prompt_uniqueness.py",
+      "name": "prompt_uniqueness.py",
+      "description": "Script that measures prompt repetition in the NCHLT isiZulu mirror, written because a withdrawn figure had no sample or script behind it.",
+      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/44dd21efef39bd98617742f8d63332920d2bf7d3/scripts/prompt_uniqueness.py",
+      "encodingFormat": "text/x-python",
+      "sha256": "102b3910a3dfc453d754012f0fd57b7efcc1f87bdfa20866d97a9e640e747598",
+      "contentSize": "2840 B"
+    }
+  ]
+}
