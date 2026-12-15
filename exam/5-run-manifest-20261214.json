@@ -1,0 +1,29 @@
+{
+  "run_id": "1fef3b115046",
+  "model_requested": "google/gemini-3.5-flash-lite",
+  "provider": "openai",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+  "prompt_version": "exam-prompt-v1",
+  "prompt_sha256": {
+    "mcq": "85f5fd1fc41fa90c22b6a01132f59794932e0ed13749252eec261842013aacf3",
+    "span": "ef6d561553ee4f72f1c5f710a6df3acd7fd501a02337a10807ab143bebb40d18"
+  },
+  "prompt_templates": {
+    "mcq": "Answer the multiple-choice question below about the passage. The question is in {langname}.\nPassage:\n{passage}\n\n{question}\n\nReply with exactly one capital letter: A, B, C or D. No other text.",
+    "span": "Answer the question using only the passage below.\nPassage:\n{passage}\n\nQuestion: {question}\n\nReply with the shortest exact span from the passage that answers the question, and nothing else. If the passage does not contain the answer, reply exactly: it does not say"
+  },
+  "items_path": "/workspace/tz/exam-items-remaining.jsonl",
+  "items_sha256": "0a8f76ccae26e50d2fd3fe78b75d7c6aad93252e0f244f7e0d9d9f49570f7d3b",
+  "runner_sha256": "0b393811d64d335edbdf7b34e87e656c76d959e7159153e6da812be42962a212",
+  "temperature": 0.0,
+  "max_output_tokens": 512,
+  "thinking_budget": 0,
+  "started_at_utc": "2026-12-14T13:57:37.873991+00:00",
+  "key_source": "vault login item, sandbox copy, read inside the process only, never logged",
+  "benchmarks": {
+    "en": "SQuAD v2 dev (public)",
+    "zu": "Belebele zul_Latn (public)",
+    "xh": "Belebele xho_Latn (public)"
+  },
+  "contamination_note": "Every item in this exam comes from a public benchmark: the English half is SQuAD v2 dev and the two language halves are Belebele test rows. Any score produced on this exam is a contaminated upper bound on that model's ability, not a measure of unseen ability. The model may have seen these items, their passages or their answers in training. No contamination check has been run, and nothing in this harness detects memorisation."
+}
