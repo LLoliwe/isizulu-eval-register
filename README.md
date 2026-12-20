@@ -28,7 +28,7 @@ The second script samples the mirror rather than the archives:
 python3 scripts/prompt_uniqueness.py
 ```
 
-That reads the dsfsi-anv NCHLT mirror through the Hugging Face datasets server and prints the unique transcript counts and the speaker counts behind the mirror duplication figures on the comparability audit page. It needs network access and nothing else. The archive counts on that page are produced by the range read described in `register/METHOD-nchlt-archive.md`, which is a recipe rather than a shipped script.
+That reads the dsfsi-anv NCHLT mirror through the Hugging Face datasets server and prints the unique transcript counts and the speaker counts behind the mirror duplication figures on the comparability audit page. It needs network access and nothing else. `register/METHOD-nchlt-archive.md` documents the same range read step by step for a reader who wants to do it by hand rather than run the script.
 
 ## Contents
 - `eval/eval_harness.ipynb`: MTEB-style harness for the public isiZulu news-classification task. Known issue: its MTEB call fails on current `mteb` releases (API change); the baseline in the register was produced with a manual replica of the same encoder with the model revision pinned.
