@@ -42,6 +42,8 @@ Every archive also states in its README that test-suite speaker identifiers are 
 
 ## Table 2: the mirror
 
+No script in this repository produces this table. It was read from the Hugging Face datasets-server on the date stated, and the steps to re-derive it by hand are under "What a reader can reproduce" below. Treat every figure here as a dated read of an external service, not as output of shipped code.
+
 | Artifact | Speakers | Recordings | Distinct transcripts | Hours | Licence as declared | Comparable to |
 |---|---|---|---|---|---|---|
 | Official `zul` train, `transcriptions/nchlt_zul.trn.xml` | 202 | 41,871 | 11,686 | 52.23 | CC BY 3.0 | Baselines trained on the corpus |
@@ -56,6 +58,8 @@ Every archive also states in its README that test-suite speaker identifiers are 
 "Derived" means the figure comes from the official XML restricted to that split's speakers, not from the mirror's own statistics, which do not expose distinct-text counts or total duration.
 
 ## Table 5: what the mirror actually holds, per language
+
+No script in this repository produces this table. It was read from the Hugging Face datasets-server on the date stated, and the steps to re-derive it by hand are under "What a reader can reproduce" below. Treat every figure here as a dated read of an external service, not as output of shipped code.
 
 Row counts read from the dataset's own size endpoint at the pinned revision `54a88c9a52e275e5e9d609f17ff504a3a2eb0ab6` on 12 December 2026, compared with the official recording totals in Table 1. This is the completeness check the page was missing, and it is the strongest single statement in the audit: for three of the eleven languages the mirror is not a re-split at all.
 

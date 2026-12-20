@@ -1,14 +1,16 @@
 # Data register (checked 6 Dec 2026)
 
-| Dataset | What | Size seen | Licence |
+| Dataset | What | Size seen | Licence as declared, and by whom |
 |---|---|---|---|
-| danielshaps/nchlt_speech_zul | isiZulu read speech with transcripts | train 41,871 / test 2,802 utterances | CC-BY-3.0 |
-| nwu-ctext/isizulu_ner_corpus | isiZulu NER sentences (government text) | 10,956 rows | CC-BY-2.5-ZA (card) |
-| nwu-ctext/isixhosa_ner_corpus | isiXhosa NER sentences | 6,284 rows | CC-BY-2.5-ZA (card) |
+| danielshaps/nchlt_speech_zul | isiZulu read speech with transcripts | train 41,871 / test 2,802 utterances | CC-BY-3.0 (uploader's card: declaration, rights holder not established) |
+| nwu-ctext/isizulu_ner_corpus | isiZulu NER sentences (government text) | 10,956 rows | CC-BY-2.5-ZA (uploader's card: declaration, rights holder not established) |
+| nwu-ctext/isixhosa_ner_corpus | isiXhosa NER sentences | 6,284 rows | CC-BY-2.5-ZA (uploader's card: declaration, rights holder not established) |
 | isaacchung/isizulu-news | isiZulu news headlines (benchmark card) | 752 rows | see card (unclear; not used for training) |
-| dsfsi/za-isizulu-siswati-news (4 CSVs) | isiZulu and siSwati news titles | 752 / 563 / 80 / 68 rows | CC-BY-SA-4.0 |
-| dsfsi-anv/za-african-next-voices (Swivuriso) | gated multilingual speech | 831 GB | CC-BY-4.0, no TTS / voice cloning / synthesis; not used in any run here |
-| google/fleurs (xh_za test) | isiXhosa read speech, eval only | 1,041 test utterances | CC-BY-4.0 |
+| dsfsi/za-isizulu-siswati-news (4 CSVs) | isiZulu and siSwati news titles | 752 / 563 / 80 / 68 rows | CC-BY-SA-4.0 (DSFSI's own dataset, declared by the maker) |
+| dsfsi-anv/za-african-next-voices (Swivuriso) | gated multilingual speech | 831 GB | CC-BY-4.0 (DSFSI's own dataset, declared by the maker), no TTS / voice cloning / synthesis; not used in any run here |
+| google/fleurs (xh_za test) | isiXhosa read speech, eval only | 1,041 test utterances | CC-BY-4.0 (declared by Google, the maker) |
+
+A licence cell records who made the statement, not only what it says. Where the statement is an uploader's or a redistributor's dataset card, it proves what that party declared and does not establish that the rights holder granted the licence, and the cell says so. Where the declarer is the organisation that made the data, the cell says that too. No row here rests on this repository's MIT licence.
 
 ## Checks
 - NCHLT isiZulu speakers: 202 unique in train, 8 in test, overlap 0 (speaker-independent official split). Column list: audio, age, gender, speaker_id, duration, pdp_score, utterance_id, disfluency, text, typos, split.

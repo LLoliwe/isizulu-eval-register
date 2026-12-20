@@ -1,191 +1,570 @@
 {
-  "@context": {
-    "@language": "en",
-    "@vocab": "https://schema.org/",
-    "conformsTo": "dct:conformsTo",
-    "cr": "http://mlcommons.org/croissant/",
-    "dct": "http://purl.org/dc/terms/",
-    "sc": "https://schema.org/"
+ "@context": {
+  "@language": "en",
+  "@vocab": "https://schema.org/",
+  "conformsTo": "dct:conformsTo",
+  "cr": "http://mlcommons.org/croissant/",
+  "dct": "http://purl.org/dc/terms/",
+  "sc": "https://schema.org/"
+ },
+ "@type": "sc:Dataset",
+ "name": "isizulu-eval-register",
+ "conformsTo": "http://mlcommons.org/croissant/1.1",
+ "description": "Machine-readable description of the evaluation register for the eleven South African NCHLT languages: the data sources, evaluation harness and runs behind Pryntor's isiZulu language-model work. Every file tracked in the repository except this manifest is listed once, with a recomputed sha256 and byte size. Two record sets are described: the 800 frozen exam items and the 184 back-translation verdicts. This manifest does not describe the third-party corpora themselves, which are listed by name, URL and licence under isBasedOn. Licences are not uniform across the repository: the code is MIT (see LICENSE), the exam items and the corpora they come from are CC BY-SA 4.0 (exam/LICENCE-ITEMS.md), and corpus licences are recorded per source in register/DATA_REGISTER.md, including where a licence rests on a redistributor's declaration rather than a rights holder's grant. The license field below names CC BY-SA 4.0 because that is the licence that binds redistribution of the data in this repository; it is not a statement that MIT has been withdrawn from the code.",
+ "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "url": "https://github.com/LLoliwe/isizulu-eval-register",
+ "creator": [
+  {
+   "@type": "Person",
+   "name": "Lebohang Loliwe"
+  }
+ ],
+ "datePublished": "2026-12-06",
+ "dateModified": "2026-12-20",
+ "inLanguage": [
+  "zu",
+  "xh",
+  "nr",
+  "ss",
+  "af",
+  "en",
+  "nso",
+  "st",
+  "tn",
+  "ve",
+  "ts"
+ ],
+ "keywords": [
+  "isiZulu",
+  "isiXhosa",
+  "evaluation register",
+  "NCHLT",
+  "reproducibility",
+  "low-resource NLP"
+ ],
+ "isBasedOn": [
+  {
+   "@type": "Dataset",
+   "name": "danielshaps/nchlt_speech_zul",
+   "url": "https://huggingface.co/datasets/danielshaps/nchlt_speech_zul",
+   "license": "https://creativecommons.org/licenses/by/3.0/"
   },
-  "@type": "sc:Dataset",
-  "name": "isizulu-eval-register",
-  "conformsTo": "http://mlcommons.org/croissant/1.1",
-  "description": "Machine-readable description of the evaluation register for the eleven South African NCHLT languages: an open log of the data sources, evaluation harness and runs behind Pryntor's isiZulu language-model work. This document describes the register's own published files, with a sha256 for each. It does not describe the third-party corpora themselves, which are listed by name, URL and licence under isBasedOn.",
-  "license": "https://spdx.org/licenses/MIT.html",
-  "url": "https://github.com/LLoliwe/isizulu-eval-register",
-  "creator": [
+  {
+   "@type": "Dataset",
+   "name": "nwu-ctext/isizulu_ner_corpus",
+   "url": "https://huggingface.co/datasets/nwu-ctext/isizulu_ner_corpus",
+   "license": "https://creativecommons.org/licenses/by/2.5/za/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "nwu-ctext/isixhosa_ner_corpus",
+   "url": "https://huggingface.co/datasets/nwu-ctext/isixhosa_ner_corpus",
+   "license": "https://creativecommons.org/licenses/by/2.5/za/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "dsfsi/za-isizulu-siswati-news",
+   "url": "https://huggingface.co/datasets/dsfsi/za-isizulu-siswati-news",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "google/fleurs",
+   "url": "https://huggingface.co/datasets/google/fleurs",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "NCHLT speech corpus (SADiLAR)",
+   "url": "https://repo.sadilar.org/server/api/core/items/49959109-d0b6-4900-9292-8493d0039206",
+   "license": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "dsfsi-anv/za-african-next-voices",
+   "url": "https://huggingface.co/datasets/dsfsi-anv/za-african-next-voices",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ ],
+ "distribution": [
+  {
+   "@type": "cr:FileObject",
+   "@id": "#LICENSE",
+   "name": "LICENSE",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/LICENSE",
+   "encodingFormat": "application/octet-stream",
+   "contentSize": "1072",
+   "sha256": "674ee47fb4a5888e195eacf8a1b192e13d2c9ee900c15b7a023d5e9ae65f276b"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#README-md",
+   "name": "README.md",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/README.md",
+   "encodingFormat": "text/markdown",
+   "contentSize": "4416",
+   "sha256": "c235ffd75849341e2b9884c1ae6d963b4dde98db79c074a73a4c74d45d5bbd50"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#backtranslation-README-md",
+   "name": "backtranslation/README.md",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/backtranslation/README.md",
+   "encodingFormat": "text/markdown",
+   "contentSize": "4044",
+   "sha256": "7e88c60118b7e9475e1680b899c454bf6818a892bb5efb151437e3806d12126a"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#backtranslation-bt-gemini-3-8-flash-jsonl",
+   "name": "backtranslation/bt-gemini-3.8-flash.jsonl",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/backtranslation/bt-gemini-3.8-flash.jsonl",
+   "encodingFormat": "application/x-ndjson",
+   "contentSize": "261360",
+   "sha256": "c353eede17c2ca8661762de1276640269cf72e02f2d9277834ae7baba939285f"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#backtranslation-bt2-jsonl",
+   "name": "backtranslation/bt2.jsonl",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/backtranslation/bt2.jsonl",
+   "encodingFormat": "application/x-ndjson",
+   "contentSize": "59168",
+   "sha256": "442d4fa6079d140e71d05cbb7e185487680bf286f9fdfcabd79b75e6f0dc9515"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#backtranslation-bt3-jsonl",
+   "name": "backtranslation/bt3.jsonl",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/backtranslation/bt3.jsonl",
+   "encodingFormat": "application/x-ndjson",
+   "contentSize": "21489",
+   "sha256": "aa843202c533a5977da6bad26f80da0cc95173dead570007ad2b2ce742274ddc"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#backtranslation-bt4-jsonl",
+   "name": "backtranslation/bt4.jsonl",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/backtranslation/bt4.jsonl",
+   "encodingFormat": "application/x-ndjson",
+   "contentSize": "41402",
+   "sha256": "54fea222ce62f95ca6c1e3a94a36996cb7e6c2d75cfdec4585a59ba597aae57f"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#backtranslation-bt5-jsonl",
+   "name": "backtranslation/bt5.jsonl",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/backtranslation/bt5.jsonl",
+   "encodingFormat": "application/x-ndjson",
+   "contentSize": "17467",
+   "sha256": "e807c90c7f3e02fe4a5570fb0d4ebd120efea6791beff0f242f0c9711680130b"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#backtranslation-verdicts-csv",
+   "name": "backtranslation/verdicts.csv",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/backtranslation/verdicts.csv",
+   "encodingFormat": "text/csv",
+   "contentSize": "13248",
+   "sha256": "b6b92163532204bad3cf613c4500cc7feb9b76e2189b236108e9777f0defe517"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#backtranslation-verdicts-jsonl",
+   "name": "backtranslation/verdicts.jsonl",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/backtranslation/verdicts.jsonl",
+   "encodingFormat": "application/x-ndjson",
+   "contentSize": "178611",
+   "sha256": "9f0695ca3e402108d556fc46ee4ef6f86f96f6873ce4f17d657fcb10960d2a69"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#data_pull-data_pull-ipynb",
+   "name": "data_pull/data_pull.ipynb",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/data_pull/data_pull.ipynb",
+   "encodingFormat": "application/x-ipynb+json",
+   "contentSize": "8622",
+   "sha256": "6e2cd72c6e7e3b1c9f865f1b8a5402172a6594b3b925b9f9e4410a74876129d6"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#eval-eval_harness-ipynb",
+   "name": "eval/eval_harness.ipynb",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/eval/eval_harness.ipynb",
+   "encodingFormat": "application/x-ipynb+json",
+   "contentSize": "5481",
+   "sha256": "94cf1473a3d7d7040a2c7d2d3645dcbc6e047785cb763d00439ae3546761b75c"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#exam-LICENCE-ITEMS-md",
+   "name": "exam/LICENCE-ITEMS.md",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/exam/LICENCE-ITEMS.md",
+   "encodingFormat": "text/markdown",
+   "contentSize": "984",
+   "sha256": "be847d48e0d9b7464790f17e20380039c3075c83f65f13a0ed210f0905ce7eff"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#exam-README-md",
+   "name": "exam/README.md",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/exam/README.md",
+   "encodingFormat": "text/markdown",
+   "contentSize": "2221",
+   "sha256": "e51b7e13d637b32b0e3082ad3e7f4b6307bdde680bc3ea83ca29b05aa9dafc27"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#exam-items-800-jsonl",
+   "name": "exam/items-800.jsonl",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/exam/items-800.jsonl",
+   "encodingFormat": "application/x-ndjson",
+   "contentSize": "948546",
+   "sha256": "ca47837148434872f13b90f9dfcca04e19486f6a7dc2ad05205f6e8583f47413"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#exam-report-20261214-json",
+   "name": "exam/report-20261214.json",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/exam/report-20261214.json",
+   "encodingFormat": "application/json",
+   "contentSize": "2085",
+   "sha256": "dc4ae5ea90957e9c15a00123c343a417053891e87e6c364a3946e792678f2647"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#exam-responses-800-jsonl",
+   "name": "exam/responses-800.jsonl",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/exam/responses-800.jsonl",
+   "encodingFormat": "application/x-ndjson",
+   "contentSize": "64916",
+   "sha256": "d910ac8ca6291116d8328947149da9ede3a41b94deaed80af32933caab701535"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#exam-run-manifest-20261214-json",
+   "name": "exam/run-manifest-20261214.json",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/exam/run-manifest-20261214.json",
+   "encodingFormat": "application/json",
+   "contentSize": "1968",
+   "sha256": "39bca8adf0cca8f070e7b28c2c5eadca80c3de30c40d25feb3ad754803574c16"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#holdout-MANIFEST-md",
+   "name": "holdout/MANIFEST.md",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/holdout/MANIFEST.md",
+   "encodingFormat": "text/markdown",
+   "contentSize": "1277",
+   "sha256": "e073f50deecd0a1f1747ab3ff2cfe1cde825c05d1773f9e0bec8ce9a8028df0a"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#register-COMPARABILITY_AUDIT-md",
+   "name": "register/COMPARABILITY_AUDIT.md",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/register/COMPARABILITY_AUDIT.md",
+   "encodingFormat": "text/markdown",
+   "contentSize": "23671",
+   "sha256": "7f5eeb5b72ee56ea5d311d710bacd837e2ec8cf651fbb309360fdb150a0f3fc2"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#register-DATA_REGISTER-md",
+   "name": "register/DATA_REGISTER.md",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/register/DATA_REGISTER.md",
+   "encodingFormat": "text/markdown",
+   "contentSize": "5981",
+   "sha256": "e019d0778b5de7603bc78e4129e40dceea856bdab8916d40f408b454729013ec"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#register-METHOD-nchlt-archive-md",
+   "name": "register/METHOD-nchlt-archive.md",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/register/METHOD-nchlt-archive.md",
+   "encodingFormat": "text/markdown",
+   "contentSize": "3919",
+   "sha256": "ff68de87ad9869519c3b94ce8a442b3f31fce06c8dcbbb436845dfaebd7855af"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#register-RUN_REGISTER-md",
+   "name": "register/RUN_REGISTER.md",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/register/RUN_REGISTER.md",
+   "encodingFormat": "text/markdown",
+   "contentSize": "2735",
+   "sha256": "c044ea1d9f2b7f1659576eb860dfe400c07cdda6e8ba1ed75e46974c0a7ac9ab"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#register-measurements-nchlt_hours-json",
+   "name": "register/measurements/nchlt_hours.json",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/register/measurements/nchlt_hours.json",
+   "encodingFormat": "application/json",
+   "contentSize": "3895",
+   "sha256": "0e21b3e7de80ae7baac4501dd6d0d029945eb58f630e19cd82a6c73085fea87c"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#register-measurements-nchlt_split_overlap-json",
+   "name": "register/measurements/nchlt_split_overlap.json",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/register/measurements/nchlt_split_overlap.json",
+   "encodingFormat": "application/json",
+   "contentSize": "6570",
+   "sha256": "ea9ede9d4dbffb51f799171f5a6faaee2f7870c2fb0fe3fa328b53d132619885"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#scripts-nchlt_archive_counts-py",
+   "name": "scripts/nchlt_archive_counts.py",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/scripts/nchlt_archive_counts.py",
+   "encodingFormat": "text/x-python",
+   "contentSize": "16458",
+   "sha256": "a93d553f3f87199f99a221dff28cc6ace192e6c0bd387a51dcf889d7d2358cfd"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#scripts-prompt_uniqueness-py",
+   "name": "scripts/prompt_uniqueness.py",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/scripts/prompt_uniqueness.py",
+   "encodingFormat": "text/x-python",
+   "contentSize": "3188",
+   "sha256": "26f7f07de3e419f8eb1ba0830914afc1efc17c1e48ef1e783a628d7eb69fae90"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#scripts-split_overlap-py",
+   "name": "scripts/split_overlap.py",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/scripts/split_overlap.py",
+   "encodingFormat": "text/x-python",
+   "contentSize": "12044",
+   "sha256": "c6b3d33c543982fc32b5394c51a7170a0725b2f51f3be6ba06e8a09f312acf6d"
+  }
+ ],
+ "recordSet": [
+  {
+   "@type": "cr:RecordSet",
+   "name": "exam_items_800",
+   "description": "The 800 frozen exam items: 400 English from SQuAD 2.0 dev, 200 isiZulu and 200 isiXhosa from Belebele. Item licences are CC BY-SA 4.0 and are set out in exam/LICENCE-ITEMS.md.",
+   "data": [
     {
-      "@type": "Person",
-      "name": "Lebohang Loliwe"
+     "@type": "cr:DataSource",
+     "fileObject": {
+      "@id": "#exam-items-800-jsonl"
+     }
     }
-  ],
-  "datePublished": "2026-12-06",
-  "dateModified": "2026-12-12",
-  "inLanguage": [
-    "zu",
-    "xh",
-    "nr",
-    "ss",
-    "af",
-    "en",
-    "nso",
-    "st",
-    "tn",
-    "ve",
-    "ts"
-  ],
-  "keywords": [
-    "isiZulu",
-    "isiXhosa",
-    "evaluation register",
-    "NCHLT",
-    "reproducibility",
-    "low-resource NLP"
-  ],
-  "isBasedOn": [
+   ],
+   "field": [
     {
-      "@type": "Dataset",
-      "name": "danielshaps/nchlt_speech_zul",
-      "url": "https://huggingface.co/datasets/danielshaps/nchlt_speech_zul",
-      "license": "https://creativecommons.org/licenses/by/3.0/"
+     "@type": "cr:Field",
+     "name": "id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "#exam-items-800-jsonl"
+      },
+      "extract": {
+       "column": "id"
+      }
+     }
     },
     {
-      "@type": "Dataset",
-      "name": "nwu-ctext/isizulu_ner_corpus",
-      "url": "https://huggingface.co/datasets/nwu-ctext/isizulu_ner_corpus",
-      "license": "https://creativecommons.org/licenses/by/2.5/za/"
+     "@type": "cr:Field",
+     "name": "lang",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "#exam-items-800-jsonl"
+      },
+      "extract": {
+       "column": "lang"
+      }
+     }
     },
     {
-      "@type": "Dataset",
-      "name": "nwu-ctext/isixhosa_ner_corpus",
-      "url": "https://huggingface.co/datasets/nwu-ctext/isixhosa_ner_corpus",
-      "license": "https://creativecommons.org/licenses/by/2.5/za/"
+     "@type": "cr:Field",
+     "name": "suite",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "#exam-items-800-jsonl"
+      },
+      "extract": {
+       "column": "suite"
+      }
+     }
     },
     {
-      "@type": "Dataset",
-      "name": "dsfsi/za-isizulu-siswati-news",
-      "url": "https://huggingface.co/datasets/dsfsi/za-isizulu-siswati-news",
-      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+     "@type": "cr:Field",
+     "name": "type",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "#exam-items-800-jsonl"
+      },
+      "extract": {
+       "column": "type"
+      }
+     }
     },
     {
-      "@type": "Dataset",
-      "name": "google/fleurs",
-      "url": "https://huggingface.co/datasets/google/fleurs",
-      "license": "https://creativecommons.org/licenses/by/4.0/"
+     "@type": "cr:Field",
+     "name": "question",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "#exam-items-800-jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
     },
     {
-      "@type": "Dataset",
-      "name": "NCHLT speech corpus (SADiLAR)",
-      "url": "https://repo.sadilar.org/server/api/core/items/49959109-d0b6-4900-9292-8493d0039206",
-      "license": "https://creativecommons.org/licenses/by/3.0/"
+     "@type": "cr:Field",
+     "name": "gold",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "#exam-items-800-jsonl"
+      },
+      "extract": {
+       "column": "gold"
+      }
+     }
     },
     {
-      "@type": "Dataset",
-      "name": "dsfsi-anv/za-african-next-voices",
-      "url": "https://huggingface.co/datasets/dsfsi-anv/za-african-next-voices",
-      "license": "https://creativecommons.org/licenses/by/4.0/"
+     "@type": "cr:Field",
+     "name": "licence",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "#exam-items-800-jsonl"
+      },
+      "extract": {
+       "column": "licence"
+      }
+     }
     }
-  ],
-  "distribution": [
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "name": "backtranslation_verdicts",
+   "description": "184 verdicts from the mechanical back-translation audit of paired-failure option sets. A faithful verdict means the option set still carries the same distinctions; it is not a first-language judgement.",
+   "data": [
     {
-      "@type": "cr:FileObject",
-      "@id": "DATA_REGISTER.md",
-      "name": "DATA_REGISTER.md",
-      "description": "Data sources, counts, licences and split checks for the isiZulu and isiXhosa corpora used in this register.",
-      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/register/DATA_REGISTER.md",
-      "encodingFormat": "text/markdown",
-      "sha256": "652cdb4b213a5e798334214df882fbc26b2144022fdb912d81d1b349b43c886b",
-      "contentSize": "5260 B"
-    },
-    {
-      "@type": "cr:FileObject",
-      "@id": "RUN_REGISTER.md",
-      "name": "RUN_REGISTER.md",
-      "description": "Every run with model revision, data, settings, numbers and caveats, including runs later found invalid.",
-      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/register/RUN_REGISTER.md",
-      "encodingFormat": "text/markdown",
-      "sha256": "3adf7472cec5c971ee8f6ac241c261c5f3246e29fd02e52e8dc72ae1154ce211",
-      "contentSize": "2167 B"
-    },
-    {
-      "@type": "cr:FileObject",
-      "@id": "COMPARABILITY_AUDIT.md",
-      "name": "COMPARABILITY_AUDIT.md",
-      "description": "Audit of which public artefact called NCHLT supports which comparison across the eleven South African languages, with the method used to count each figure.",
-      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/register/COMPARABILITY_AUDIT.md",
-      "encodingFormat": "text/markdown",
-      "sha256": "0465680ae8d53cf5690b984644fb1a88c71c9be183019935c0253bac6f83b881",
-      "contentSize": "19200 B"
-    },
-    {
-      "@type": "cr:FileObject",
-      "@id": "prompt_uniqueness.py",
-      "name": "prompt_uniqueness.py",
-      "description": "Script that measures prompt repetition in the NCHLT isiZulu mirror, written because a withdrawn figure had no sample or script behind it.",
-      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/scripts/prompt_uniqueness.py",
-      "encodingFormat": "text/x-python",
-      "sha256": "26f7f07de3e419f8eb1ba0830914afc1efc17c1e48ef1e783a628d7eb69fae90",
-      "contentSize": "3188 B"
-    },
-    {
-      "@type": "cr:FileObject",
-      "@id": "METHOD-nchlt-archive.md",
-      "name": "METHOD-nchlt-archive.md",
-      "description": "How the NCHLT archive counts are reproduced: the range-read of the central directory, the ZIP64 route, the prefix difference, the field order in the record, and the server's burst refusal.",
-      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/register/METHOD-nchlt-archive.md",
-      "encodingFormat": "text/markdown",
-      "sha256": "ff68de87ad9869519c3b94ce8a442b3f31fce06c8dcbbb436845dfaebd7855af",
-      "contentSize": "3919 B"
-    },
-    {
-      "@type": "cr:FileObject",
-      "@id": "README.md",
-      "name": "README.md",
-      "description": "How to install and run what is here, and the rules these runs follow.",
-      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/README.md",
-      "encodingFormat": "text/markdown",
-      "sha256": "56e57c96f6a3921d628b32b53525b7ad8c1c877d550235ac3954aed1974b3603",
-      "contentSize": "3439 B"
-    },
-    {
-      "@type": "cr:FileObject",
-      "@id": "LICENSE",
-      "name": "LICENSE",
-      "description": "The licence this register is published under.",
-      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/LICENSE",
-      "encodingFormat": "text/plain",
-      "sha256": "674ee47fb4a5888e195eacf8a1b192e13d2c9ee900c15b7a023d5e9ae65f276b",
-      "contentSize": "1072 B"
-    },
-    {
-      "@type": "cr:FileObject",
-      "@id": "eval_harness.ipynb",
-      "name": "eval_harness.ipynb",
-      "description": "MTEB style harness for the public isiZulu news classification task, with its known issue stated.",
-      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/eval/eval_harness.ipynb",
-      "encodingFormat": "application/x-ipynb+json",
-      "sha256": "94cf1473a3d7d7040a2c7d2d3645dcbc6e047785cb763d00439ae3546761b75c",
-      "contentSize": "5481 B"
-    },
-    {
-      "@type": "cr:FileObject",
-      "@id": "data_pull.ipynb",
-      "name": "data_pull.ipynb",
-      "description": "Card read and load checks for the public isiZulu and isiXhosa corpora, with licences.",
-      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/data_pull/data_pull.ipynb",
-      "encodingFormat": "application/x-ipynb+json",
-      "sha256": "6e2cd72c6e7e3b1c9f865f1b8a5402172a6594b3b925b9f9e4410a74876129d6",
-      "contentSize": "8622 B"
-    },
-    {
-      "@type": "cr:FileObject",
-      "@id": "nchlt_archive_counts.py",
-      "name": "nchlt_archive_counts.py",
-      "description": "Reproduces Table 1 from the official archive by range request, with provenance and the Table 4 check.",
-      "contentUrl": "https://raw.githubusercontent.com/LLoliwe/isizulu-eval-register/main/scripts/nchlt_archive_counts.py",
-      "encodingFormat": "text/x-python",
-      "sha256": "a93d553f3f87199f99a221dff28cc6ace192e6c0bd387a51dcf889d7d2358cfd",
-      "contentSize": "16458 B"
+     "@type": "cr:DataSource",
+     "fileObject": {
+      "@id": "#backtranslation-verdicts-jsonl"
+     }
     }
-  ]
+   ],
+   "field": [
+    {
+     "@type": "cr:Field",
+     "name": "item_index",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "#backtranslation-verdicts-jsonl"
+      },
+      "extract": {
+       "column": "item_index"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "name": "subject",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "#backtranslation-verdicts-jsonl"
+      },
+      "extract": {
+       "column": "subject"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "name": "verdict",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "#backtranslation-verdicts-jsonl"
+      },
+      "extract": {
+       "column": "verdict"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "name": "min_pair_score",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "#backtranslation-verdicts-jsonl"
+      },
+      "extract": {
+       "column": "min_pair_score"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "name": "mean_pair_score",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "#backtranslation-verdicts-jsonl"
+      },
+      "extract": {
+       "column": "mean_pair_score"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "name": "gold_maps_to_gold",
+     "dataType": "sc:Boolean",
+     "source": {
+      "fileObject": {
+       "@id": "#backtranslation-verdicts-jsonl"
+      },
+      "extract": {
+       "column": "gold_maps_to_gold"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "name": "model",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "#backtranslation-verdicts-jsonl"
+      },
+      "extract": {
+       "column": "model"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "name": "qc_class",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "#backtranslation-verdicts-jsonl"
+      },
+      "extract": {
+       "column": "qc_class"
+      }
+     }
+    }
+   ]
+  }
+ ]
 }
