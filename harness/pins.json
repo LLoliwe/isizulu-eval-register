@@ -1,0 +1,138 @@
+{
+  "artefacts": {
+    "items": {
+      "path": "exam/items-800.jsonl",
+      "recorded": {
+        "report_items_sha256": "ca47837148434872f13b90f9dfcca04e19486f6a7dc2ad05205f6e8583f47413",
+        "rows": 800
+      },
+      "rows": 800,
+      "sha256": "ca47837148434872f13b90f9dfcca04e19486f6a7dc2ad05205f6e8583f47413",
+      "tolerance": {
+        "counts": 0
+      }
+    },
+    "manifest": {
+      "path": "exam/run-manifest-20261214.json",
+      "recorded": {
+        "items_path": "/workspace/tz/exam-items-remaining.jsonl",
+        "items_sha256": "0a8f76ccae26e50d2fd3fe78b75d7c6aad93252e0f244f7e0d9d9f49570f7d3b"
+      },
+      "rows": null,
+      "sha256": "39bca8adf0cca8f070e7b28c2c5eadca80c3de30c40d25feb3ad754803574c16",
+      "tolerance": {
+        "exact": 0
+      }
+    },
+    "nchlt_hours": {
+      "path": "register/measurements/nchlt_hours.json",
+      "recorded": {
+        "languages": "per-language values in the file; compared under --network"
+      },
+      "rows": null,
+      "sha256": "0e21b3e7de80ae7baac4501dd6d0d029945eb58f630e19cd82a6c73085fea87c",
+      "tolerance": {
+        "counts": 0,
+        "hours": 0.02
+      }
+    },
+    "nchlt_split_overlap": {
+      "path": "register/measurements/nchlt_split_overlap.json",
+      "recorded": {
+        "languages": "per-language values in the file; compared under --network"
+      },
+      "rows": null,
+      "sha256": "ea9ede9d4dbffb51f799171f5a6faaee2f7870c2fb0fe3fa328b53d132619885",
+      "tolerance": {
+        "counts": 0,
+        "overlap_pct": 0.001
+      }
+    },
+    "report": {
+      "path": "exam/report-20261214.json",
+      "recorded": {
+        "axes": {
+          "en_squad": {
+            "correct": 322,
+            "corrected_kappa": 0.608,
+            "decided": 373,
+            "em": 149,
+            "f1": 171.10695304695307,
+            "floor": 0.5025,
+            "floor_basis": "refuse every item",
+            "kappa_ci95": [
+              0.5327,
+              0.6834
+            ],
+            "missing": 0,
+            "n": 400,
+            "raw_score": 0.805,
+            "refused_unans": 173,
+            "undecided": 27
+          },
+          "xh_mcq": {
+            "correct": 169,
+            "corrected_kappa": 0.7998,
+            "decided": 197,
+            "em": 0,
+            "f1": 0.0,
+            "floor": 0.29,
+            "floor_basis": "B",
+            "kappa_ci95": [
+              0.7283,
+              0.8642
+            ],
+            "missing": 0,
+            "n": 200,
+            "raw_score": 0.8579,
+            "refused_unans": 0,
+            "undecided": 3
+          },
+          "zu_mcq": {
+            "correct": 153,
+            "corrected_kappa": 0.7023,
+            "decided": 194,
+            "em": 0,
+            "f1": 0.0,
+            "floor": 0.29,
+            "floor_basis": "B",
+            "kappa_ci95": [
+              0.6225,
+              0.7822
+            ],
+            "missing": 0,
+            "n": 200,
+            "raw_score": 0.7887,
+            "refused_unans": 0,
+            "undecided": 6
+          }
+        },
+        "composite_kappa": 0.7034,
+        "items_sha256": "ca47837148434872f13b90f9dfcca04e19486f6a7dc2ad05205f6e8583f47413"
+      },
+      "rows": null,
+      "sha256": "dc4ae5ea90957e9c15a00123c343a417053891e87e6c364a3946e792678f2647",
+      "tolerance": {
+        "ci": 0.01,
+        "counts": 0,
+        "f1": 1e-06,
+        "floor": 5e-05,
+        "kappa": 0.0005,
+        "raw": 0.0001
+      }
+    },
+    "responses": {
+      "path": "exam/responses-800.jsonl",
+      "recorded": {
+        "n_responses": 800
+      },
+      "rows": 800,
+      "sha256": "d910ac8ca6291116d8328947149da9ede3a41b94deaed80af32933caab701535",
+      "tolerance": {
+        "counts": 0
+      }
+    }
+  },
+  "bootstrap_resamples": 2000,
+  "seed": 20261214
+}
