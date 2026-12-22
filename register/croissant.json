@@ -20,7 +20,7 @@
   }
  ],
  "datePublished": "2026-12-06",
- "dateModified": "2026-12-20",
+ "dateModified": "2026-12-22",
  "inLanguage": [
   "zu",
   "xh",
@@ -291,8 +291,17 @@
    "name": "register/RUN_REGISTER.md",
    "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/register/RUN_REGISTER.md",
    "encodingFormat": "text/markdown",
-   "contentSize": "2735",
-   "sha256": "c044ea1d9f2b7f1659576eb860dfe400c07cdda6e8ba1ed75e46974c0a7ac9ab"
+   "contentSize": "6026",
+   "sha256": "36998ca8239826bff5c28eaf50677a2666c7fb84dccb246ffa8b2d523a7121ce"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "#register-measurements-dg_nova3_zu96_2026-12-22-json",
+   "name": "register/measurements/dg_nova3_zu96_2026-12-22.json",
+   "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/register/measurements/dg_nova3_zu96_2026-12-22.json",
+   "encodingFormat": "application/json",
+   "contentSize": "41457",
+   "sha256": "7f94e85f2bcec105019727e06905072652fef6caf57e1c48ad9d511d02b3588a"
   },
   {
    "@type": "cr:FileObject",
