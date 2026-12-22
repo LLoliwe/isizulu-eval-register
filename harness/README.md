@@ -1,0 +1,85 @@
+# Reproducibility harness
+
+This directory recomputes the exam numbers from the pinned inputs in the repository, states the method for each, and says which cited numbers it cannot reproduce. Before this directory existed, no code in the repository produced the exam figures; they sat in `exam/report-20261214.json` only.
+
+## The command
+
+From the repository root:
+
+```
+python3 harness/run.py
+```
+
+Python 3.9 or later, standard library only, no network, no install step. The run takes a few seconds.
+
+Exit codes:
+
+| Code | Meaning |
+|---|---|
+| 0 | every offline claim reproduces within its pinned tolerance |
+| 2 | a pinned input failed verification (sha256, row count or missing file); no numbers are printed |
+| 3 | inputs verified, scoring ran, at least one check failed; the failing check ids are printed and listed in `report.json` |
+
+As the repository stands, the exit code is 3. The failing checks are listed under "What the harness found" below.
+
+`python3 harness/run.py --network` also runs `scripts/nchlt_archive_counts.py` and `scripts/split_overlap.py` for the eleven NCHLT languages (afr eng nbl nso sot ssw tsn tso ven xho zul) and compares them with `register/measurements/`. It needs the internet and downloads the public archives. Without `--network` those measurements are reported as "not run (network measurement)" and no figure for them is printed. They were not run when this harness was written. A language whose script fails to run is reported as "could not run" and fails the run; it is never counted as a match.
+
+`python3 harness/self_test.py` corrupts copies of the inputs in a temporary directory and requires the harness to catch each one.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `pins.json` | For each input: path, sha256, row count, the recorded value to match, and the tolerance. Also the bootstrap seed (20261214) and resample count (2000). |
+| `score_exam.py` | The scorer. Importable; also a CLI. The module docstring is the method. |
+| `run.py` | The entry point. Verifies pins, scores, compares, writes outputs. |
+| `claims.py` | The claims register. |
+| `self_test.py` | The test that the harness can fail. |
+| `out/report.json` | Every recomputed figure, every check with harness value, recorded value and pass or fail, `failed_checks`, and the findings. Sorted keys, no timestamps, byte-identical across runs on the same inputs. |
+| `out/claims.json` | Each cited number with its state, reason and check result. Also lists R3a and R3b as not to be cited. |
+
+`out/` is created at run time.
+
+## Scoring conventions
+
+English axis (SQuAD 2.0 dev items, 400):
+- Normalise both sides: lowercase, strip punctuation, drop the articles a, an, the as whole words, collapse whitespace.
+- Exact match if the normalised answer equals any normalised gold. Token F1 is the maximum over golds of the multiset token F1.
+- On an unanswerable item, an answer that normalises to exactly "it does not say" is a correct refusal. Any other answer is incorrect.
+- Nothing is excluded from the denominator. raw = (exact matches on answerable items + correct refusals) / 400. A missing response counts as incorrect.
+
+isiZulu and isiXhosa axes (Belebele, 200 each):
+- The response, stripped of surrounding whitespace, must be exactly one capital letter A, B, C or D. Anything else is undecided and leaves the denominator. raw = correct / decided.
+
+Kappa and floor:
+- corrected kappa = (raw - floor) / (1 - floor).
+- The floor is derived by scoring a constant strategy through the same path: "B" on every multiple-choice item, "refuse every item" on the English axis. It is not hardcoded. The recorded floor is printed beside it.
+- Composite kappa is the unweighted mean of the three kappas.
+
+Interval:
+- Percentile bootstrap over items within each axis, 2000 resamples, seed 20261214, `random.Random(seed)` freshly seeded per axis, 2.5 and 97.5 percentiles by linear interpolation. Each resample recomputes the raw score and the floor from the resampled items, then the kappa. The run says so when the harness and recorded intervals differ by more than 0.01.
+
+Tolerances for the match check: raw 0.0001, kappa 0.0005, floor 0.00005, F1 1e-6, interval endpoints 0.01, counts exact. NCHLT: hours 0.02, overlap percentages 0.001, counts exact.
+
+Responses: duplicate ids, or ids not in the items file, are errors (exit 2). A missing response is undecided on the multiple-choice axes and incorrect on the English axis, and is counted in `missing`.
+
+The report's "undecided: 27" for English is, in this harness, 27 wrong answers on unanswerable items: they are decided and incorrect.
+
+## What the harness found
+
+Current results, from `python3 harness/run.py`:
+
+- English: 149 exact matches, 173 correct refusals, 322 of 400, raw 0.805. isiZulu: 153 of 194 decided, raw 0.7887, kappa 0.7023. isiXhosa: 169 of 197 decided, raw 0.8579, kappa 0.7998. The multiple-choice floor 0.29 is derived (58 of 200 gold letters are B).
+- English floor: recorded 0.5025 (basis "refuse every item"). Refusing every item scores 200 of 400, which is 0.5. Kappa is 0.6100 under the derived floor and 0.6080 under the recorded floor. The cited 0.608 reproduces only under the floor that cannot be derived.
+- English summed token F1: recorded 171.10695304695307, harness 170.66389128415443, a difference of 0.4431. The convention was not adjusted to close it.
+- `exam/run-manifest-20261214.json` pins items_sha256 `0a8f76cc...` for `/workspace/tz/exam-items-remaining.jsonl`. The shipped items file and the report have `ca478371...`. The manifest does not describe the shipped items.
+- Composite: 0.7034 with the recorded English floor, 0.7041 with the derived floor.
+- Failing checks: `en_f1`, `en_floor`, `en_kappa_derived_floor`, `manifest_items_sha`.
+
+## What the harness does not prove
+
+- That the frozen responses came from google/gemini-3.5-flash-lite. It scores the responses file as given. The manifest hash mismatch above is the reason this is listed as unverified provenance, and the run used a paid endpoint that cannot be repeated from here.
+- Anything about contamination. Every item is from a public benchmark (SQuAD 2.0 dev, Belebele), so the scores are contaminated upper bounds, as the manifest says. No contamination check was run.
+- That kappa measures more than distance above a constant strategy. The floor is the score of one constant guess, not a measure of chance on an unknown answer distribution.
+- Anything about R1 (accuracy 0.3883), R2 (WER 37.91, CER 7.89) or R3c (loss 7.434 to 4.893). They need code, data or a GPU run that is not in the repository. They are listed in `claims.json` as not reproducible from public inputs. R3a and R3b are invalid and are not to be cited.
+- The NCHLT figures, unless you run with `--network`. Their pins verify that the measurement files are unchanged; they do not show that the archive still gives those numbers.
