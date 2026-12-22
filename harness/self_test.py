@@ -7,7 +7,16 @@ run.py against each with --root. Each corruption is tried twice:
   (b) with the corrupted file re-pinned (sha256 and row count rewritten), so
       only scoring-level checks can catch it: run.py must exit non-zero and
       its failed_checks must contain an id absent from a clean baseline run.
-Exit 0 only if the baseline behaves as expected and every corruption is caught.
+Further cases:
+  - the baseline exit code must agree with its failed_checks (0 iff none), so the
+    test does not depend on which known findings exist today;
+  - a clean-pass fixture whose recorded values are made consistent with the
+    harness figures must exit 0;
+  - malformed inputs (non-JSON line, missing key, non-string answer, malformed
+    pins.json) must exit 2, not raise;
+  - the --network comparison logic is run on canned script output (match,
+    mismatch, script failure, timeout, overall deadline).
+Exit 0 only if every case behaves as expected.
 """
 import json
 import os
@@ -52,8 +61,9 @@ def repin(root, name):
     a = pins["artefacts"][name]
     path = os.path.join(root, a["path"])
     a["sha256"] = runner.sha256_file(path)
-    with open(path, encoding="utf-8") as f:
-        a["rows"] = sum(1 for line in f if line.strip())
+    if a["rows"] is not None:
+        with open(path, encoding="utf-8") as f:
+            a["rows"] = sum(1 for line in f if line.strip())
     with open(pj, "w", encoding="utf-8") as f:
         json.dump(pins, f, indent=2, sort_keys=True)
 
@@ -136,6 +146,150 @@ def corrupt_byte(root):
     return "items"
 
 
+def corrupt_not_json(root):
+    path = os.path.join(root, "exam", "responses-800.jsonl")
+    write_lines(path, ["this is not json"] + read_lines(path))
+    return "responses"
+
+
+def corrupt_missing_key(root):
+    path = os.path.join(root, "exam", "responses-800.jsonl")
+    lines = read_lines(path)
+    row = json.loads(lines[0])
+    del row["answer"]
+    lines[0] = json.dumps(row)
+    write_lines(path, lines)
+    return "responses"
+
+
+def corrupt_numeric_answer(root):
+    path = os.path.join(root, "exam", "responses-800.jsonl")
+    lines = read_lines(path)
+    row = json.loads(lines[0])
+    row["answer"] = 7
+    lines[0] = json.dumps(row)
+    write_lines(path, lines)
+    return "responses"
+
+
+def corrupt_duplicate_id(root):
+    path = os.path.join(root, "exam", "responses-800.jsonl")
+    lines = [l for l in read_lines(path) if l.strip()]
+    write_lines(path, lines + [lines[0]])
+    return "responses"
+
+
+def input_error_cases(base):
+    """Malformed inputs, re-pinned so verification passes: run.py must exit 2."""
+    ok_all = True
+    for i, (label, fn) in enumerate([("non-JSON line in responses", corrupt_not_json),
+                                     ("response row without 'answer'", corrupt_missing_key),
+                                     ("numeric answer", corrupt_numeric_answer),
+                                     ("duplicate response id", corrupt_duplicate_id)]):
+        root = os.path.join(base, "e%d" % i)
+        make_tree(root)
+        repin(root, fn(root))
+        code, _ = run(root)
+        ok = code == 2
+        ok_all &= ok
+        print("%-4s input error, %s: exit %d (want 2)" % ("ok" if ok else "FAIL", label, code))
+    root = os.path.join(base, "e_pins")
+    make_tree(root)
+    with open(os.path.join(root, "harness", "pins.json"), "w", encoding="utf-8") as f:
+        f.write("{ not json")
+    code, _ = run(root)
+    ok = code == 2
+    ok_all &= ok
+    print("%-4s input error, malformed pins.json: exit %d (want 2)" % ("ok" if ok else "FAIL", code))
+    return ok_all
+
+
+def clean_pass_case(base, root_for_report):
+    """Make the recorded values consistent with the harness figures; run.py must exit 0."""
+    root = os.path.join(base, "pass")
+    make_tree(root)
+    with open(os.path.join(root_for_report, "harness", "out", "report.json"), encoding="utf-8") as f:
+        report = json.load(f)
+    pj = os.path.join(root, "harness", "pins.json")
+    with open(pj, encoding="utf-8") as f:
+        pins = json.load(f)
+    rec = pins["artefacts"]["report"]["recorded"]
+    for name, a in report["axes"].items():
+        r = rec["axes"][name]
+        for k in ("correct", "corrected_kappa", "decided", "em", "f1", "floor", "kappa_ci95", "missing", "raw_score", "refused_unans"):
+            r[k] = a[k]
+        r["undecided"] = a["wrong_unans"] if name == "en_squad" else a["undecided"]
+    rec["composite_kappa"] = report["composite_kappa_derived_floor"]
+    items_sha = report["inputs"]["items"]["sha256"]
+    rec["items_sha256"] = items_sha
+    with open(pj, "w", encoding="utf-8") as f:
+        json.dump(pins, f, indent=2, sort_keys=True)
+    mpath = os.path.join(root, "exam", "run-manifest-20261214.json")
+    with open(mpath, encoding="utf-8") as f:
+        manifest = json.load(f)
+    manifest["items_sha256"] = items_sha
+    with open(mpath, "w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=2, sort_keys=True)
+    repin(root, "manifest")
+    code, failed = run(root)
+    ok = code == 0 and not failed
+    print("%-4s clean-pass fixture: exit %d (want 0), failed_checks %s" % ("ok" if ok else "FAIL", code, failed))
+    return ok
+
+
+def network_cases():
+    """Feed canned script output through run.network_checks."""
+    with open(os.path.join(ROOT, "harness", "pins.json"), encoding="utf-8") as f:
+        pins = json.load(f)
+    with open(os.path.join(ROOT, "register", "measurements", "nchlt_hours.json"), encoding="utf-8") as f:
+        hours = json.load(f)["languages"]
+    with open(os.path.join(ROOT, "register", "measurements", "nchlt_split_overlap.json"), encoding="utf-8") as f:
+        over = json.load(f)["languages"]
+
+    def canned(mutate=None, fail_on=None, timeouts=None):
+        def script(root, args, timeout=None):
+            if timeouts is not None:
+                timeouts.append(timeout)
+            code = args[args.index("--lang") + 1]
+            if fail_on == (args[0], code):
+                raise RuntimeError("exit 2: simulated failure")
+            if args[0].endswith("nchlt_archive_counts.py"):
+                r = hours[code]
+                out = {"totals": {"hours": r["hours"], "speakers": r["speakers"]}, "train": dict(r["train"]), "test": dict(r["test"])}
+            else:
+                out = {"rows": [dict(over[code], language=code)]}
+            if mutate:
+                mutate(args[0], code, out)
+            return out
+        return script
+
+    def bump_hours(script, code, out):
+        if script.endswith("nchlt_archive_counts.py") and code == "zul":
+            out["totals"]["hours"] += 1
+
+    results = []
+    ok, _ = runner.network_checks(ROOT, pins, script=canned())
+    results.append(("canned matching output: all 22 checks pass", len(ok) == 22 and all(ok.values())))
+    ok, msg = runner.network_checks(ROOT, pins, script=canned(mutate=bump_hours))
+    results.append(("one hours mismatch fails only net_hours_zul",
+                    [k for k, v in ok.items() if not v] == ["net_hours_zul"] and msg["net_hours_zul"].startswith("mismatch")))
+    ok, msg = runner.network_checks(ROOT, pins, script=canned(fail_on=("scripts/split_overlap.py", "xho")))
+    results.append(("a script failure is a failed check, not a match",
+                    [k for k, v in ok.items() if not v] == ["net_overlap_xho"] and "could not run" in msg["net_overlap_xho"]))
+    seen = []
+    runner.network_checks(ROOT, pins, script=canned(timeouts=seen))
+    results.append(("every call gets a timeout", len(seen) == 22 and all(t and t > 0 for t in seen)))
+    ticks = iter(range(0, 10 ** 6, 100))
+    ok, msg = runner.network_checks(ROOT, pins, script=canned(), total_timeout=450, clock=lambda: next(ticks))
+    results.append(("the overall deadline stops further calls",
+                    any(not v for v in ok.values()) and any("deadline" in m for m in msg.values()) and ok["net_hours_afr"]))
+    all_ok = True
+    for label, good in results:
+        all_ok &= good
+        print("%-4s network logic, %s" % ("ok" if good else "FAIL", label))
+    return all_ok
+
+
 CASES = [
     ("swap two responses (one right, one wrong, same axis)", corrupt_swap),
     ("change one zu gold letter on an item the model got right", corrupt_gold),
@@ -150,9 +304,10 @@ def main():
         clean = os.path.join(base, "clean")
         make_tree(clean)
         code, baseline = run(clean)
-        expected = code == 3 and "en_floor" in baseline
+        expected = code == (3 if baseline else 0) and code in (0, 3)
         print("%-4s baseline: clean copy exits %d, failed_checks %s" % ("ok" if expected else "FAIL", code, baseline))
         ok_all &= expected
+        ok_all &= clean_pass_case(base, clean)
         for i, (label, fn) in enumerate(CASES):
             a_root, b_root = os.path.join(base, "a%d" % i), os.path.join(base, "b%d" % i)
             make_tree(a_root)
@@ -167,7 +322,9 @@ def main():
             ok_all &= caught
             print("%-4s %s: original pins exit %d; re-pinned exit %d, new failed checks %s" % (
                 "ok" if caught else "FAIL", label, code_a, code_b, new))
-    print("self-test: %s" % ("every corruption was caught" if ok_all else "FAILED"))
+        ok_all &= input_error_cases(base)
+    ok_all &= network_cases()
+    print("self-test: %s" % ("every case behaved as required" if ok_all else "FAILED"))
     return 0 if ok_all else 1
 
 

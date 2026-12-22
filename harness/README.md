@@ -17,14 +17,14 @@ Exit codes:
 | Code | Meaning |
 |---|---|
 | 0 | every offline claim reproduces within its pinned tolerance |
-| 2 | a pinned input failed verification (sha256, row count or missing file); no numbers are printed |
+| 2 | a pinned input failed verification or could not be read (sha256, row count, missing file, malformed JSON, a response row without `id` or `answer`, a non-string answer, duplicate or unknown ids, malformed `pins.json`); no numbers are printed |
 | 3 | inputs verified, scoring ran, at least one check failed; the failing check ids are printed and listed in `report.json` |
 
 As the repository stands, the exit code is 3. The failing checks are listed under "What the harness found" below.
 
-`python3 harness/run.py --network` also runs `scripts/nchlt_archive_counts.py` and `scripts/split_overlap.py` for the eleven NCHLT languages (afr eng nbl nso sot ssw tsn tso ven xho zul) and compares them with `register/measurements/`. It needs the internet and downloads the public archives. Without `--network` those measurements are reported as "not run (network measurement)" and no figure for them is printed. They were not run when this harness was written. A language whose script fails to run is reported as "could not run" and fails the run; it is never counted as a match.
+`python3 harness/run.py --network` also runs `scripts/nchlt_archive_counts.py` and `scripts/split_overlap.py` for the eleven NCHLT languages (afr eng nbl nso sot ssw tsn tso ven xho zul) and compares them with `register/measurements/`. It needs the internet and downloads the public archives. Without `--network` those measurements are reported as "not run (network measurement)" and no figure for them is printed. They were not run when this harness was written. A language whose script fails to run is reported as "could not run" and fails the run; it is never counted as a match. Each script call has a 300 second timeout and the 22 calls share a 3600 second deadline; calls past the deadline fail. The network results appear in `report.json` under `checks` and `network`.
 
-`python3 harness/self_test.py` corrupts copies of the inputs in a temporary directory and requires the harness to catch each one.
+`python3 harness/self_test.py` corrupts copies of the inputs in a temporary directory and requires the harness to catch each one. It also requires exit 0 on a fixture whose recorded values are made consistent, exit 2 on malformed inputs, and correct `--network` comparison logic on canned script output (no network used). Its baseline check is that the exit code agrees with `failed_checks`, so it does not depend on the current findings.
 
 ## Files
 
@@ -59,6 +59,10 @@ Kappa and floor:
 Interval:
 - Percentile bootstrap over items within each axis, 2000 resamples, seed 20261214, `random.Random(seed)` freshly seeded per axis, 2.5 and 97.5 percentiles by linear interpolation. Each resample recomputes the raw score and the floor from the resampled items, then the kappa. The run says so when the harness and recorded intervals differ by more than 0.01.
 
+Claim states in `claims.json` follow the checks: a claim whose check mismatches is never labelled `reproduced` (it becomes `check failed`), interval claims read `reproduced within tolerance (original resampling scheme unknown)`, and the NCHLT claims read `not run` until `--network` runs. `unverified provenance` and `not reproducible` are fixed labels about provenance, not outcomes.
+
+The `composite` check uses the derived English floor. `composite_recorded_floor` and `en_kappa_recorded_floor` are separate diagnostics under the recorded floor and cannot stand in for the derived result.
+
 Tolerances for the match check: raw 0.0001, kappa 0.0005, floor 0.00005, F1 1e-6, interval endpoints 0.01, counts exact. NCHLT: hours 0.02, overlap percentages 0.001, counts exact.
 
 Responses: duplicate ids, or ids not in the items file, are errors (exit 2). A missing response is undecided on the multiple-choice axes and incorrect on the English axis, and is counted in `missing`.
@@ -73,8 +77,8 @@ Current results, from `python3 harness/run.py`:
 - English floor: recorded 0.5025 (basis "refuse every item"). Refusing every item scores 200 of 400, which is 0.5. Kappa is 0.6100 under the derived floor and 0.6080 under the recorded floor. The cited 0.608 reproduces only under the floor that cannot be derived.
 - English summed token F1: recorded 171.10695304695307, harness 170.66389128415443, a difference of 0.4431. The convention was not adjusted to close it.
 - `exam/run-manifest-20261214.json` pins items_sha256 `0a8f76cc...` for `/workspace/tz/exam-items-remaining.jsonl`. The shipped items file and the report have `ca478371...`. The manifest does not describe the shipped items.
-- Composite: 0.7034 with the recorded English floor, 0.7041 with the derived floor.
-- Failing checks: `en_f1`, `en_floor`, `en_kappa_derived_floor`, `manifest_items_sha`.
+- Composite: 0.7034 with the recorded English floor, 0.7041 with the derived floor (outside the 0.0005 tolerance).
+- Failing checks: `composite`, `en_f1`, `en_floor`, `en_kappa_derived_floor`, `manifest_items_sha`.
 
 ## What the harness does not prove
 

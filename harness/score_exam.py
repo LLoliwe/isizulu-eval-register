@@ -58,10 +58,21 @@ def read_jsonl(path):
 
 
 def load_responses(path, items):
-    """Return {id: answer}. Duplicate or unknown ids are errors."""
+    """Return {id: answer}. Malformed rows, duplicate ids and unknown ids raise ValueError.
+
+    An answer must be a string or null (null counts as a missing response).
+    """
     known = {it["id"] for it in items}
     out = {}
-    for row in read_jsonl(path):
+    try:
+        rows = read_jsonl(path)
+    except ValueError as e:  # json.JSONDecodeError and UnicodeDecodeError are ValueErrors
+        raise ValueError("responses file is not valid JSON lines: %s" % e)
+    for n, row in enumerate(rows, 1):
+        if not isinstance(row, dict) or "id" not in row or "answer" not in row:
+            raise ValueError("response row %d lacks an object with 'id' and 'answer'" % n)
+        if row["answer"] is not None and not isinstance(row["answer"], str):
+            raise ValueError("response row %d: answer is %s, not a string" % (n, type(row["answer"]).__name__))
         rid = row["id"]
         if rid in out:
             raise ValueError("duplicate response id: %s" % rid)

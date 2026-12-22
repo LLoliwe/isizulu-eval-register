@@ -6,7 +6,7 @@ score the exam; compare with the recorded report; write harness/out/report.json
 and harness/out/claims.json; print the table and the findings.
 
 Exit codes: 0 every offline claim reproduces within its pinned tolerance,
-2 an input failed verification (no numbers are printed), 3 a check failed.
+2 an input failed verification or could not be read (no numbers are printed), 3 a check failed.
 --network also runs scripts/nchlt_archive_counts.py and scripts/split_overlap.py.
 """
 import argparse
@@ -15,6 +15,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -89,20 +90,37 @@ def run_checks(pins, items_sha, manifest, axes, composite_derived, composite_rec
         put(p + "_missing", a["missing"] == r["missing"], a["missing"], r["missing"])
         ci_ok = all(within(h, x, tol["ci"]) for h, x in zip(a["kappa_ci95"], r["kappa_ci95"]))
         put("ci_" + p, ci_ok, a["kappa_ci95"], r["kappa_ci95"])
-    put("composite", within(composite_recorded, rec["composite_kappa"], tol["kappa"]), composite_recorded, rec["composite_kappa"])
+    # The headline check uses the derived floor, as the method states. The recorded-floor
+    # composite is a separate, named diagnostic and cannot stand in for it.
+    put("composite", within(composite_derived, rec["composite_kappa"], tol["kappa"]), composite_derived, rec["composite_kappa"])
+    put("composite_recorded_floor", within(composite_recorded, rec["composite_kappa"], tol["kappa"]), composite_recorded, rec["composite_kappa"])
     put("items_sha_vs_report", items_sha == rec["items_sha256"], items_sha, rec["items_sha256"])
     put("manifest_items_sha", items_sha == manifest["items_sha256"], items_sha, manifest["items_sha256"])
     return checks, detail
 
 
-def run_script(root, args):
-    proc = subprocess.run([sys.executable] + args, cwd=root, capture_output=True, text=True)
+CALL_TIMEOUT = 300      # seconds per script call
+TOTAL_TIMEOUT = 3600    # seconds for all 22 calls together
+
+
+def run_script(root, args, timeout=CALL_TIMEOUT):
+    try:
+        proc = subprocess.run([sys.executable] + args, cwd=root, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        raise RuntimeError("timed out after %ss" % timeout)
     if proc.returncode != 0:
-        raise RuntimeError("exit %d: %s" % (proc.returncode, (proc.stderr or proc.stdout).strip()[-300:]))
+        detail = (proc.stderr or proc.stdout).strip()[-300:]
+        try:  # split_overlap.py puts the failed languages in its JSON output
+            failed = json.loads(proc.stdout).get("failed")
+            if failed:
+                detail = "failed languages %s; %s" % (failed, detail)
+        except (ValueError, AttributeError):
+            pass
+        raise RuntimeError("exit %d: %s" % (proc.returncode, detail))
     return json.loads(proc.stdout)
 
 
-def network_checks(root, pins):
+def network_checks(root, pins, script=run_script, total_timeout=TOTAL_TIMEOUT, clock=time.monotonic):
     """Return ({check id: bool}, {check id: message}). A language that errors is a failure, never a match."""
     def load(name):
         with open(os.path.join(root, pins["artefacts"][name]["path"]), encoding="utf-8") as f:
@@ -111,10 +129,18 @@ def network_checks(root, pins):
     t_hours = pins["artefacts"]["nchlt_hours"]["tolerance"]
     t_over = pins["artefacts"]["nchlt_split_overlap"]["tolerance"]
     ok, msg = {}, {}
+    start = clock()
+
+    def call(args):
+        left = total_timeout - (clock() - start)
+        if left <= 0:
+            raise RuntimeError("overall network deadline of %ss exceeded" % total_timeout)
+        return script(root, args, timeout=min(CALL_TIMEOUT, left))
+
     for code in LANGS:
         cid = "net_hours_" + code
         try:
-            m = run_script(root, ["scripts/nchlt_archive_counts.py", "--lang", code, "--json"])
+            m = call(["scripts/nchlt_archive_counts.py", "--lang", code, "--json"])
             r = hours_rec[code]
             diffs = []
             if not within(m["totals"]["hours"], r["hours"], t_hours["hours"]):
@@ -130,7 +156,7 @@ def network_checks(root, pins):
             ok[cid], msg[cid] = False, "could not run: %s" % e
         cid = "net_overlap_" + code
         try:
-            out = run_script(root, ["scripts/split_overlap.py", "--lang", code, "--json"])
+            out = call(["scripts/split_overlap.py", "--lang", code, "--json"])
             rows = [x for x in out["rows"] if x["language"] == code]
             if not rows:
                 raise RuntimeError("no row for %s; failed: %s" % (code, out.get("failed")))
@@ -165,9 +191,18 @@ def main(argv=None):
     root = os.path.abspath(args.root)
     out_dir = args.out or os.path.join(root, "harness", "out")
 
-    with open(os.path.join(root, "harness", "pins.json"), encoding="utf-8") as f:
-        pins = json.load(f)
-    problems = verify(root, pins)
+    def refuse(lines):
+        print("INPUT VERIFICATION FAILED. No numbers are printed.")
+        for ln in lines:
+            print("  " + ln)
+        return 2
+
+    try:
+        with open(os.path.join(root, "harness", "pins.json"), encoding="utf-8") as f:
+            pins = json.load(f)
+        problems = verify(root, pins)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+        return refuse(["pins.json unusable: %s: %s" % (type(e).__name__, e)])
     if problems:
         print("INPUT VERIFICATION FAILED. No numbers are printed.")
         for p in problems:
@@ -176,17 +211,15 @@ def main(argv=None):
 
     art = pins["artefacts"]
     path = lambda n: os.path.join(root, art[n]["path"])  # noqa: E731
-    items = sx.read_jsonl(path("items"))
     try:
+        items = sx.read_jsonl(path("items"))
         responses = sx.load_responses(path("responses"), items)
-    except ValueError as e:
-        print("INPUT VERIFICATION FAILED. No numbers are printed.\n  " + str(e))
-        return 2
-    with open(path("manifest"), encoding="utf-8") as f:
-        manifest = json.load(f)
-    items_sha = sha256_file(path("items"))
-
-    axes, composite_derived = sx.score_all(items, responses)
+        with open(path("manifest"), encoding="utf-8") as f:
+            manifest = json.load(f)
+        items_sha = sha256_file(path("items"))
+        axes, composite_derived = sx.score_all(items, responses)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, ZeroDivisionError) as e:
+        return refuse(["%s: %s" % (type(e).__name__, e)])
     rec = art["report"]["recorded"]
     composite_recorded = sum(
         sx.kappa(axes[n]["raw_score"], rec["axes"][n]["floor"]) if n == "en_squad" else axes[n]["corrected_kappa"]
@@ -198,6 +231,7 @@ def main(argv=None):
         net_ok, net_msg = network_checks(root, pins)
         for cid in net_ok:
             checks[cid] = net_ok[cid]
+            detail[cid] = {"ok": net_ok[cid], "message": net_msg[cid]}
 
     en = axes["en_squad"]
     f1_diff = en["f1"] - rec["axes"]["en_squad"]["f1"]
@@ -206,10 +240,12 @@ def main(argv=None):
         "en_kappa_derived_floor": en["corrected_kappa"],
         "en_kappa_recorded_floor": sx.kappa(en["raw_score"], rec["axes"]["en_squad"]["floor"]),
         "composite_derived_floor": composite_derived, "composite_recorded_floor": composite_recorded,
-        "composite": composite_recorded, "items_sha": items_sha, "manifest_items_sha": manifest["items_sha256"],
+        "composite": composite_derived, "items_sha": items_sha, "manifest_items_sha": manifest["items_sha256"],
         "en_raw": en["raw_score"], "en_em": en["em"], "en_refusals": en["refused_unans"], "en_wrong_unans": en["wrong_unans"],
         "en_kappa": en["corrected_kappa"], "ci_en": en["kappa_ci95"], "lang_codes": LANGS,
     }
+    for name, lang in sx.AXES:
+        values["ci_gap_" + lang] = max(abs(h - x) for h, x in zip(axes[name]["kappa_ci95"], rec["axes"][name]["kappa_ci95"]))
     for ax in ("zu", "xh"):
         a = axes[ax + "_mcq"]
         values.update({ax + "_raw": a["raw_score"], ax + "_floor": a["floor"], ax + "_kappa": a["corrected_kappa"], "ci_" + ax: a["kappa_ci95"]})
@@ -259,8 +295,9 @@ def main(argv=None):
     print("en under the recorded floor %.4f: kappa %.4f (recorded %s), match %s" % (
         rec["axes"]["en_squad"]["floor"], values["en_kappa_recorded_floor"], rec["axes"]["en_squad"]["corrected_kappa"],
         "yes" if checks["en_kappa_recorded_floor"] else "no"))
-    print("composite kappa: %.4f with the recorded English floor (recorded %s), %.4f with the derived floor" % (
-        composite_recorded, rec["composite_kappa"], composite_derived))
+    print("composite kappa (recorded %s): %.4f with the derived floor, match %s; %.4f with the recorded English floor, match %s" % (
+        rec["composite_kappa"], composite_derived, "yes" if checks["composite"] else "no",
+        composite_recorded, "yes" if checks["composite_recorded_floor"] else "no"))
     print("en detail: em %d, correct refusals %d, wrong answers on unanswerable %d, correct %d of %d, F1 sum %r" % (
         en["em"], en["refused_unans"], en["wrong_unans"], en["correct"], en["n"], en["f1"]))
     for ax in ("zu", "xh"):
