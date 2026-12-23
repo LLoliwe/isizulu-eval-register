@@ -12,8 +12,9 @@
     "mcq": "Answer the multiple-choice question below about the passage. The question is in {langname}.\nPassage:\n{passage}\n\n{question}\n\nReply with exactly one capital letter: A, B, C or D. No other text.",
     "span": "Answer the question using only the passage below.\nPassage:\n{passage}\n\nQuestion: {question}\n\nReply with the shortest exact span from the passage that answers the question, and nothing else. If the passage does not contain the answer, reply exactly: it does not say"
   },
-  "items_path": "/workspace/tz/exam-items-remaining.jsonl",
-  "items_sha256": "0a8f76ccae26e50d2fd3fe78b75d7c6aad93252e0f244f7e0d9d9f49570f7d3b",
+  "items_path": "exam/items-800.jsonl",
+  "items_sha256": "ca47837148434872f13b90f9dfcca04e19486f6a7dc2ad05205f6e8583f47413",
+  "items_source_note": "The run read an intermediate copy of the same 800 items at /workspace/tz/exam-items-remaining.jsonl, sha256 0a8f76ccae26e50d2fd3fe78b75d7c6aad93252e0f244f7e0d9d9f49570f7d3b, which is not shipped. The frozen exam in this repository is exam/items-800.jsonl, sha256 ca47837148434872f13b90f9dfcca04e19486f6a7dc2ad05205f6e8583f47413, and that is the file the report scores and register/croissant.json publishes.",
   "runner_sha256": "0b393811d64d335edbdf7b34e87e656c76d959e7159153e6da812be42962a212",
   "temperature": 0.0,
   "max_output_tokens": 512,
