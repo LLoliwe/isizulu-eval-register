@@ -11,6 +11,8 @@ Four files, and one paragraph on what they do not prove.
 
 The exam has three axes and they are not the same task. English is extractive question answering over a passage, with 200 answerable and 200 unanswerable items. isiZulu and isiXhosa are four-option multiple choice from a passage. A single composite number hides that, which is why the report gives one kappa per axis.
 
+Why the mix: SQuAD 2.0 dev is what supplies the unanswerable items, which the refusal axis needs, and Belebele is what supplies parallel reading-comprehension items in isiZulu and isiXhosa at this size. The three axes are different tasks, so the report gives a kappa per axis, and its single composite is labelled as a summary of those rather than a score in its own right.
+
 ## What this does not prove
 
 - 800 items is a small exam. A difference of a few points between two models on one axis is inside the noise, and the report's interval says so.
