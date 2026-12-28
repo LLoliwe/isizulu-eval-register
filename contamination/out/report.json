@@ -6,7 +6,7 @@
   "FLORES-200 zul_Latn could not be read: HTTP 401 from https://datasets-server.huggingface.co/rows: {\"error\":\"The dataset does not exist, or is not accessible without authentication (private or gated). Please check the spelling of the dataset name or retry with authentication.\"}"
  ],
  "findings": [
-  "holdout/MANIFEST.md gives isiZulu 112 held back; exam/items-800.jsonl holds 200 isiZulu items. The manifest describes the held-back set, not the shipped exam, so exam/README.md's sentence that the exam's counts by language, suite, type and gold letter are given in the manifest does not hold for this field.",
+  "holdout/MANIFEST.md gives isiZulu 112 held back; exam/items-800.jsonl holds 200 isiZulu items. The manifest describes a separate 312-item held-back set that is not part of the shipped exam, so the two counts are not comparable.",
   "holdout/MANIFEST.md gives gold A 70 for the 312 held-back items; the 400 shipped Belebele items in exam/items-800.jsonl carry gold A 94 (isiZulu 47, isiXhosa 47).",
   "holdout/MANIFEST.md gives gold B 94 for the 312 held-back items; the 400 shipped Belebele items in exam/items-800.jsonl carry gold B 116 (isiZulu 58, isiXhosa 58).",
   "holdout/MANIFEST.md gives gold C 77 for the 312 held-back items; the 400 shipped Belebele items in exam/items-800.jsonl carry gold C 94 (isiZulu 47, isiXhosa 47).",
@@ -65,7 +65,7 @@
    },
    "disjointness_of_held_back_and_shipped_items": "not run (the manifest publishes no held-back ids or text, by design, so whether any held-back item is also in the shipped exam cannot be checked from this repository)",
    "findings": [
-    "holdout/MANIFEST.md gives isiZulu 112 held back; exam/items-800.jsonl holds 200 isiZulu items. The manifest describes the held-back set, not the shipped exam, so exam/README.md's sentence that the exam's counts by language, suite, type and gold letter are given in the manifest does not hold for this field.",
+    "holdout/MANIFEST.md gives isiZulu 112 held back; exam/items-800.jsonl holds 200 isiZulu items. The manifest describes a separate 312-item held-back set that is not part of the shipped exam, so the two counts are not comparable.",
     "holdout/MANIFEST.md gives gold A 70 for the 312 held-back items; the 400 shipped Belebele items in exam/items-800.jsonl carry gold A 94 (isiZulu 47, isiXhosa 47).",
     "holdout/MANIFEST.md gives gold B 94 for the 312 held-back items; the 400 shipped Belebele items in exam/items-800.jsonl carry gold B 116 (isiZulu 58, isiXhosa 58).",
     "holdout/MANIFEST.md gives gold C 77 for the 312 held-back items; the 400 shipped Belebele items in exam/items-800.jsonl carry gold C 94 (isiZulu 47, isiXhosa 47).",
