@@ -20,7 +20,7 @@
   }
  ],
  "datePublished": "2026-12-06",
- "dateModified": "2026-12-22",
+ "dateModified": "2026-12-28",
  "inLanguage": [
   "zu",
   "xh",
@@ -102,8 +102,8 @@
    "name": "README.md",
    "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/README.md",
    "encodingFormat": "text/markdown",
-   "contentSize": "4416",
-   "sha256": "c235ffd75849341e2b9884c1ae6d963b4dde98db79c074a73a4c74d45d5bbd50"
+   "contentSize": "6466",
+   "sha256": "d316bcad7483513bf25b461a6af40815d31709768c4d3c8244fc251afb8949a0"
   },
   {
    "@type": "cr:FileObject",
@@ -210,8 +210,8 @@
    "name": "exam/README.md",
    "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/exam/README.md",
    "encodingFormat": "text/markdown",
-   "contentSize": "2221",
-   "sha256": "e51b7e13d637b32b0e3082ad3e7f4b6307bdde680bc3ea83ca29b05aa9dafc27"
+   "contentSize": "2931",
+   "sha256": "25850c7d277d10f3f334adc0386b01e768bfba214e953f0e28b296339ad1c607"
   },
   {
    "@type": "cr:FileObject",
@@ -246,8 +246,8 @@
    "name": "exam/run-manifest-20261214.json",
    "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/exam/run-manifest-20261214.json",
    "encodingFormat": "application/json",
-   "contentSize": "1968",
-   "sha256": "39bca8adf0cca8f070e7b28c2c5eadca80c3de30c40d25feb3ad754803574c16"
+   "contentSize": "2381",
+   "sha256": "450d9e3c28bf0ff496c0ebb9d8dabcfa08def91b7a3dc78508b8dc10a9d71be3"
   },
   {
    "@type": "cr:FileObject",
