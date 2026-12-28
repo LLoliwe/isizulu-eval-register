@@ -47,11 +47,17 @@ def make_tree(dst):
 def run(root):
     p = subprocess.run([sys.executable, os.path.join(HERE, "run.py"), "--root", root], capture_output=True, text=True)
     report = os.path.join(root, "harness", "out", "report.json")
-    failed = []
+    failed, findings = [], []
     if os.path.exists(report):
         with open(report, encoding="utf-8") as f:
-            failed = json.load(f)["failed_checks"]
-    return p.returncode, failed
+            doc = json.load(f)
+        failed, findings = doc["failed_checks"], doc.get("findings", [])
+    return p.returncode, failed, findings
+
+
+def run_findings(root):
+    """Exit code, failed checks and findings; findings are what this test is about."""
+    return run(root)
 
 
 def repin(root, name):
@@ -189,7 +195,7 @@ def input_error_cases(base):
         root = os.path.join(base, "e%d" % i)
         make_tree(root)
         repin(root, fn(root))
-        code, _ = run(root)
+        code, _unused, _f = run(root)
         ok = code == 2
         ok_all &= ok
         print("%-4s input error, %s: exit %d (want 2)" % ("ok" if ok else "FAIL", label, code))
@@ -197,7 +203,7 @@ def input_error_cases(base):
     make_tree(root)
     with open(os.path.join(root, "harness", "pins.json"), "w", encoding="utf-8") as f:
         f.write("{ not json")
-    code, _ = run(root)
+    code, _unused, _f = run(root)
     ok = code == 2
     ok_all &= ok
     print("%-4s input error, malformed pins.json: exit %d (want 2)" % ("ok" if ok else "FAIL", code))
@@ -231,9 +237,44 @@ def clean_pass_case(base, root_for_report):
     with open(mpath, "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2, sort_keys=True)
     repin(root, "manifest")
-    code, failed = run(root)
+    code, failed, _findings = run(root)
     ok = code == 0 and not failed
     print("%-4s clean-pass fixture: exit %d (want 0), failed_checks %s" % ("ok" if ok else "FAIL", code, failed))
+    return ok
+
+
+def manifest_finding_case(base):
+    """The manifest finding must fire only when the manifest's items hash differs from the shipped one.
+
+    The exit code never depended on findings, which is how an unconditional sentence
+    shipped once. So this asserts on the findings themselves, and it carries both
+    directions: absent when the hashes agree, present when they do not.
+    """
+    ok = True
+    same = os.path.join(base, "mf-same")
+    make_tree(same)
+    code, _failed, findings = run(same)
+    quiet = [f for f in findings if f.startswith("Manifest items_sha256")]
+    ok_same = not quiet
+    ok &= ok_same
+    print("%-4s manifest finding stays quiet when the hashes match: exit %d, manifest findings %d" % (
+        "ok" if ok_same else "FAIL", code, len(quiet)))
+
+    differ = os.path.join(base, "mf-differ")
+    make_tree(differ)
+    mpath = os.path.join(differ, "exam", "run-manifest-20261214.json")
+    with open(mpath, encoding="utf-8") as f:
+        manifest = json.load(f)
+    manifest["items_sha256"] = "0" * 64
+    with open(mpath, "w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=2, sort_keys=True)
+    repin(differ, "manifest")
+    code, _failed, findings = run(differ)
+    loud = [f for f in findings if f.startswith("Manifest items_sha256")]
+    ok_differ = bool(loud)
+    ok &= ok_differ
+    print("%-4s manifest finding fires when the hashes differ: exit %d, manifest findings %d" % (
+        "ok" if ok_differ else "FAIL", code, len(loud)))
     return ok
 
 
@@ -303,20 +344,21 @@ def main():
     with tempfile.TemporaryDirectory() as base:
         clean = os.path.join(base, "clean")
         make_tree(clean)
-        code, baseline = run(clean)
+        code, baseline, _findings = run(clean)
         expected = code == (3 if baseline else 0) and code in (0, 3)
         print("%-4s baseline: clean copy exits %d, failed_checks %s" % ("ok" if expected else "FAIL", code, baseline))
         ok_all &= expected
         ok_all &= clean_pass_case(base, clean)
+        ok_all &= manifest_finding_case(base)
         for i, (label, fn) in enumerate(CASES):
             a_root, b_root = os.path.join(base, "a%d" % i), os.path.join(base, "b%d" % i)
             make_tree(a_root)
             fn(a_root)
-            code_a, _ = run(a_root)
+            code_a, _unused, _f = run(a_root)
             make_tree(b_root)
             name = fn(b_root)
             repin(b_root, name)
-            code_b, failed_b = run(b_root)
+            code_b, failed_b, _f = run(b_root)
             new = sorted(set(failed_b) - set(baseline))
             caught = code_a == 2 and code_b != 0 and bool(new)
             ok_all &= caught
