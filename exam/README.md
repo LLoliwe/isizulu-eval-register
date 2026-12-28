@@ -20,6 +20,6 @@ Why the mix: SQuAD 2.0 dev is what supplies the unanswerable items, which the re
 - One scorer produced them. A second scorer written independently from the stated conventions has not yet been run over this set.
 - No human adjudicated any item. Where the scorer and a reader would disagree, nothing here records that.
 - The isiZulu and isiXhosa items are translations of English questions. A low score on them measures competence at translated items, not competence at isiZulu.
-- **Difficulty is not recorded, because the source corpora carry no difficulty label.** There is no easy/hard band on any item, and none is claimed here. Counts by language, suite, type and gold letter are given in `holdout/MANIFEST.md`; a difficulty band is not available and is not invented.
+- **Difficulty is not recorded, because the source corpora carry no difficulty label.** There is no easy/hard band on any item, and none is claimed here. The exam's own counts are 800 items: 400 English (SQuAD 2.0 dev, 200 answerable and 200 unanswerable), 200 isiZulu and 200 isiXhosa (Belebele, four-option multiple choice), with gold letters across the 400 Belebele items of A 94, B 116, C 94, D 96, which is A 47, B 58, C 47, D 48 in each language half. `holdout/MANIFEST.md` gives counts for the 312 held-back items only, a separate set that is not part of this exam; a difficulty band is not available and is not invented.
 
 Licences for the items are in `LICENCE-ITEMS.md` and are not the repository's MIT licence.

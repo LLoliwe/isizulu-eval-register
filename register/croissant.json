@@ -246,8 +246,8 @@
    "name": "exam/run-manifest-20261214.json",
    "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/exam/run-manifest-20261214.json",
    "encodingFormat": "application/json",
-   "contentSize": "1968",
-   "sha256": "39bca8adf0cca8f070e7b28c2c5eadca80c3de30c40d25feb3ad754803574c16"
+   "contentSize": "2381",
+   "sha256": "450d9e3c28bf0ff496c0ebb9d8dabcfa08def91b7a3dc78508b8dc10a9d71be3"
   },
   {
    "@type": "cr:FileObject",
