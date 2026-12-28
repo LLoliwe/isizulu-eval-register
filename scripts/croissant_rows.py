@@ -3,7 +3,8 @@
 
 The two measurement files are nested by language code, which a recordSet cannot read as rows. This script
 flattens them into one array of row objects, so a consumer reading records gets data rather than examples.
-It is the only source of register/measurements/croissant_rows.json: run it from the repository root after
+It is the only source of register/measurements/croissant_languages_rows.json and
+register/measurements/croissant_splits_rows.json: run it from the repository root after
 either measurement file changes, and commit the result with the change that caused it.
 
     python3 scripts/croissant_rows.py
