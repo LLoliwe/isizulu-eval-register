@@ -83,7 +83,7 @@ Current results, from `python3 harness/run.py`:
 ## What the harness does not prove
 
 - That the frozen responses came from google/gemini-3.5-flash-lite. It scores the responses file as given. The manifest pins the items, so the inputs are pinned, but the responses came from a paid OpenRouter call that cannot be repeated from the repository, and that is why the model claim stays unverified provenance.
-- Anything about contamination. Every item is from a public benchmark (SQuAD 2.0 dev, Belebele), so the scores are contaminated upper bounds, as the manifest says. No contamination check was run.
+- Anything about contamination of these scores. Every item is from a public benchmark (SQuAD 2.0 dev, Belebele), so the scores are contaminated upper bounds, as the manifest says. This harness runs no contamination check. `contamination/check.py` is where that work lives: it measures item-level overlap between the exam and the corpora it can reach, and it cannot tell whether a model saw any item. A clean result there would not make these scores clean, and no figure here depends on it.
 - That kappa measures more than distance above a constant strategy. The floor is the score of one constant guess, not a measure of chance on an unknown answer distribution.
 - Anything about R1 (accuracy 0.3883), R2 (WER 37.91, CER 7.89) or R3c (loss 7.434 to 4.893). They need code, data or a GPU run that is not in the repository. They are listed in `claims.json` as not reproducible from public inputs. R3a and R3b are invalid and are not to be cited.
 - The NCHLT figures, unless you run with `--network`. Their pins verify that the measurement files are unchanged; they do not show that the archive still gives those numbers.
