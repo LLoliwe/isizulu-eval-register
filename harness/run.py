@@ -253,9 +253,12 @@ def main(argv=None):
     results = {"checks": checks, "values": values, "network": net_ok}
     claim_list = claims.build_claims(results)
 
-    findings = [
-        "Manifest items_sha256 %s (items_path %s) differs from the shipped items file and the report: %s." % (
-            manifest["items_sha256"], manifest["items_path"], items_sha),
+    findings = []
+    if manifest["items_sha256"] != items_sha:
+        findings.append(
+            "Manifest items_sha256 %s (items_path %s) differs from the shipped items file and the report: %s." % (
+                manifest["items_sha256"], manifest["items_path"], items_sha))
+    findings += [
         "English summed token F1: recorded %r, harness %r, difference %r (harness is lower by %.4f). The convention was not adjusted." % (
             rec["axes"]["en_squad"]["f1"], en["f1"], f1_diff, -f1_diff),
         "English floor: recorded %s (basis '%s'), derived %s (refuse-every-item scores %d of %d). Kappa is %.4f under the derived floor and %.4f under the recorded floor; recorded kappa is %s." % (

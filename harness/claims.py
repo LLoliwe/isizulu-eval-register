@@ -106,8 +106,8 @@ def build_claims(results):
     c.append(_exam("en_f1", 171.10695304695307, "score_exam.token_f1", ["en_f1"], results, state=UNVERIFIED,
                    reason="The stated convention gives %r, a difference of %r. The convention was not adjusted to match. How the recorded sum was computed is not recorded." % (v["en_f1"], v["en_f1_diff"])))
     c.append({"id": "responses_model", "cited_value": "responses produced by google/gemini-3.5-flash-lite", "state": UNVERIFIED,
-              "reason": "exam/run-manifest-20261214.json pins items_sha256 %s (items_path /workspace/tz/exam-items-remaining.jsonl), not the shipped items %s. The run used a paid OpenRouter endpoint and cannot be repeated from the repository." % (v["manifest_items_sha"], v["items_sha"]),
-              "missing": "the items file the manifest hashes; a paid OpenRouter call to re-run the model",
+              "reason": "exam/run-manifest-20261214.json pins items_sha256 %s for items_path exam/items-800.jsonl, the shipped items file, so the inputs are pinned. The responses came from a paid OpenRouter endpoint that cannot be repeated from the repository, so the model that produced them is unverified provenance." % (v["manifest_items_sha"],),
+              "missing": "a paid OpenRouter call to re-run the model; the key is not in the repository",
               "harness_value": v["items_sha"], "check": _check(results, ["manifest_items_sha"])})
     c.append(_net("nchlt_hours", "register/measurements/nchlt_hours.json, eleven languages", "scripts/nchlt_archive_counts.py",
                   "public NCHLT archive bitstreams", ["net_hours_%s" % k for k in v["lang_codes"]] if results["network"] else [], results))

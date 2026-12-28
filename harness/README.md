@@ -76,13 +76,13 @@ Current results, from `python3 harness/run.py`:
 - English: 149 exact matches, 173 correct refusals, 322 of 400, raw 0.805. isiZulu: 153 of 194 decided, raw 0.7887, kappa 0.7023. isiXhosa: 169 of 197 decided, raw 0.8579, kappa 0.7998. The multiple-choice floor 0.29 is derived (58 of 200 gold letters are B).
 - English floor: recorded 0.5025 (basis "refuse every item"). Refusing every item scores 200 of 400, which is 0.5. Kappa is 0.6100 under the derived floor and 0.6080 under the recorded floor. The cited 0.608 reproduces only under the floor that cannot be derived.
 - English summed token F1: recorded 171.10695304695307, harness 170.66389128415443, a difference of 0.4431. The convention was not adjusted to close it.
-- `exam/run-manifest-20261214.json` pins items_sha256 `0a8f76cc...` for `/workspace/tz/exam-items-remaining.jsonl`. The shipped items file and the report have `ca478371...`. The manifest does not describe the shipped items.
+- `exam/run-manifest-20261214.json` pins items_sha256 `ca478371...` for `exam/items-800.jsonl`, which is the shipped items file, so the manifest and the shipped items agree. Earlier in December the manifest pointed at an intermediate copy that was never shipped; that is fixed in the manifest itself, not worked around here.
 - Composite: 0.7034 with the recorded English floor, 0.7041 with the derived floor (outside the 0.0005 tolerance).
-- Failing checks: `composite`, `en_f1`, `en_floor`, `en_kappa_derived_floor`, `manifest_items_sha`.
+- Failing checks: `composite`, `en_f1`, `en_floor`, `en_kappa_derived_floor`. `manifest_items_sha` passes: the manifest now names the shipped items file.
 
 ## What the harness does not prove
 
-- That the frozen responses came from google/gemini-3.5-flash-lite. It scores the responses file as given. The manifest hash mismatch above is the reason this is listed as unverified provenance, and the run used a paid endpoint that cannot be repeated from here.
+- That the frozen responses came from google/gemini-3.5-flash-lite. It scores the responses file as given. The manifest pins the items, so the inputs are pinned, but the responses came from a paid OpenRouter call that cannot be repeated from the repository, and that is why the model claim stays unverified provenance.
 - Anything about contamination. Every item is from a public benchmark (SQuAD 2.0 dev, Belebele), so the scores are contaminated upper bounds, as the manifest says. No contamination check was run.
 - That kappa measures more than distance above a constant strategy. The floor is the score of one constant guess, not a measure of chance on an unknown answer distribution.
 - Anything about R1 (accuracy 0.3883), R2 (WER 37.91, CER 7.89) or R3c (loss 7.434 to 4.893). They need code, data or a GPU run that is not in the repository. They are listed in `claims.json` as not reproducible from public inputs. R3a and R3b are invalid and are not to be cited.

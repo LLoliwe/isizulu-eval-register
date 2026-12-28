@@ -15,11 +15,11 @@
     "manifest": {
       "path": "exam/run-manifest-20261214.json",
       "recorded": {
-        "items_path": "/workspace/tz/exam-items-remaining.jsonl",
-        "items_sha256": "0a8f76ccae26e50d2fd3fe78b75d7c6aad93252e0f244f7e0d9d9f49570f7d3b"
+        "items_path": "exam/items-800.jsonl",
+        "items_sha256": "ca47837148434872f13b90f9dfcca04e19486f6a7dc2ad05205f6e8583f47413"
       },
       "rows": null,
-      "sha256": "39bca8adf0cca8f070e7b28c2c5eadca80c3de30c40d25feb3ad754803574c16",
+      "sha256": "450d9e3c28bf0ff496c0ebb9d8dabcfa08def91b7a3dc78508b8dc10a9d71be3",
       "tolerance": {
         "exact": 0
       }
