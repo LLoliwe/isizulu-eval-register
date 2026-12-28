@@ -372,14 +372,12 @@ def holdout_consistency(items, manifest_text, run_manifest):
             faults.append("holdout consistency check failed: %s" % name)
 
     # The shipped files describe the 400 items that were run; the manifest describes 312 that were not.
-    # exam/README.md says the counts by language, suite, type and gold letter are given in the manifest,
-    # so every place the two sets of counts differ is printed, as the brief asks.
+    # The two sets are different populations, so every place their counts differ is printed, as the brief asks.
     for l in ("zu", "xh"):
         if got["lang"][l] != implied["lang"][l]:
             findings.append("holdout/MANIFEST.md gives %s %d held back; exam/items-800.jsonl holds %d %s items. The "
-                            "manifest describes the held-back set, not the shipped exam, so exam/README.md's sentence that the "
-                            "exam's counts by language, suite, type and gold letter are given in the manifest does "
-                            "not hold for this field."
+                            "manifest describes a separate 312-item held-back set that is not part of the shipped "
+                            "exam, so the two counts are not comparable."
                             % ({"zu": "isiZulu", "xh": "isiXhosa"}[l], got["lang"][l], implied["lang"][l],
                                {"zu": "isiZulu", "xh": "isiXhosa"}[l]))
     for g in "ABCD":
