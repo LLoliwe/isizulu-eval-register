@@ -9,7 +9,7 @@ Two record sets:
 - `nchlt-languages`, 11 rows: one per language in the NCHLT corpus, read from `register/measurements/nchlt_hours.json`.
 - `nchlt-splits`, 22 rows: one per language and split (train and test), read from `register/measurements/nchlt_split_overlap.json`.
 
-33 rows in total. Both measurement files are committed, are named in the file's `distribution` list, and each is pinned with its sha256 and byte size. Every one of the 14 distributions is pinned the same way, so the loader reads the exact bytes the register measured rather than whatever is at a branch tip.
+33 rows in total. Both measurement files are committed, are named in the file's `distribution` list, and each is pinned with its sha256 and byte size. Every one of the 31 distributions is pinned the same way, so the loader reads the exact bytes the register measured rather than whatever is at a branch tip.
 
 ## The two defects that made a valid-looking file return nothing
 

@@ -2,10 +2,12 @@
  "@context": {
   "@language": "en",
   "@vocab": "https://schema.org/",
-  "citeAs": "cr:citeAs",
-  "column": "cr:column",
   "conformsTo": "dct:conformsTo",
   "cr": "http://mlcommons.org/croissant/",
+  "dct": "http://purl.org/dc/terms/",
+  "sc": "https://schema.org/",
+  "citeAs": "cr:citeAs",
+  "column": "cr:column",
   "rai": "http://mlcommons.org/croissant/RAI/",
   "data": {
    "@id": "cr:data",
@@ -15,7 +17,6 @@
    "@id": "cr:dataType",
    "@type": "@vocab"
   },
-  "dct": "http://purl.org/dc/terms/",
   "examples": {
    "@id": "cr:examples",
    "@type": "@json"
@@ -38,7 +39,6 @@
   "regex": "cr:regex",
   "repeated": "cr:repeated",
   "replace": "cr:replace",
-  "sc": "https://schema.org/",
   "separator": "cr:separator",
   "source": "cr:source",
   "subField": "cr:subField",
@@ -388,7 +388,7 @@
   },
   {
    "@type": "cr:FileObject",
-   "@id": "croissant_languages_rows.json",
+   "@id": "#croissant-languages-rows-json",
    "name": "register/measurements/croissant_languages_rows.json",
    "description": "Derived row file for the Croissant recordSets, written only by scripts/croissant_rows.py.",
    "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/register/measurements/croissant_languages_rows.json",
@@ -398,7 +398,7 @@
   },
   {
    "@type": "cr:FileObject",
-   "@id": "croissant_splits_rows.json",
+   "@id": "#croissant-splits-rows-json",
    "name": "register/measurements/croissant_splits_rows.json",
    "description": "Derived row file for the Croissant recordSets, written only by scripts/croissant_rows.py.",
    "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/register/measurements/croissant_splits_rows.json",
@@ -408,6 +408,231 @@
   }
  ],
  "recordSet": [
+  {
+   "@type": "cr:RecordSet",
+   "name": "exam_items_800",
+   "description": "The 800 frozen exam items: 400 English from SQuAD 2.0 dev, 200 isiZulu and 200 isiXhosa from Belebele. Item licences are CC BY-SA 4.0 and are set out in exam/LICENCE-ITEMS.md.",
+   "data": [
+    {
+     "@type": "cr:DataSource",
+     "fileObject": {
+      "@id": "#exam-items-800-jsonl"
+     }
+    }
+   ],
+   "field": [
+    {
+     "@type": "cr:Field",
+     "name": "id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "#exam-items-800-jsonl"
+      },
+      "extract": {
+       "column": "id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "name": "lang",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "#exam-items-800-jsonl"
+      },
+      "extract": {
+       "column": "lang"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "name": "suite",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "#exam-items-800-jsonl"
+      },
+      "extract": {
+       "column": "suite"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "name": "type",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "#exam-items-800-jsonl"
+      },
+      "extract": {
+       "column": "type"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "name": "question",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "#exam-items-800-jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "name": "gold",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "#exam-items-800-jsonl"
+      },
+      "extract": {
+       "column": "gold"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "name": "licence",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "#exam-items-800-jsonl"
+      },
+      "extract": {
+       "column": "licence"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "name": "backtranslation_verdicts",
+   "description": "184 verdicts from the mechanical back-translation audit of paired-failure option sets. A faithful verdict means the option set still carries the same distinctions; it is not a first-language judgement.",
+   "data": [
+    {
+     "@type": "cr:DataSource",
+     "fileObject": {
+      "@id": "#backtranslation-verdicts-jsonl"
+     }
+    }
+   ],
+   "field": [
+    {
+     "@type": "cr:Field",
+     "name": "item_index",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "#backtranslation-verdicts-jsonl"
+      },
+      "extract": {
+       "column": "item_index"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "name": "subject",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "#backtranslation-verdicts-jsonl"
+      },
+      "extract": {
+       "column": "subject"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "name": "verdict",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "#backtranslation-verdicts-jsonl"
+      },
+      "extract": {
+       "column": "verdict"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "name": "min_pair_score",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "#backtranslation-verdicts-jsonl"
+      },
+      "extract": {
+       "column": "min_pair_score"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "name": "mean_pair_score",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "#backtranslation-verdicts-jsonl"
+      },
+      "extract": {
+       "column": "mean_pair_score"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "name": "gold_maps_to_gold",
+     "dataType": "sc:Boolean",
+     "source": {
+      "fileObject": {
+       "@id": "#backtranslation-verdicts-jsonl"
+      },
+      "extract": {
+       "column": "gold_maps_to_gold"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "name": "model",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "#backtranslation-verdicts-jsonl"
+      },
+      "extract": {
+       "column": "model"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "name": "qc_class",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "#backtranslation-verdicts-jsonl"
+      },
+      "extract": {
+       "column": "qc_class"
+      }
+     }
+    }
+   ]
+  },
   {
    "@type": "cr:RecordSet",
    "name": "nchlt-languages",
@@ -420,7 +645,7 @@
      "dataType": "sc:Text",
      "source": {
       "fileObject": {
-       "@id": "croissant_languages_rows.json"
+       "@id": "#croissant-languages-rows-json"
       },
       "extract": {
        "jsonPath": "$[*].language"
@@ -435,7 +660,7 @@
      "dataType": "sc:Text",
      "source": {
       "fileObject": {
-       "@id": "croissant_languages_rows.json"
+       "@id": "#croissant-languages-rows-json"
       },
       "extract": {
        "jsonPath": "$[*].language_name"
@@ -450,7 +675,7 @@
      "dataType": "sc:Float",
      "source": {
       "fileObject": {
-       "@id": "croissant_languages_rows.json"
+       "@id": "#croissant-languages-rows-json"
       },
       "extract": {
        "jsonPath": "$[*].hours"
@@ -465,7 +690,7 @@
      "dataType": "sc:Integer",
      "source": {
       "fileObject": {
-       "@id": "croissant_languages_rows.json"
+       "@id": "#croissant-languages-rows-json"
       },
       "extract": {
        "jsonPath": "$[*].speakers"
@@ -480,7 +705,7 @@
      "dataType": "sc:Float",
      "source": {
       "fileObject": {
-       "@id": "croissant_languages_rows.json"
+       "@id": "#croissant-languages-rows-json"
       },
       "extract": {
        "jsonPath": "$[*].paper_hours"
@@ -495,7 +720,7 @@
      "dataType": "sc:Integer",
      "source": {
       "fileObject": {
-       "@id": "croissant_languages_rows.json"
+       "@id": "#croissant-languages-rows-json"
       },
       "extract": {
        "jsonPath": "$[*].test_transcripts"
@@ -510,7 +735,7 @@
      "dataType": "sc:Integer",
      "source": {
       "fileObject": {
-       "@id": "croissant_languages_rows.json"
+       "@id": "#croissant-languages-rows-json"
       },
       "extract": {
        "jsonPath": "$[*].train_transcripts"
@@ -525,7 +750,7 @@
      "dataType": "sc:Integer",
      "source": {
       "fileObject": {
-       "@id": "croissant_languages_rows.json"
+       "@id": "#croissant-languages-rows-json"
       },
       "extract": {
        "jsonPath": "$[*].shared_transcripts"
@@ -540,7 +765,7 @@
      "dataType": "sc:Float",
      "source": {
       "fileObject": {
-       "@id": "croissant_languages_rows.json"
+       "@id": "#croissant-languages-rows-json"
       },
       "extract": {
        "jsonPath": "$[*].test_share_pct"
@@ -563,7 +788,7 @@
      "dataType": "sc:Text",
      "source": {
       "fileObject": {
-       "@id": "croissant_splits_rows.json"
+       "@id": "#croissant-splits-rows-json"
       },
       "extract": {
        "jsonPath": "$[*].language"
@@ -578,7 +803,7 @@
      "dataType": "sc:Text",
      "source": {
       "fileObject": {
-       "@id": "croissant_splits_rows.json"
+       "@id": "#croissant-splits-rows-json"
       },
       "extract": {
        "jsonPath": "$[*].split"
@@ -593,7 +818,7 @@
      "dataType": "sc:Integer",
      "source": {
       "fileObject": {
-       "@id": "croissant_splits_rows.json"
+       "@id": "#croissant-splits-rows-json"
       },
       "extract": {
        "jsonPath": "$[*].recordings"
@@ -608,7 +833,7 @@
      "dataType": "sc:Integer",
      "source": {
       "fileObject": {
-       "@id": "croissant_splits_rows.json"
+       "@id": "#croissant-splits-rows-json"
       },
       "extract": {
        "jsonPath": "$[*].distinct_transcripts"
@@ -623,7 +848,7 @@
      "dataType": "sc:Integer",
      "source": {
       "fileObject": {
-       "@id": "croissant_splits_rows.json"
+       "@id": "#croissant-splits-rows-json"
       },
       "extract": {
        "jsonPath": "$[*].shared_transcripts"
