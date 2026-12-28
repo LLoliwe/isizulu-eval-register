@@ -1,0 +1,777 @@
+{
+ "command": "python3 contamination/check.py --network --flores",
+ "exit_status": 2,
+ "faults": [
+  "FLORES-200 xho_Latn could not be read: HTTP 401 from https://datasets-server.huggingface.co/rows: {\"error\":\"The dataset does not exist, or is not accessible without authentication (private or gated). Please check the spelling of the dataset name or retry with authentication.\"}",
+  "FLORES-200 zul_Latn could not be read: HTTP 401 from https://datasets-server.huggingface.co/rows: {\"error\":\"The dataset does not exist, or is not accessible without authentication (private or gated). Please check the spelling of the dataset name or retry with authentication.\"}"
+ ],
+ "findings": [
+  "holdout/MANIFEST.md gives isiZulu 112 held back; exam/items-800.jsonl holds 200 isiZulu items. The manifest describes a separate 312-item held-back set that is not part of the shipped exam, so the two counts are not comparable.",
+  "holdout/MANIFEST.md gives gold A 70 for the 312 held-back items; the 400 shipped Belebele items in exam/items-800.jsonl carry gold A 94 (isiZulu 47, isiXhosa 47).",
+  "holdout/MANIFEST.md gives gold B 94 for the 312 held-back items; the 400 shipped Belebele items in exam/items-800.jsonl carry gold B 116 (isiZulu 58, isiXhosa 58).",
+  "holdout/MANIFEST.md gives gold C 77 for the 312 held-back items; the 400 shipped Belebele items in exam/items-800.jsonl carry gold C 94 (isiZulu 47, isiXhosa 47).",
+  "holdout/MANIFEST.md gives gold D 71 for the 312 held-back items; the 400 shipped Belebele items in exam/items-800.jsonl carry gold D 96 (isiZulu 48, isiXhosa 48).",
+  "holdout/MANIFEST.md gives Belebele, all 312; the shipped exam holds 400 Belebele items.",
+  "holdout/MANIFEST.md gives four-option multiple choice, all 312; the shipped exam holds 400 four-option items.",
+  "The shipped isiZulu and isiXhosa halves are the same size (200 and 200) and agree pair by pair on gold letter (see parallel_halves); the held-back set is 112 isiZulu and 200 isiXhosa, so at least 88 held-back items in one language have no counterpart in the other language inside the held-back set. The held-back set is not built like the shipped exam."
+ ],
+ "inputs": {
+  "exam/items-800.jsonl": {
+   "expected_rows": 800,
+   "expected_sha256": "ca47837148434872f13b90f9dfcca04e19486f6a7dc2ad05205f6e8583f47413",
+   "measured_rows": 800,
+   "measured_sha256": "ca47837148434872f13b90f9dfcca04e19486f6a7dc2ad05205f6e8583f47413",
+   "rows_ok": true,
+   "sha256_ok": true
+  },
+  "exam/run-manifest-20261214.json": {
+   "expected_sha256": "450d9e3c28bf0ff496c0ebb9d8dabcfa08def91b7a3dc78508b8dc10a9d71be3",
+   "measured_sha256": "450d9e3c28bf0ff496c0ebb9d8dabcfa08def91b7a3dc78508b8dc10a9d71be3",
+   "sha256_ok": true
+  },
+  "holdout/MANIFEST.md": {
+   "expected_sha256": "e073f50deecd0a1f1747ab3ff2cfe1cde825c05d1773f9e0bec8ce9a8028df0a",
+   "measured_sha256": "e073f50deecd0a1f1747ab3ff2cfe1cde825c05d1773f9e0bec8ce9a8028df0a",
+   "sha256_ok": true
+  },
+  "scripts/nchlt_archive_counts.py": {
+   "expected_sha256": "a93d553f3f87199f99a221dff28cc6ace192e6c0bd387a51dcf889d7d2358cfd",
+   "measured_sha256": "a93d553f3f87199f99a221dff28cc6ace192e6c0bd387a51dcf889d7d2358cfd",
+   "sha256_ok": true
+  }
+ },
+ "self_test": {
+  "cases": 14,
+  "failures": [],
+  "ok": true
+ },
+ "tier_a": {
+  "exact_duplicates": {
+   "groups": [],
+   "groups_across_axes": 0,
+   "groups_within_axis": 0,
+   "items_in_duplicate_groups": 0,
+   "method": "items grouped on normalised question field plus normalised passage text (Unicode NFC, case folded, every character in a Unicode punctuation (P*) or symbol (S*) category replaced by a space, whitespace collapsed to one space and trimmed); a group of two or more is an exact duplicate"
+  },
+  "holdout_consistency": {
+   "checks": {
+    "manifest_gold_counts_sum_to_total": true,
+    "manifest_language_counts_sum_to_total": true,
+    "manifest_parse_equals_published_counts": true,
+    "manifest_suite_and_type_cover_total": true,
+    "run_manifest_items_path_is_shipped_file": true,
+    "run_manifest_items_sha256_equals_shipped_file": true,
+    "shipped_belebele_items_all_belebele_four_option": true
+   },
+   "disjointness_of_held_back_and_shipped_items": "not run (the manifest publishes no held-back ids or text, by design, so whether any held-back item is also in the shipped exam cannot be checked from this repository)",
+   "findings": [
+    "holdout/MANIFEST.md gives isiZulu 112 held back; exam/items-800.jsonl holds 200 isiZulu items. The manifest describes a separate 312-item held-back set that is not part of the shipped exam, so the two counts are not comparable.",
+    "holdout/MANIFEST.md gives gold A 70 for the 312 held-back items; the 400 shipped Belebele items in exam/items-800.jsonl carry gold A 94 (isiZulu 47, isiXhosa 47).",
+    "holdout/MANIFEST.md gives gold B 94 for the 312 held-back items; the 400 shipped Belebele items in exam/items-800.jsonl carry gold B 116 (isiZulu 58, isiXhosa 58).",
+    "holdout/MANIFEST.md gives gold C 77 for the 312 held-back items; the 400 shipped Belebele items in exam/items-800.jsonl carry gold C 94 (isiZulu 47, isiXhosa 47).",
+    "holdout/MANIFEST.md gives gold D 71 for the 312 held-back items; the 400 shipped Belebele items in exam/items-800.jsonl carry gold D 96 (isiZulu 48, isiXhosa 48).",
+    "holdout/MANIFEST.md gives Belebele, all 312; the shipped exam holds 400 Belebele items.",
+    "holdout/MANIFEST.md gives four-option multiple choice, all 312; the shipped exam holds 400 four-option items.",
+    "The shipped isiZulu and isiXhosa halves are the same size (200 and 200) and agree pair by pair on gold letter (see parallel_halves); the held-back set is 112 isiZulu and 200 isiXhosa, so at least 88 held-back items in one language have no counterpart in the other language inside the held-back set. The held-back set is not built like the shipped exam."
+   ],
+   "manifest_counts": {
+    "gold": {
+     "A": 70,
+     "B": 94,
+     "C": 77,
+     "D": 71
+    },
+    "lang": {
+     "xh": 200,
+     "zu": 112
+    },
+    "suite": {
+     "belebele": 312
+    },
+    "total": 312,
+    "type": {
+     "mcq4": 312
+    }
+   },
+   "method": "the table in holdout/MANIFEST.md parsed and compared with the counts published for it, with its own sums, and with the counts the shipped Belebele items in exam/items-800.jsonl imply",
+   "pooled_counts_if_the_sets_are_disjoint": {
+    "gold": {
+     "A": 164,
+     "B": 210,
+     "C": 171,
+     "D": 167
+    },
+    "xh": 400,
+    "zu": 312
+   },
+   "shipped_exam_counts": {
+    "belebele_items": 400,
+    "gold": {
+     "A": 94,
+     "B": 116,
+     "C": 94,
+     "D": 96
+    },
+    "gold_by_lang": {
+     "xh": {
+      "A": 47,
+      "B": 58,
+      "C": 47,
+      "D": 48
+     },
+     "zu": {
+      "A": 47,
+      "B": 58,
+      "C": 47,
+      "D": 48
+     }
+    },
+    "lang": {
+     "xh": 200,
+     "zu": 200
+    },
+    "suite": {
+     "belebele": 400
+    },
+    "type": {
+     "mcq4": 400
+    }
+   }
+  },
+  "item_ids_unique": true,
+  "items_by_axis": {
+   "en_squad": 400,
+   "xh_mcq": 200,
+   "zu_mcq": 200
+  },
+  "near_duplicates": {
+   "combined_excluding_shared_passages": {
+    "axes": {
+     "en_squad": {
+      "highest_pair_compared": {
+       "ids": [
+        "squad2-5725f7cd38643c19005acf26",
+        "squad2-5a7b402121c2de001afe9e0d"
+       ],
+       "jaccard": 0.3382
+      },
+      "ids_involved": 0,
+      "pair_list": [],
+      "pairs": 0,
+      "shared_passage_pairs_excluded_that_reached_threshold": 49
+     },
+     "xh_mcq": {
+      "highest_pair_compared": {
+       "ids": [
+        "belebele-xho_Latn-1-v4a233",
+        "belebele-xho_Latn-2-v4a364"
+       ],
+       "jaccard": 0.0865
+      },
+      "ids_involved": 0,
+      "pair_list": [],
+      "pairs": 0,
+      "shared_passage_pairs_excluded_that_reached_threshold": 1
+     },
+     "zu_mcq": {
+      "highest_pair_compared": {
+       "ids": [
+        "belebele-zul_Latn-1-v4a160",
+        "belebele-zul_Latn-2-v4a164"
+       ],
+       "jaccard": 0.1019
+      },
+      "ids_involved": 0,
+      "pair_list": [],
+      "pairs": 0,
+      "shared_passage_pairs_excluded_that_reached_threshold": 1
+     }
+    },
+    "what": "question plus passage token set, with every pair that shares a normalised passage excluded, because on a shared passage the question tokens are close to a subset of the passage tokens and the combined set measures the passage, not the item. The excluded pairs that would have reached the threshold are counted per axis; they are two different questions on one passage, not duplicates"
+   },
+   "method": "per axis, every pair of items compared; tokens are the whitespace-separated words of the normalised text; similarity is Jaccard over the token sets; normalisation Unicode NFC, case folded, every character in a Unicode punctuation (P*) or symbol (S*) category replaced by a space, whitespace collapsed to one space and trimmed",
+   "passage_text": {
+    "axes": {
+     "en_squad": {
+      "highest_pair_compared": {
+       "ids": [
+        "squad2-5725f7cd38643c19005acf26",
+        "squad2-5a7b402121c2de001afe9e0d"
+       ],
+       "jaccard": 0.3333
+      },
+      "ids_involved": 0,
+      "pair_list": [],
+      "pairs": 0
+     },
+     "xh_mcq": {
+      "highest_pair_compared": {
+       "ids": [
+        "belebele-xho_Latn-1-v4a295",
+        "belebele-xho_Latn-2-v4a251"
+       ],
+       "jaccard": 0.0893
+      },
+      "ids_involved": 0,
+      "pair_list": [],
+      "pairs": 0
+     },
+     "zu_mcq": {
+      "highest_pair_compared": {
+       "ids": [
+        "belebele-zul_Latn-1-v4a034",
+        "belebele-zul_Latn-1-v4a143"
+       ],
+       "jaccard": 0.1011
+      },
+      "ids_involved": 0,
+      "pair_list": [],
+      "pairs": 0
+     }
+    },
+    "what": "the passage alone, compared only between items whose normalised passages differ; two items on the same passage are passage reuse, reported under passage_reuse, and are not counted here"
+   },
+   "question_text": {
+    "axes": {
+     "en_squad": {
+      "highest_pair_compared": {
+       "ids": [
+        "squad2-572995d46aef051400154fe9",
+        "squad2-5a8940ba3b2508001a72a55d"
+       ],
+       "jaccard": 0.8636
+      },
+      "ids_involved": 0,
+      "pair_list": [],
+      "pairs": 0
+     },
+     "xh_mcq": {
+      "highest_pair_compared": {
+       "ids": [
+        "belebele-xho_Latn-1-v4a324",
+        "belebele-xho_Latn-2-v4a232"
+       ],
+       "jaccard": 0.55
+      },
+      "ids_involved": 0,
+      "pair_list": [],
+      "pairs": 0
+     },
+     "zu_mcq": {
+      "highest_pair_compared": {
+       "ids": [
+        "belebele-zul_Latn-1-v4a124",
+        "belebele-zul_Latn-2-v4a032"
+       ],
+       "jaccard": 0.5652
+      },
+      "ids_involved": 0,
+      "pair_list": [],
+      "pairs": 0
+     }
+    },
+    "what": "the question alone: for SQuAD the question field; for Belebele the stem and the four option texts, without the letter labels and without the instruction line 'Choose A, B, C or D.' that every Belebele question field carries"
+   },
+   "threshold": 0.9
+  },
+  "parallel_halves": {
+   "gold_letter_agrees": 200,
+   "method": "the i-th isiZulu item paired with the i-th isiXhosa item in file order; compared on gold letter and on the question-number field of the id (belebele-<lang>-<n>-...)",
+   "note": "Belebele is a parallel benchmark, so agreement on every pair is consistent with the two halves being translations of the same 200 questions. Exact and near-duplicate checks on normalised text cannot see a translation, so this cross-language reuse is reported here and not as duplication. Agreement on these two fields is consistent with parallelism; it does not prove it.",
+   "pairs": 200,
+   "question_number_agrees": 200
+  },
+  "passage_reuse": {
+   "axes": {
+    "en_squad": {
+     "distinct_passages": 347,
+     "groups": [
+      [
+       "squad2-56de52614396321400ee27fb",
+       "squad2-5ad3fccf604f3c001a3ffbb5"
+      ],
+      [
+       "squad2-57060a1175f01819005e78d2",
+       "squad2-5ad0458b77cf76001a686f72"
+      ],
+      [
+       "squad2-5709686c200fba1400367f77",
+       "squad2-5a2c30dabfd06b001a5aea2c"
+      ],
+      [
+       "squad2-571127a5a58dae1900cd6cc6",
+       "squad2-5ad3cd43604f3c001a3ff187"
+      ],
+      [
+       "squad2-57113ba6b654c5140001fc1f",
+       "squad2-57113ba6b654c5140001fc21",
+       "squad2-57113ba6b654c5140001fc23"
+      ],
+      [
+       "squad2-571c8eb9dd7acb1400e4c0f8",
+       "squad2-571c8eb9dd7acb1400e4c0f9"
+      ],
+      [
+       "squad2-5725b33f6a3fe71400b8952f",
+       "squad2-5a38a8d2a4b263001a8c1876"
+      ],
+      [
+       "squad2-5725e748ec44d21400f3d736",
+       "squad2-5a7b11bb21c2de001afe9d47"
+      ],
+      [
+       "squad2-5725ff8238643c19005acf4c",
+       "squad2-5a7b485921c2de001afe9e55"
+      ],
+      [
+       "squad2-572632ceec44d21400f3dc30",
+       "squad2-5a5504e1134fea001a0e17f8"
+      ],
+      [
+       "squad2-57264845f1498d1400e8db0e",
+       "squad2-5a2eba17a83784001a7d2434"
+      ],
+      [
+       "squad2-57264cc6dd62a815002e80e8",
+       "squad2-5a2ec82fa83784001a7d246f"
+      ],
+      [
+       "squad2-57264f18f1498d1400e8dbb1",
+       "squad2-57264f18f1498d1400e8dbb2",
+       "squad2-5a2ecb43a83784001a7d248f"
+      ],
+      [
+       "squad2-5726701add62a815002e84cc",
+       "squad2-5a57fb62770dc0001aeeff12"
+      ],
+      [
+       "squad2-57268da7f1498d1400e8e39c",
+       "squad2-5a839ccfe60761001a2eb81f"
+      ],
+      [
+       "squad2-5726deed5951b619008f80c5",
+       "squad2-5726deed5951b619008f80c9"
+      ],
+      [
+       "squad2-5727490bdd62a815002e9a82",
+       "squad2-5a678f35f038b7001ab0c2c5",
+       "squad2-5a678f35f038b7001ab0c2c8"
+      ],
+      [
+       "squad2-57274ca8dd62a815002e9aa4",
+       "squad2-57274ca8dd62a815002e9aa7"
+      ],
+      [
+       "squad2-57274f67708984140094dbf6",
+       "squad2-57274f67708984140094dbf8"
+      ],
+      [
+       "squad2-5727cb4b2ca10214002d967a",
+       "squad2-5a1c55b4b4fb5d0018714607"
+      ],
+      [
+       "squad2-5727dc473acd2414000dee44",
+       "squad2-5a8241e631013a001a335365"
+      ],
+      [
+       "squad2-5727dd2e4b864d1900163ebc",
+       "squad2-5727dd2e4b864d1900163ebd"
+      ],
+      [
+       "squad2-57280e1aff5b5019007d9bef",
+       "squad2-5a1c6968b4fb5d0018714618",
+       "squad2-5a1c6968b4fb5d001871461b"
+      ],
+      [
+       "squad2-572812e74b864d19001643cf",
+       "squad2-5a665142846392001a1e1abe"
+      ],
+      [
+       "squad2-572825a92ca10214002d9f00",
+       "squad2-5728e5224b864d1900165036"
+      ],
+      [
+       "squad2-57286c8cff5b5019007da218",
+       "squad2-57286c8cff5b5019007da21a"
+      ],
+      [
+       "squad2-5728742cff5b5019007da248",
+       "squad2-5728742cff5b5019007da24a"
+      ],
+      [
+       "squad2-57293d6d1d046914007791b7",
+       "squad2-5a3e488b378766001a00253c",
+       "squad2-5a3e488b378766001a00253d"
+      ],
+      [
+       "squad2-572944e03f37b319004781e2",
+       "squad2-572944e03f37b319004781e4",
+       "squad2-5a3e582e378766001a0025a2"
+      ],
+      [
+       "squad2-572995d46aef051400154fe9",
+       "squad2-5a8940ba3b2508001a72a55d"
+      ],
+      [
+       "squad2-572998673f37b319004784d6",
+       "squad2-5a8943753b2508001a72a572"
+      ],
+      [
+       "squad2-5729f2646aef051400155133",
+       "squad2-5a0c7edcf5590b0018dab43c"
+      ],
+      [
+       "squad2-572a064a3f37b31900478660",
+       "squad2-5a0c958bf5590b0018dab47e"
+      ],
+      [
+       "squad2-572a07a86aef0514001551d3",
+       "squad2-5ad25f42d7d075001a428f74"
+      ],
+      [
+       "squad2-572f59b4a23a5019007fc588",
+       "squad2-5ad26fafd7d075001a42942c"
+      ],
+      [
+       "squad2-572fdd03a23a5019007fca9f",
+       "squad2-572fdd03a23a5019007fcaa1"
+      ],
+      [
+       "squad2-5733140a4776f419006606e0",
+       "squad2-5733140a4776f419006606e4",
+       "squad2-5ad4bdbd5b96ef001a109eda"
+      ],
+      [
+       "squad2-5733ea04d058e614000b6594",
+       "squad2-5ad3ade2604f3c001a3fec15"
+      ],
+      [
+       "squad2-573403394776f419006616de",
+       "squad2-5ad3ba81604f3c001a3fee9b"
+      ],
+      [
+       "squad2-5a1c8c34b4fb5d00187146b5",
+       "squad2-5a1c8c34b4fb5d00187146b6"
+      ],
+      [
+       "squad2-5a6ce1ca4eec6b001a80a66e",
+       "squad2-5a6ce1ca4eec6b001a80a66f"
+      ],
+      [
+       "squad2-5a820ebf31013a001a33516b",
+       "squad2-5a820ebf31013a001a33516e"
+      ],
+      [
+       "squad2-5acfeb2577cf76001a6864b1",
+       "squad2-5acfeb2577cf76001a6864b4"
+      ],
+      [
+       "squad2-5ad25f29d7d075001a428f62",
+       "squad2-5ad25f29d7d075001a428f63"
+      ],
+      [
+       "squad2-5ad26257d7d075001a42909d",
+       "squad2-5ad26257d7d075001a42909f"
+      ],
+      [
+       "squad2-5ad53b9d5b96ef001a10abc8",
+       "squad2-5ad53b9d5b96ef001a10abcb"
+      ]
+     ],
+     "items": 400,
+     "items_on_those_passages": 99,
+     "passages_by_items_carried": {
+      "2": 39,
+      "3": 7
+     },
+     "passages_carrying_more_than_one_item": 46
+    },
+    "xh_mcq": {
+     "distinct_passages": 179,
+     "groups": [
+      [
+       "belebele-xho_Latn-1-v4a205",
+       "belebele-xho_Latn-2-v4a380"
+      ],
+      [
+       "belebele-xho_Latn-1-v4a222",
+       "belebele-xho_Latn-2-v4a370"
+      ],
+      [
+       "belebele-xho_Latn-1-v4a225",
+       "belebele-xho_Latn-2-v4a344"
+      ],
+      [
+       "belebele-xho_Latn-1-v4a228",
+       "belebele-xho_Latn-2-v4a311"
+      ],
+      [
+       "belebele-xho_Latn-1-v4a236",
+       "belebele-xho_Latn-2-v4a349"
+      ],
+      [
+       "belebele-xho_Latn-1-v4a239",
+       "belebele-xho_Latn-2-v4a383"
+      ],
+      [
+       "belebele-xho_Latn-1-v4a252",
+       "belebele-xho_Latn-2-v4a342"
+      ],
+      [
+       "belebele-xho_Latn-1-v4a270",
+       "belebele-xho_Latn-2-v4a258"
+      ],
+      [
+       "belebele-xho_Latn-1-v4a280",
+       "belebele-xho_Latn-2-v4a367"
+      ],
+      [
+       "belebele-xho_Latn-1-v4a289",
+       "belebele-xho_Latn-2-v4a396"
+      ],
+      [
+       "belebele-xho_Latn-1-v4a294",
+       "belebele-xho_Latn-2-v4a366"
+      ],
+      [
+       "belebele-xho_Latn-1-v4a302",
+       "belebele-xho_Latn-2-v4a208"
+      ],
+      [
+       "belebele-xho_Latn-1-v4a324",
+       "belebele-xho_Latn-2-v4a232"
+      ],
+      [
+       "belebele-xho_Latn-1-v4a329",
+       "belebele-xho_Latn-2-v4a273"
+      ],
+      [
+       "belebele-xho_Latn-1-v4a335",
+       "belebele-xho_Latn-2-v4a331"
+      ],
+      [
+       "belebele-xho_Latn-1-v4a343",
+       "belebele-xho_Latn-2-v4a359"
+      ],
+      [
+       "belebele-xho_Latn-1-v4a357",
+       "belebele-xho_Latn-2-v4a256"
+      ],
+      [
+       "belebele-xho_Latn-1-v4a360",
+       "belebele-xho_Latn-2-v4a330"
+      ],
+      [
+       "belebele-xho_Latn-1-v4a365",
+       "belebele-xho_Latn-2-v4a211"
+      ],
+      [
+       "belebele-xho_Latn-1-v4a384",
+       "belebele-xho_Latn-2-v4a395"
+      ],
+      [
+       "belebele-xho_Latn-1-v4a398",
+       "belebele-xho_Latn-2-v4a308"
+      ]
+     ],
+     "items": 200,
+     "items_on_those_passages": 42,
+     "passages_by_items_carried": {
+      "2": 21
+     },
+     "passages_carrying_more_than_one_item": 21
+    },
+    "zu_mcq": {
+     "distinct_passages": 179,
+     "groups": [
+      [
+       "belebele-zul_Latn-1-v4a005",
+       "belebele-zul_Latn-2-v4a180"
+      ],
+      [
+       "belebele-zul_Latn-1-v4a022",
+       "belebele-zul_Latn-2-v4a170"
+      ],
+      [
+       "belebele-zul_Latn-1-v4a025",
+       "belebele-zul_Latn-2-v4a144"
+      ],
+      [
+       "belebele-zul_Latn-1-v4a028",
+       "belebele-zul_Latn-2-v4a111"
+      ],
+      [
+       "belebele-zul_Latn-1-v4a036",
+       "belebele-zul_Latn-2-v4a149"
+      ],
+      [
+       "belebele-zul_Latn-1-v4a039",
+       "belebele-zul_Latn-2-v4a183"
+      ],
+      [
+       "belebele-zul_Latn-1-v4a052",
+       "belebele-zul_Latn-2-v4a142"
+      ],
+      [
+       "belebele-zul_Latn-1-v4a070",
+       "belebele-zul_Latn-2-v4a058"
+      ],
+      [
+       "belebele-zul_Latn-1-v4a080",
+       "belebele-zul_Latn-2-v4a167"
+      ],
+      [
+       "belebele-zul_Latn-1-v4a089",
+       "belebele-zul_Latn-2-v4a196"
+      ],
+      [
+       "belebele-zul_Latn-1-v4a094",
+       "belebele-zul_Latn-2-v4a166"
+      ],
+      [
+       "belebele-zul_Latn-1-v4a102",
+       "belebele-zul_Latn-2-v4a008"
+      ],
+      [
+       "belebele-zul_Latn-1-v4a124",
+       "belebele-zul_Latn-2-v4a032"
+      ],
+      [
+       "belebele-zul_Latn-1-v4a129",
+       "belebele-zul_Latn-2-v4a073"
+      ],
+      [
+       "belebele-zul_Latn-1-v4a135",
+       "belebele-zul_Latn-2-v4a131"
+      ],
+      [
+       "belebele-zul_Latn-1-v4a143",
+       "belebele-zul_Latn-2-v4a159"
+      ],
+      [
+       "belebele-zul_Latn-1-v4a157",
+       "belebele-zul_Latn-2-v4a056"
+      ],
+      [
+       "belebele-zul_Latn-1-v4a160",
+       "belebele-zul_Latn-2-v4a130"
+      ],
+      [
+       "belebele-zul_Latn-1-v4a165",
+       "belebele-zul_Latn-2-v4a011"
+      ],
+      [
+       "belebele-zul_Latn-1-v4a184",
+       "belebele-zul_Latn-2-v4a195"
+      ],
+      [
+       "belebele-zul_Latn-1-v4a198",
+       "belebele-zul_Latn-2-v4a108"
+      ]
+     ],
+     "items": 200,
+     "items_on_those_passages": 42,
+     "passages_by_items_carried": {
+      "2": 21
+     },
+     "passages_carrying_more_than_one_item": 21
+    }
+   },
+   "method": "items grouped per axis on normalised passage text (Unicode NFC, case folded, every character in a Unicode punctuation (P*) or symbol (S*) category replaced by a space, whitespace collapsed to one space and trimmed)",
+   "note": "Passage reuse is a property of the source benchmarks, which ask more than one question of a passage. It is not duplication: the items on a shared passage ask different questions.",
+   "total_passages_carrying_more_than_one_item": 88
+  }
+ },
+ "tier_b": {
+  "english": {
+   "corpus_measurement": "not run (not applicable: exposure is total by construction)",
+   "exposure": "SQuAD 2.0 dev is a public benchmark, published with its questions, passages and answers since 2018, so the exposure of the 400 English items to public text is 100 per cent by construction: every one of them is a verbatim public benchmark row. This is a statement about where the items come from, not a corpus measurement, and no corpus measurement made here changes it."
+  },
+  "languages": {
+   "xh": {
+    "archive_item_uuid": "aef88952-9682-4b3a-a4cb-f25166729179",
+    "bitstream_id": "9e5423b8-1482-4e58-a588-1062bd7914e8",
+    "items": 200,
+    "items_with_overlap": 0,
+    "nchlt_code": "xho",
+    "overlapping_items": [],
+    "passage_sentences_checked": 809,
+    "published_train": [
+     43881,
+     14883
+    ],
+    "question_stems_checked": 200,
+    "result": "measured",
+    "share_pct": 0.0,
+    "train_distinct_transcripts": 14883,
+    "train_distinct_transcripts_after_normalisation": 14883,
+    "train_member": {
+     "bytes": 9137680,
+     "path": "nchlt_xho/transcriptions/nchlt_xho.trn.xml",
+     "sha256": "37ebe7743a063cb268fc2d7bc2af325a0c267586f1e63c8a25374005a8a7217d"
+    },
+    "train_recordings": 43881,
+    "zip_bytes": 5013413061
+   },
+   "zu": {
+    "archive_item_uuid": "49959109-d0b6-4900-9292-8493d0039206",
+    "bitstream_id": "5c4d5c3f-b0af-4c9a-81ed-f62601666020",
+    "items": 200,
+    "items_with_overlap": 0,
+    "nchlt_code": "zul",
+    "overlapping_items": [],
+    "passage_sentences_checked": 820,
+    "published_train": [
+     41871,
+     11686
+    ],
+    "question_stems_checked": 200,
+    "result": "measured",
+    "share_pct": 0.0,
+    "train_distinct_transcripts": 11686,
+    "train_distinct_transcripts_after_normalisation": 11686,
+    "train_member": {
+     "bytes": 8830366,
+     "path": "transcriptions/nchlt_zul.trn.xml",
+     "sha256": "3ae110443b0a051e66ef3661b4dcaddc66d6b63b2371afbb61a23294beabd13c"
+    },
+    "train_recordings": 41871,
+    "zip_bytes": 4683189802
+   }
+  },
+  "method": "each exam item in the language is split into its passage sentences (split after . ! ? and on newlines) and its question stem (the text before the first option line, without the options and without the instruction line); each is normalised (Unicode NFC, case folded, every character in a Unicode punctuation (P*) or symbol (S*) category replaced by a space, whitespace collapsed to one space and trimmed) and looked up among the distinct train transcripts of that language's official NCHLT archive, normalised the same way; an item counts once if any of them is present. The train XML is read by HTTP range request through scripts/nchlt_archive_counts.py, and its recording and distinct-transcript counts must reproduce the published train split before any overlap is reported"
+ },
+ "tier_b2_flores": {
+  "dataset": "facebook/flores",
+  "hub_metadata_after": {
+   "gated": "auto",
+   "last_modified": "2026-05-29T08:38:45.000Z",
+   "private": false,
+   "revision": "71abf77d8b7beb5cfef59898d6b24d92ab7654fc"
+  },
+  "hub_metadata_before": {
+   "gated": "auto",
+   "last_modified": "2026-05-29T08:38:45.000Z",
+   "private": false,
+   "revision": "71abf77d8b7beb5cfef59898d6b24d92ab7654fc"
+  },
+  "languages": {
+   "xh": {
+    "config": "xho_Latn",
+    "items": 200,
+    "result": "not run (network measurement): HTTP 401 from https://datasets-server.huggingface.co/rows: {\"error\":\"The dataset does not exist, or is not accessible without authentication (private or gated). Please check the spelling of the dataset name or retry with authentication.\"}; the hub API reports facebook/flores at revision 71abf77d8b7beb5cfef59898d6b24d92ab7654fc as gated ('auto'), which means it cannot be read without a Hugging Face account that has accepted its terms, and this check uses none by design"
+   },
+   "zu": {
+    "config": "zul_Latn",
+    "items": 200,
+    "result": "not run (network measurement): HTTP 401 from https://datasets-server.huggingface.co/rows: {\"error\":\"The dataset does not exist, or is not accessible without authentication (private or gated). Please check the spelling of the dataset name or retry with authentication.\"}; the hub API reports facebook/flores at revision 71abf77d8b7beb5cfef59898d6b24d92ab7654fc as gated ('auto'), which means it cannot be read without a Hugging Face account that has accepted its terms, and this check uses none by design"
+   }
+  },
+  "meaning": {
+   "if_not_rows": "If a passage is not a verbatim run of FLORES-200 rows under this normalisation, that establishes only that this copy of the passage differs from the FLORES-200 rows as read; it does not establish that the passage is unseen, because Belebele is itself public, FLORES-200 is widely redistributed, and a model may have seen either, or a near-identical version.",
+   "if_rows": "If a passage is a verbatim run of FLORES-200 rows, then any model trained on FLORES-200, or on any corpus that contains it, has seen that passage, and an isiZulu or isiXhosa figure on items carrying such passages is a figure about text the model may have seen. The questions, options and answers are Belebele's and are not in FLORES-200, so passage exposure does not by itself mean the answers were seen."
+  },
+  "method": "each exam item's passage (its source texts joined) is normalised (Unicode NFC, case folded, every character in a Unicode punctuation (P*) or symbol (S*) category replaced by a space, whitespace collapsed to one space and trimmed) and looked up among every run of 1 to 10 consecutive rows within one split of FLORES-200, each row normalised the same way and the run joined with one space; separately, each passage sentence (split after . ! ? followed by whitespace, and on newlines, as in tier B) is looked up among the normalised single rows. Both are exact string equality after normalisation; no fuzzy match is used. Source: facebook/flores, configs ['xho_Latn', 'zul_Latn'], splits ['dev', 'devtest'], read from the Hugging Face datasets server /rows endpoint without an account or key; every split must return its published row count, and the hub revision read before and after the rows must agree, before any figure is reported. A sentence the splitter cuts inside a FLORES-200 row (for example after an abbreviation) is a fragment and is not a row, so the sentence count is a lower bound on sentence exposure; the passage count is not affected by the splitter"
+ },
+ "tier_c_what_this_cannot_establish": "What this check cannot establish. It measures overlap between files: duplicates inside the exam, shared text between the exam and the NCHLT train transcripts, and, when it can be read, shared text between the exam and FLORES-200. It cannot tell whether any model saw these items, their passages or their answers in training, because that is a property of a model's training data, which is not available here. Establishing it needs a memorisation probe run against a model, for example completion or ordering tests on the items; no such probe is run here and none is claimed. A low overlap figure below is not evidence that the exam is uncontaminated: every item comes from a public benchmark (SQuAD 2.0 dev, Belebele test), so every score on it remains an upper bound on that model's ability, as the run manifest's contamination_note says."
+}

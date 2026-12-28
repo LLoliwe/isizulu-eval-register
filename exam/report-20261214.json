@@ -1,0 +1,93 @@
+{
+  "axes": {
+    "en_squad": {
+      "corrected_kappa": 0.608,
+      "detail": {
+        "ans": 200,
+        "ans_answered": 200,
+        "correct": 322,
+        "decided": 373,
+        "em": 149,
+        "f1": 171.10695304695307,
+        "missing": 0,
+        "refused_unans": 173,
+        "unans": 200,
+        "unans_answered": 200,
+        "undecided": 27
+      },
+      "floor": 0.5025,
+      "floor_basis": "refuse every item",
+      "kappa_ci95": [
+        0.5327,
+        0.6834
+      ],
+      "missing": 0,
+      "n": 400,
+      "partial_axis": false,
+      "raw_score": 0.805,
+      "scored": 400,
+      "undecided": 27
+    },
+    "xh_mcq": {
+      "corrected_kappa": 0.7998,
+      "detail": {
+        "ans": 0,
+        "ans_answered": 0,
+        "correct": 169,
+        "decided": 197,
+        "em": 0,
+        "f1": 0.0,
+        "missing": 0,
+        "refused_unans": 0,
+        "unans": 0,
+        "unans_answered": 0,
+        "undecided": 3
+      },
+      "floor": 0.29,
+      "floor_basis": "B",
+      "kappa_ci95": [
+        0.7283,
+        0.8642
+      ],
+      "missing": 0,
+      "n": 200,
+      "partial_axis": false,
+      "raw_score": 0.8579,
+      "scored": 197,
+      "undecided": 3
+    },
+    "zu_mcq": {
+      "corrected_kappa": 0.7023,
+      "detail": {
+        "ans": 0,
+        "ans_answered": 0,
+        "correct": 153,
+        "decided": 194,
+        "em": 0,
+        "f1": 0.0,
+        "missing": 0,
+        "refused_unans": 0,
+        "unans": 0,
+        "unans_answered": 0,
+        "undecided": 6
+      },
+      "floor": 0.29,
+      "floor_basis": "B",
+      "kappa_ci95": [
+        0.6225,
+        0.7822
+      ],
+      "missing": 0,
+      "n": 200,
+      "partial_axis": false,
+      "raw_score": 0.7887,
+      "scored": 194,
+      "undecided": 6
+    }
+  },
+  "composite_kappa": 0.7034,
+  "composite_note": "unweighted mean of the per-axis kappas, reported only as a summary",
+  "items_path": "/downloads/exam_v4a_frozen_20261211.jsonl",
+  "items_sha256": "ca47837148434872f13b90f9dfcca04e19486f6a7dc2ad05205f6e8583f47413",
+  "n_responses": 800
+}

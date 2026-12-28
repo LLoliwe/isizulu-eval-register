@@ -45,6 +45,12 @@ Kept in the repository as a record of the approach rather than as a working path
 
 - `eval/eval_harness.ipynb`: an MTEB-style harness for the public isiZulu news-classification task, written before the exam existed. Its MTEB call predates an API change in `mteb` and does not run on current releases, so it is not the path the register baseline used: that baseline came from a manual replica of the same encoder with the model revision pinned. The notebook is left as it was rather than patched, and the limitation is stated here rather than discovered later.
 
+## Earlier experiments
+
+Kept in the repository as a record of the approach rather than as a working path.
+
+- `eval/eval_harness.ipynb`: an MTEB-style harness for the public isiZulu news-classification task, written before the exam existed. Its MTEB call predates an API change in `mteb` and does not run on current releases, so it is not the path the register baseline used: that baseline came from a manual replica of the same encoder with the model revision pinned. The notebook is left as it was rather than patched, and the limitation is stated here rather than discovered later.
+
 ## Rules these runs follow
 - A number appears only with its task, model path or revision, and date.
 - A failed load or a wrong task name is an unverified result, not a zero.
