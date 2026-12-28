@@ -1,5 +1,16 @@
 {
   "artefacts": {
+    "croissant_backtranslation_rows": {
+      "path": "register/measurements/croissant_backtranslation_rows.json",
+      "recorded": {
+        "rows": "184 verdict rows, one per verdict in backtranslation/verdicts.jsonl"
+      },
+      "rows": null,
+      "sha256": "347372a84c300dd3f890e4c00b7129a41b34932c0de1e7219cd909086a6004fd",
+      "tolerance": {
+        "counts": 0
+      }
+    },
     "items": {
       "path": "exam/items-800.jsonl",
       "recorded": {
