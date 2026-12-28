@@ -4,12 +4,14 @@ What a reader of `register/croissant.json` should know, and what the next person
 
 ## What the file declares
 
-Two record sets:
+Four record sets:
 
-- `nchlt-languages`, 11 rows: one per language in the NCHLT corpus, read from `register/measurements/nchlt_hours.json`.
-- `nchlt-splits`, 22 rows: one per language and split (train and test), read from `register/measurements/nchlt_split_overlap.json`.
+- `exam_items_800`, 800 rows: the frozen exam, one row per item, read from `exam/items-800.jsonl`.
+- `backtranslation_verdicts`, 184 rows: the back-translation verdicts, one row per paired option set, read from `backtranslation/verdicts.jsonl`.
+- `nchlt-languages`, 11 rows: one per language in the NCHLT corpus, read from `register/measurements/croissant_languages_rows.json`.
+- `nchlt-splits`, 22 rows: one per language and split (train and test), read from `register/measurements/croissant_splits_rows.json`.
 
-33 rows in total. Both measurement files are committed, are named in the file's `distribution` list, and each is pinned with its sha256 and byte size. Every one of the 31 distributions is pinned the same way, so the loader reads the exact bytes the register measured rather than whatever is at a branch tip.
+The first two were in the file before this branch and are unchanged. The last two are what this branch adds, together with the two derived row files they read, which `scripts/croissant_rows.py` writes from `register/measurements/nchlt_hours.json` and `register/measurements/nchlt_split_overlap.json`. Every one of the 31 distributions is pinned with its sha256 and byte size, so the loader reads the exact bytes the register measured rather than whatever is at a branch tip.
 
 ## The two defects that made a valid-looking file return nothing
 
