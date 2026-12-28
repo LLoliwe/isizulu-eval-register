@@ -9,7 +9,7 @@ It exists because rule seven of `register/SCORING-RUBRIC-v3.2-2026-12-23.md` req
 From the repository root:
 
 ```
-python3 contamination/check.py --network
+python3 contamination/check.py --network --flores
 ```
 
 Standard library only, Python 3.9 or later, no account, no key, nothing to install. Without `--network` it runs tier A from the shipped files alone and reports tier B as `not run (network measurement)`. With `--network` it also reads the transcription members of the two official SADiLaR NCHLT archives by HTTP range request, through `scripts/nchlt_archive_counts.py`, without downloading the 4.7 GB and 5.0 GB files; the two train members are 8,830,366 and 9,137,680 bytes. On 28 December 2026 that took under a minute.
@@ -21,7 +21,7 @@ It writes `contamination/out/report.json` (sorted keys, no timestamps, the same 
 | Status | Meaning |
 |---|---|
 | 0 | Every check that ran produced a result. A finding is a result, not a failure. |
-| 2 | An input failed its pinned sha256 or row count, or, with `--network`, an archive could not be read or its train split did not reproduce the published recording and distinct-transcript counts. The affected tier is reported as not run, with the reason, and no number is given for it. |
+| 2 | An input failed its pinned sha256 or row count, or, with `--network`, an archive could not be read or its train split did not reproduce the published recording and distinct-transcript counts, or, with `--network --flores`, FLORES-200 could not be read without an account or did not return its published row counts. The affected tier is reported as not run, with the reason, and no number is given for it. |
 | 3 | A check that should pass failed: a detector self test, the manifest's own arithmetic, the run manifest's pin on `exam/items-800.jsonl`, or item id uniqueness. |
 
 ## Inputs, pinned
@@ -61,6 +61,8 @@ The exclusion matters. Question tokens are nearly always a subset of passage tok
 
 **Tier B, NCHLT train overlap (isiZulu, isiXhosa).** For each of the 200 items in the language, the passage is split into sentences (after `.`, `!` or `?` followed by whitespace, and on newlines) and the question stem is taken as the text before the first option line. Each is normalised and looked up among the distinct train transcripts of that language's official NCHLT archive, normalised the same way. An item counts once if any of them is present. Before any overlap is reported, the train member must reproduce its published split, 41,871 recordings and 11,686 distinct transcripts for isiZulu and 43,881 and 14,883 for isiXhosa; if it does not, tier B is not run for that language and the check exits 2. This counts whole-sentence matches only. A phrase shorter than a sentence that also appears in a transcript is not counted, and NCHLT prompts are mostly short, so a count of zero here says no whole passage sentence or question stem is an NCHLT train prompt, and says nothing about shorter shared phrases.
 
+**Tier B2, FLORES-200 overlap (isiZulu, isiXhosa).** With `--network --flores`, the check reads every row of FLORES-200, dataset `facebook/flores`, configs `zul_Latn` and `xho_Latn`, splits `dev` and `devtest`, from the Hugging Face datasets server `/rows` endpoint with no account and no key, as `scripts/prompt_uniqueness.py` does for its mirror. Each split must return its published row count (997 and 1,012), and the hub revision read before and after the rows must agree, before any figure is given; the report records that revision and the sha256 of the response bytes read per split. It then counts the items whose normalised passage is exactly one run of 1 to 10 consecutive normalised rows of one split, joined with a space, and the passage sentences (split as in tier B) that are exactly one normalised row, per language, with counts and shares. Matching is exact string equality after the normalisation below, never fuzzy. If the server refuses without an account, which it did on 28 December 2026 because `facebook/flores` is gated, both languages are reported as not run with the server's answer, no figure is given, and the check exits 2; no mirror or successor edition is read in its place. Without `--network` it is reported as not run (network measurement); with `--network` alone, as not run (not requested). A passage that is a run of rows has been seen by any model trained on FLORES-200; a passage that is not has only been shown to differ from FLORES-200 as read, which is not evidence that it is unseen.
+
 **Tier B, English.** No corpus is measured. SQuAD 2.0 dev is a public benchmark, so the English half's exposure to public text is 100 per cent by construction, and no corpus measurement changes that.
 
 **Tier C.** Printed in every report: what this check cannot establish.
@@ -69,6 +71,6 @@ The exclusion matters. Question tokens are nearly always a subset of passage tok
 
 - It does not show that any model has or has not seen these items. That is a property of a model's training data. Finding out needs a memorisation probe run against a model, and no such probe is run here or claimed.
 - It does not show the exam is uncontaminated. Every item is a public benchmark row (SQuAD 2.0 dev, Belebele test), so every score on the exam stays an upper bound on the model's ability, as the run manifest's `contamination_note` says.
-- Tier B measures one corpus per language, the NCHLT speech transcripts. Belebele passages come from FLORES-200, which is public and widely redistributed. Overlap with FLORES-200, Wikipedia, web crawls or any other corpus a model could have trained on is not measured.
+- Tier B measures one corpus per language, the NCHLT speech transcripts. Belebele passages come from FLORES-200, which is public and widely redistributed; tier B2 measures overlap with it only when the datasets server serves it without an account. Overlap with Wikipedia, web crawls or any other corpus a model could have trained on is not measured.
 - Zero near duplicates at 0.90 is a statement about that threshold and that token-set method. Paraphrases with different words are not detected.
 - The holdout checks test the manifest's arithmetic and its agreement with the shipped files. They cannot test the held-back items themselves, which are not in this repository.

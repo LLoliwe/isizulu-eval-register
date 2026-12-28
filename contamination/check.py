@@ -3,6 +3,7 @@
 
     python3 contamination/check.py              # tier A only, offline
     python3 contamination/check.py --network    # tier A, plus tier B against the NCHLT train splits
+    python3 contamination/check.py --network --flores   # also tier B2 against FLORES-200
 
 Run from the repository root. Standard library only, Python 3.9 or later, deterministic.
 
@@ -16,12 +17,19 @@ that language that have any normalised passage sentence or normalised question s
 distinct train transcript. The English half is stated separately: SQuAD 2.0 dev is a public benchmark,
 so its exposure is total by construction and no corpus measurement changes that.
 
+Tier B2, with --network --flores, reads the zul_Latn and xho_Latn configs of FLORES-200 (facebook/flores,
+splits dev and devtest) from the Hugging Face datasets server, with no account and no key, the way
+scripts/prompt_uniqueness.py reads its mirror, and counts the exam passages that are verbatim runs of
+consecutive FLORES-200 rows and the passage sentences that are verbatim FLORES-200 rows, on normalised text.
+If the server refuses without an account, or the row counts differ from the published ones, tier B2 is
+reported as not run, with the reason, and no figure. No mirror is substituted.
+
 Tier C is printed in every report: this check cannot tell whether any model saw these items.
 
 Exit status
   0  every check that ran produced a result (findings are results, not failures)
   2  an input failed its sha256 or row count, or a network input could not be read, so its sha256
-     and row count could not be verified; tier B is then reported as not run, with the reason
+     and row count could not be verified; tier B or tier B2 is then reported as not run, with the reason
   3  a check that should pass failed: a detector self test, the manifest's own arithmetic, the run
      manifest's pin on the item file, or item id uniqueness
 
@@ -38,6 +46,9 @@ import re
 import sys
 import time
 import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -57,6 +68,16 @@ AXES = {"en": "en_squad", "zu": "zu_mcq", "xh": "xh_mcq"}
 AXIS_ROWS = {"en_squad": 400, "zu_mcq": 200, "xh_mcq": 200}
 NCHLT = {"zu": "zul", "xh": "xho"}
 
+# Tier B2. FLORES-200 as published by its authors on the Hugging Face hub. The datasets server serves the
+# current revision only, so the hub revision is read before and after the rows and must not change.
+FLORES = {"dataset": "facebook/flores", "configs": {"zu": "zul_Latn", "xh": "xho_Latn"},
+          "splits": {"dev": 997, "devtest": 1012}}
+FLORES_HUB = "https://huggingface.co/api/datasets/{dataset}"
+FLORES_ROWS = "https://datasets-server.huggingface.co/rows?dataset={dataset}&config={config}&split={split}&offset={off}&length={n}"
+FLORES_PAGE = 100
+FLORES_MAX_RUN = 10  # a Belebele passage is a run of at most this many consecutive FLORES-200 rows
+FLORES_TEXT_FIELDS = ("sentence", "text")
+
 # The counts holdout/MANIFEST.md publishes. The parse of the file must return exactly these.
 PUBLISHED_HOLDOUT = {"total": 312, "lang": {"zu": 112, "xh": 200}, "suite": {"belebele": 312},
                      "type": {"mcq4": 312}, "gold": {"A": 70, "B": 94, "C": 77, "D": 71}}
@@ -67,7 +88,8 @@ TOKENS = "tokens are the whitespace-separated words of the normalised text; simi
 MCQ_INSTRUCTION = "Choose A, B, C or D."
 
 TIER_C = ("What this check cannot establish. It measures overlap between files: duplicates inside the "
-          "exam, and shared text between the exam and the NCHLT train transcripts. It cannot tell whether "
+          "exam, shared text between the exam and the NCHLT train transcripts, and, when it can be read, "
+          "shared text between the exam and FLORES-200. It cannot tell whether "
           "any model saw these items, their passages or their answers in training, because that is a "
           "property of a model's training data, which is not available here. Establishing it needs a "
           "memorisation probe run against a model, for example completion or ordering tests on the items; "
@@ -498,6 +520,206 @@ def tier_b(items, network, mod):
     return out, faults
 
 
+# ---------------------------------------------------------------- tier B2
+
+
+class FloresUnavailable(Exception):
+    """FLORES-200 could not be read, or not read whole, without an account."""
+
+
+def http_get(url, tries=4):
+    """The body of one GET, with backoff on 429 as in scripts/prompt_uniqueness.py. No credentials are sent."""
+    req = urllib.request.Request(url, headers={"User-Agent": "isizulu-eval-register contamination/check.py"})
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            body = e.read()[:300].decode("utf-8", "replace")
+            if e.code == 429 and attempt < tries - 1:
+                time.sleep(5 * (attempt + 1))
+                continue
+            raise FloresUnavailable("HTTP %d from %s: %s" % (e.code, url.split("?")[0], body.strip()))
+        except (urllib.error.URLError, OSError) as e:
+            raise FloresUnavailable("%s could not be reached: %s" % (url.split("?")[0], e))
+    raise FloresUnavailable("HTTP 429 from %s after %d tries" % (url.split("?")[0], tries))
+
+
+def flores_hub_revision():
+    url = FLORES_HUB.format(dataset=FLORES["dataset"])
+    try:
+        meta = json.loads(http_get(url))
+    except ValueError as e:
+        raise FloresUnavailable("the hub API at %s did not return JSON: %s" % (url, e))
+    return {"revision": meta.get("sha"), "gated": meta.get("gated"), "private": meta.get("private"),
+            "last_modified": meta.get("lastModified")}
+
+
+def flores_split(config, split):
+    """Every row of one config and split, in row order, with the sha256 of the response bytes read."""
+    digest, rows, total, field = hashlib.sha256(), [], None, None
+    off = 0
+    while total is None or off < total:
+        url = FLORES_ROWS.format(dataset=urllib.parse.quote(FLORES["dataset"], safe=""), config=config,
+                                 split=split, off=off, n=FLORES_PAGE)
+        body = http_get(url)
+        digest.update(body)
+        try:
+            page = json.loads(body)
+        except ValueError as e:
+            raise FloresUnavailable("the datasets server returned a page that is not JSON at offset %d: %s" % (off, e))
+        total = page.get("num_rows_total") if total is None else total
+        got = page.get("rows") or []
+        if total is None or not got:
+            raise FloresUnavailable("the datasets server returned no rows for %s/%s at offset %d" % (config, split, off))
+        for r in got:
+            if r.get("truncated_cells"):
+                raise FloresUnavailable("row %s of %s/%s came back with truncated cells %s, so it cannot be compared "
+                                        "verbatim" % (r.get("row_idx"), config, split, r["truncated_cells"]))
+            cells = r.get("row") or {}
+            if field is None:
+                field = next((f for f in FLORES_TEXT_FIELDS if f in cells), None)
+                if field is None:
+                    raise FloresUnavailable("%s/%s rows carry no text field among %s; fields are %s"
+                                            % (config, split, list(FLORES_TEXT_FIELDS), sorted(cells)))
+            rows.append(cells.get(field) or "")
+        off += len(got)
+        time.sleep(1.0)  # the datasets server rate-limits bursts
+    text = "\n".join(rows).encode("utf-8")
+    return {"rows": rows, "num_rows_total": total, "text_field": field, "pages": -(-total // FLORES_PAGE),
+            "response_bytes_sha256": digest.hexdigest(), "row_text_sha256": hashlib.sha256(text).hexdigest()}
+
+
+def flores_index(splits):
+    """The normalised rows, and every run of 1 to FLORES_MAX_RUN consecutive rows within a split, joined."""
+    row_set, runs = set(), {}
+    for split, rows in sorted(splits.items()):
+        norm = [normalise(t) for t in rows]
+        row_set.update(n for n in norm if n)
+        for i in range(len(norm)):
+            for k in range(1, FLORES_MAX_RUN + 1):
+                if i + k > len(norm):
+                    break
+                runs.setdefault(" ".join(norm[i:i + k]), (split, i, k))
+    runs.pop("", None)
+    return row_set, runs
+
+
+def flores_overlap(items, row_set, runs):
+    passages_hit, sentences_total, sentences_hit, all_sentences, per_item = 0, 0, 0, 0, []
+    distinct = {}
+    for it in items:
+        p = normalise(passage(it))
+        run = runs.get(p)
+        sents = sentences(passage(it))
+        hit = [s in row_set for s in sents]
+        sentences_total += len(sents)
+        sentences_hit += sum(hit)
+        all_sentences += bool(sents) and all(hit)
+        passages_hit += run is not None
+        distinct[p] = run is not None
+        per_item.append({"id": it["id"], "passage_is_run_of_rows": None if run is None else
+                         {"split": run[0], "first_row_idx": run[1], "rows": run[2]},
+                         "sentences": len(sents), "sentences_that_are_rows": sum(hit)})
+    return {"items_whose_passage_is_a_run_of_rows": passages_hit,
+            "distinct_passages": len(distinct), "distinct_passages_that_are_a_run_of_rows": sum(distinct.values()),
+            "passage_sentences": sentences_total, "passage_sentences_that_are_rows": sentences_hit,
+            "items_whose_every_sentence_is_a_row": all_sentences, "per_item": sorted(per_item, key=lambda x: x["id"])}
+
+
+FLORES_MEANING = {
+    "if_rows": ("If a passage is a verbatim run of FLORES-200 rows, then any model trained on FLORES-200, "
+                "or on any corpus that contains it, has seen that passage, and an isiZulu or isiXhosa figure "
+                "on items carrying such passages is a figure about text the model may have seen. The questions, "
+                "options and answers are Belebele's and are not in FLORES-200, so passage exposure does not by "
+                "itself mean the answers were seen."),
+    "if_not_rows": ("If a passage is not a verbatim run of FLORES-200 rows under this normalisation, that "
+                    "establishes only that this copy of the passage differs from the FLORES-200 rows as read; it "
+                    "does not establish that the passage is unseen, because Belebele is itself public, FLORES-200 "
+                    "is widely redistributed, and a model may have seen either, or a near-identical version."),
+}
+
+
+def tier_b2(items, network, requested):
+    method = ("each exam item's passage (its source texts joined) is normalised (%s) and looked up among every "
+              "run of 1 to %d consecutive rows within one split of FLORES-200, each row normalised the same way "
+              "and the run joined with one space; separately, each passage sentence (split after . ! ? followed "
+              "by whitespace, and on newlines, as in tier B) is looked up among the normalised single rows. Both "
+              "are exact string equality after normalisation; no fuzzy match is used. Source: %s, configs %s, "
+              "splits %s, read from the Hugging Face datasets server /rows endpoint without an account or key; "
+              "every split must return its published row count, and the hub revision read before and after the "
+              "rows must agree, before any figure is reported. A sentence the splitter cuts inside a FLORES-200 "
+              "row (for example after an abbreviation) is a fragment and is not a row, so the sentence count is a "
+              "lower bound on sentence exposure; the passage count is not affected by the splitter"
+              % (NORMALISATION, FLORES_MAX_RUN, FLORES["dataset"], sorted(FLORES["configs"].values()),
+                 sorted(FLORES["splits"])))
+    out = {"method": method, "dataset": FLORES["dataset"], "meaning": FLORES_MEANING, "languages": {}}
+    faults = []
+    if not (network and requested):
+        why = ("not run (network measurement): run with --network --flores to read FLORES-200 from the Hugging "
+               "Face datasets server" if not network else
+               "not run (not requested): run with --network --flores to read FLORES-200")
+        for lang, config in sorted(FLORES["configs"].items()):
+            out["languages"][lang] = {"config": config, "items": sum(it["lang"] == lang for it in items), "result": why}
+        return out, faults
+    try:
+        before = flores_hub_revision()
+    except FloresUnavailable as exc:
+        before = {"revision": "not run (%s)" % exc}
+    out["hub_metadata_before"] = before
+    for lang, config in sorted(FLORES["configs"].items()):
+        members = [it for it in items if it["lang"] == lang]
+        entry = {"config": config, "items": len(members), "splits": {}}
+        out["languages"][lang] = entry
+        try:
+            read = {}
+            for split, want in sorted(FLORES["splits"].items()):
+                got = flores_split(config, split)
+                if got["num_rows_total"] != want or len(got["rows"]) != want:
+                    raise FloresUnavailable("%s/%s returned %s rows (%d read), the published split is %d"
+                                            % (config, split, got["num_rows_total"], len(got["rows"]), want))
+                read[split] = got
+        except FloresUnavailable as exc:
+            reason = str(exc)
+            if before.get("gated"):
+                reason += ("; the hub API reports %s at revision %s as gated (%r), which means it cannot be read "
+                           "without a Hugging Face account that has accepted its terms, and this check uses none by "
+                           "design" % (FLORES["dataset"], before.get("revision"), before.get("gated")))
+            entry.pop("splits")
+            entry["result"] = "not run (network measurement): " + reason
+            faults.append("FLORES-200 %s could not be read: %s" % (config, exc))
+            continue
+        for split, got in sorted(read.items()):
+            entry["splits"][split] = {k: got[k] for k in ("num_rows_total", "text_field", "pages",
+                                                          "response_bytes_sha256", "row_text_sha256")}
+        entry["_rows"] = {split: got["rows"] for split, got in read.items()}
+    try:
+        after = flores_hub_revision()
+    except FloresUnavailable as exc:
+        after = {"revision": "not run (%s)" % exc}
+    out["hub_metadata_after"] = after
+    stable = before.get("revision") == after.get("revision") and not str(before.get("revision")).startswith("not run")
+    for lang, entry in sorted(out["languages"].items()):
+        rows = entry.pop("_rows", None)
+        if rows is None:
+            continue
+        if not stable:
+            entry["result"] = ("not run (network measurement): the hub revision of %s was %s before the rows were "
+                               "read and %s after, so the rows cannot be tied to one revision"
+                               % (FLORES["dataset"], before.get("revision"), after.get("revision")))
+            faults.append("FLORES-200 revision could not be pinned for %s" % entry["config"])
+            continue
+        members = [it for it in items if it["lang"] == lang]
+        row_set, runs = flores_index(rows)
+        res = flores_overlap(members, row_set, runs)
+        n = len(members)
+        entry.update(result="measured", revision=before["revision"], normalised_distinct_rows=len(row_set), **res)
+        entry["share_items_whose_passage_is_a_run_of_rows_pct"] = round(100.0 * res["items_whose_passage_is_a_run_of_rows"] / n, 3)
+        entry["share_passage_sentences_that_are_rows_pct"] = round(
+            100.0 * res["passage_sentences_that_are_rows"] / max(1, res["passage_sentences"]), 3)
+    return out, faults
+
+
 # ---------------------------------------------------------------- self test
 
 
@@ -536,23 +758,35 @@ def self_test():
     got, _ = parse_manifest(bad)
     if got is None or sum(got["lang"].values()) == got["total"]:
         failures.append("manifest arithmetic check accepted a language split that does not sum")
-    return {"cases": 11, "failures": failures, "ok": not failures}
+    rows, runs = flores_index({"dev": ["Ngiyabonga kakhulu.", "Umama uyapheka.", "Izulu liyana."]})
+    r = flores_overlap([zu], rows, runs)
+    if r["items_whose_passage_is_a_run_of_rows"] != 1 or r["passage_sentences_that_are_rows"] != 2:
+        failures.append("FLORES-200 passage made of two consecutive rows not detected")
+    rows, runs = flores_index({"dev": ["Ngiyabonga kakhulu.", "Izulu liyana.", "Umama uyapheka."]})
+    r = flores_overlap([zu], rows, runs)
+    if r["items_whose_passage_is_a_run_of_rows"] != 0 or r["passage_sentences_that_are_rows"] != 2:
+        failures.append("FLORES-200 passage counted from rows that are not consecutive, or its sentences missed")
+    rows, runs = flores_index({"dev": ["Akukho lutho lapha.", "Izulu liyana."]})
+    r = flores_overlap([zu], rows, runs)
+    if r["items_whose_passage_is_a_run_of_rows"] or r["passage_sentences_that_are_rows"]:
+        failures.append("FLORES-200 overlap reported where none exists")
+    return {"cases": 14, "failures": failures, "ok": not failures}
 
 
 # ---------------------------------------------------------------- report
 
 
-def build(network):
+def build(network, flores=False):
     status = 0
     inputs, input_faults = verify_inputs()
-    report = {"command": "python3 contamination/check.py" + (" --network" if network else ""),
+    report = {"command": "python3 contamination/check.py" + (" --network" if network else "") + (" --flores" if flores else ""),
               "inputs": inputs, "tier_c_what_this_cannot_establish": TIER_C, "faults": []}
     selft = self_test()
     report["self_test"] = selft
     if input_faults:
         report["faults"] = input_faults
         report["tier_a"] = "not run (an input failed its sha256 or row count)"
-        report["tier_b"] = "not run (an input failed its sha256 or row count)"
+        report["tier_b"] = report["tier_b2_flores"] = "not run (an input failed its sha256 or row count)"
         report["exit_status"] = 2
         return report
     items = load_items()
@@ -561,7 +795,7 @@ def build(network):
         by_axis[AXES[it["lang"]]] = by_axis.get(AXES[it["lang"]], 0) + 1
     if by_axis != AXIS_ROWS:
         report["faults"] = ["axis row counts %s, pinned %s" % (by_axis, AXIS_ROWS)]
-        report["tier_a"] = report["tier_b"] = "not run (axis row counts differ from the pinned ones)"
+        report["tier_a"] = report["tier_b"] = report["tier_b2_flores"] = "not run (axis row counts differ from the pinned ones)"
         report["exit_status"] = 2
         return report
     faults = []
@@ -592,6 +826,11 @@ def build(network):
     report["tier_b"] = tb
     if tb_faults:
         faults += tb_faults
+        status = 2 if status == 0 else status
+    tb2, tb2_faults = tier_b2(items, network, flores)
+    report["tier_b2_flores"] = tb2
+    if tb2_faults:
+        faults += tb2_faults
         status = 2 if status == 0 else status
     report["faults"] = faults
     report["findings"] = findings
@@ -652,6 +891,24 @@ def summary(r):
             else:
                 lines.append("tier B, %s: %s" % (lang, e["result"]))
         lines.append("tier B, en: " + b["english"]["exposure"])
+    b2 = r.get("tier_b2_flores")
+    if isinstance(b2, str):
+        lines.append("tier B2: " + b2)
+    elif b2:
+        for lang, e in sorted(b2["languages"].items()):
+            if e.get("result") == "measured":
+                lines.append("tier B2, %s: %d of %d items (%.3f per cent) have a passage that is a verbatim run of "
+                             "FLORES-200 rows (%d of %d distinct passages); %d of %d passage sentences (%.3f per cent) "
+                             "are verbatim rows; %s %s at revision %s, splits %s"
+                             % (lang, e["items_whose_passage_is_a_run_of_rows"], e["items"],
+                                e["share_items_whose_passage_is_a_run_of_rows_pct"],
+                                e["distinct_passages_that_are_a_run_of_rows"], e["distinct_passages"],
+                                e["passage_sentences_that_are_rows"], e["passage_sentences"],
+                                e["share_passage_sentences_that_are_rows_pct"], b2["dataset"], e["config"],
+                                e["revision"], ", ".join("%s sha256 %s" % (s, v["response_bytes_sha256"])
+                                                         for s, v in sorted(e["splits"].items()))))
+            else:
+                lines.append("tier B2, %s (%s %s): %s" % (lang, b2["dataset"], e["config"], e["result"]))
     for f in r["faults"]:
         lines.append("fault: " + f)
     lines.append("")
@@ -663,13 +920,14 @@ def summary(r):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Contamination check for the 800-item exam.")
     ap.add_argument("--network", action="store_true", help="also run tier B against the NCHLT train splits")
+    ap.add_argument("--flores", action="store_true", help="with --network, also run tier B2 against FLORES-200")
     ap.add_argument("--out", default=DEFAULT_OUT, help="report path, inside contamination/ (default %(default)s)")
     args = ap.parse_args(argv)
     out = os.path.abspath(args.out)
     if os.path.commonpath([out, HERE]) != HERE:
         print("error: --out must be inside %s" % HERE, file=sys.stderr)
         return 2
-    report = build(args.network)
+    report = build(args.network, args.flores)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(report, fh, indent=1, sort_keys=True, ensure_ascii=False)

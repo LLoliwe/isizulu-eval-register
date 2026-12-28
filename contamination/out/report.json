@@ -1,7 +1,10 @@
 {
- "command": "python3 contamination/check.py --network",
- "exit_status": 0,
- "faults": [],
+ "command": "python3 contamination/check.py --network --flores",
+ "exit_status": 2,
+ "faults": [
+  "FLORES-200 xho_Latn could not be read: HTTP 401 from https://datasets-server.huggingface.co/rows: {\"error\":\"The dataset does not exist, or is not accessible without authentication (private or gated). Please check the spelling of the dataset name or retry with authentication.\"}",
+  "FLORES-200 zul_Latn could not be read: HTTP 401 from https://datasets-server.huggingface.co/rows: {\"error\":\"The dataset does not exist, or is not accessible without authentication (private or gated). Please check the spelling of the dataset name or retry with authentication.\"}"
+ ],
  "findings": [
   "holdout/MANIFEST.md gives isiZulu 112 held back; exam/items-800.jsonl holds 200 isiZulu items. The manifest describes the held-back set, not the shipped exam, so exam/README.md's sentence that the exam's counts by language, suite, type and gold letter are given in the manifest does not hold for this field.",
   "holdout/MANIFEST.md gives gold A 70 for the 312 held-back items; the 400 shipped Belebele items in exam/items-800.jsonl carry gold A 94 (isiZulu 47, isiXhosa 47).",
@@ -38,7 +41,7 @@
   }
  },
  "self_test": {
-  "cases": 11,
+  "cases": 14,
   "failures": [],
   "ok": true
  },
@@ -738,5 +741,37 @@
   },
   "method": "each exam item in the language is split into its passage sentences (split after . ! ? and on newlines) and its question stem (the text before the first option line, without the options and without the instruction line); each is normalised (Unicode NFC, case folded, every character in a Unicode punctuation (P*) or symbol (S*) category replaced by a space, whitespace collapsed to one space and trimmed) and looked up among the distinct train transcripts of that language's official NCHLT archive, normalised the same way; an item counts once if any of them is present. The train XML is read by HTTP range request through scripts/nchlt_archive_counts.py, and its recording and distinct-transcript counts must reproduce the published train split before any overlap is reported"
  },
- "tier_c_what_this_cannot_establish": "What this check cannot establish. It measures overlap between files: duplicates inside the exam, and shared text between the exam and the NCHLT train transcripts. It cannot tell whether any model saw these items, their passages or their answers in training, because that is a property of a model's training data, which is not available here. Establishing it needs a memorisation probe run against a model, for example completion or ordering tests on the items; no such probe is run here and none is claimed. A low overlap figure below is not evidence that the exam is uncontaminated: every item comes from a public benchmark (SQuAD 2.0 dev, Belebele test), so every score on it remains an upper bound on that model's ability, as the run manifest's contamination_note says."
+ "tier_b2_flores": {
+  "dataset": "facebook/flores",
+  "hub_metadata_after": {
+   "gated": "auto",
+   "last_modified": "2026-05-29T08:38:45.000Z",
+   "private": false,
+   "revision": "71abf77d8b7beb5cfef59898d6b24d92ab7654fc"
+  },
+  "hub_metadata_before": {
+   "gated": "auto",
+   "last_modified": "2026-05-29T08:38:45.000Z",
+   "private": false,
+   "revision": "71abf77d8b7beb5cfef59898d6b24d92ab7654fc"
+  },
+  "languages": {
+   "xh": {
+    "config": "xho_Latn",
+    "items": 200,
+    "result": "not run (network measurement): HTTP 401 from https://datasets-server.huggingface.co/rows: {\"error\":\"The dataset does not exist, or is not accessible without authentication (private or gated). Please check the spelling of the dataset name or retry with authentication.\"}; the hub API reports facebook/flores at revision 71abf77d8b7beb5cfef59898d6b24d92ab7654fc as gated ('auto'), which means it cannot be read without a Hugging Face account that has accepted its terms, and this check uses none by design"
+   },
+   "zu": {
+    "config": "zul_Latn",
+    "items": 200,
+    "result": "not run (network measurement): HTTP 401 from https://datasets-server.huggingface.co/rows: {\"error\":\"The dataset does not exist, or is not accessible without authentication (private or gated). Please check the spelling of the dataset name or retry with authentication.\"}; the hub API reports facebook/flores at revision 71abf77d8b7beb5cfef59898d6b24d92ab7654fc as gated ('auto'), which means it cannot be read without a Hugging Face account that has accepted its terms, and this check uses none by design"
+   }
+  },
+  "meaning": {
+   "if_not_rows": "If a passage is not a verbatim run of FLORES-200 rows under this normalisation, that establishes only that this copy of the passage differs from the FLORES-200 rows as read; it does not establish that the passage is unseen, because Belebele is itself public, FLORES-200 is widely redistributed, and a model may have seen either, or a near-identical version.",
+   "if_rows": "If a passage is a verbatim run of FLORES-200 rows, then any model trained on FLORES-200, or on any corpus that contains it, has seen that passage, and an isiZulu or isiXhosa figure on items carrying such passages is a figure about text the model may have seen. The questions, options and answers are Belebele's and are not in FLORES-200, so passage exposure does not by itself mean the answers were seen."
+  },
+  "method": "each exam item's passage (its source texts joined) is normalised (Unicode NFC, case folded, every character in a Unicode punctuation (P*) or symbol (S*) category replaced by a space, whitespace collapsed to one space and trimmed) and looked up among every run of 1 to 10 consecutive rows within one split of FLORES-200, each row normalised the same way and the run joined with one space; separately, each passage sentence (split after . ! ? followed by whitespace, and on newlines, as in tier B) is looked up among the normalised single rows. Both are exact string equality after normalisation; no fuzzy match is used. Source: facebook/flores, configs ['xho_Latn', 'zul_Latn'], splits ['dev', 'devtest'], read from the Hugging Face datasets server /rows endpoint without an account or key; every split must return its published row count, and the hub revision read before and after the rows must agree, before any figure is reported. A sentence the splitter cuts inside a FLORES-200 row (for example after an abbreviation) is a fragment and is not a row, so the sentence count is a lower bound on sentence exposure; the passage count is not affected by the splitter"
+ },
+ "tier_c_what_this_cannot_establish": "What this check cannot establish. It measures overlap between files: duplicates inside the exam, shared text between the exam and the NCHLT train transcripts, and, when it can be read, shared text between the exam and FLORES-200. It cannot tell whether any model saw these items, their passages or their answers in training, because that is a property of a model's training data, which is not available here. Establishing it needs a memorisation probe run against a model, for example completion or ordering tests on the items; no such probe is run here and none is claimed. A low overlap figure below is not evidence that the exam is uncontaminated: every item comes from a public benchmark (SQuAD 2.0 dev, Belebele test), so every score on it remains an upper bound on that model's ability, as the run manifest's contamination_note says."
 }
