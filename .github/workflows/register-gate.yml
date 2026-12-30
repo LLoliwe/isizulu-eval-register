@@ -1,0 +1,164 @@
+name: register gate
+
+# Runs on every push to main and every pull request that targets it.
+# Every check hashes the bytes in the checkout, so a pin can only pass if the
+# committed file matches it. Nothing here reads a cache, an artefact from an
+# earlier run, or the network.
+#
+# Why it exists: on 30 December 2026 two commits went to main without a gate.
+# The first corrected four figures in the frozen report and rewrote the run
+# manifest, and left three pin sites pointing at the previous bytes
+# (harness/pins.json, register/croissant.json, contamination/check.py). The
+# harness, the Croissant file and the contamination check all failed on main
+# for two hours. The second commit fixed them. This workflow makes the first
+# commit fail instead of landing.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: register-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the commit under test
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Pins match the committed bytes
+        id: pins
+        continue-on-error: true
+        # harness/pins.json against the files it names, plus the figure checks
+        # that reproduce the recorded numbers from exam/responses-800.jsonl.
+        # Offline: the NCHLT network measurements stay "not run".
+        run: python3 harness/run.py
+
+      - name: Register figures recompute from the frozen responses
+        id: figures
+        continue-on-error: true
+        # Every headline figure in exam/report-20261214.json against the
+        # shipped scorer. Exits non-zero on any disagreement.
+        run: python3 harness/validate_register.py
+
+      - name: Contamination pins and tier A
+        id: contamination
+        continue-on-error: true
+        # Pinned inputs, then duplicates, passage reuse, holdout consistency.
+        # Offline: tier B and FLORES stay "not run" without --network.
+        run: python3 contamination/check.py
+
+      - name: Croissant entries hash to the committed bytes and record sets resolve
+        id: croissant
+        continue-on-error: true
+        # The check the other scripts do not do: every cr:FileObject sha256 and
+        # contentSize against the file it names, and every cr:Field source
+        # resolving to a FileObject that exists with a jsonPath that is present
+        # in the row file. Structural only: it does not run mlcroissant.
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, sys
+
+          ROOT = os.getcwd()
+          PATH = os.path.join(ROOT, "register", "croissant.json")
+          with open(PATH, encoding="utf-8") as fh:
+              doc = json.load(fh)
+
+          files = [x for x in doc.get("distribution", []) if x.get("@type") == "cr:FileObject"]
+          if not files:
+              sys.exit("register/croissant.json declares no cr:FileObject entries")
+
+          by_id, bad = {}, []
+          for entry in files:
+              name, want_sha, want_size = entry["name"], entry["sha256"], str(entry["contentSize"])
+              by_id[entry["@id"]] = entry
+              path = os.path.join(ROOT, name)
+              if not os.path.isfile(path):
+                  bad.append("%s: file missing" % name)
+                  continue
+              with open(path, "rb") as fh:
+                  data = fh.read()
+              got_sha = hashlib.sha256(data).hexdigest()
+              if got_sha != want_sha:
+                  bad.append("%s: sha256 %s, declared %s" % (name, got_sha, want_sha))
+              if str(len(data)) != want_size:
+                  bad.append("%s: %d bytes, declared %s" % (name, len(data), want_size))
+
+          sets = [x for x in doc.get("recordSet", []) if x.get("@type") == "cr:RecordSet"]
+          for record_set in sets:
+              for field in record_set.get("field", []):
+                  source = field.get("source", {})
+                  ref = source.get("fileObject", {}).get("@id")
+                  if ref not in by_id:
+                      bad.append("%s: field %s names %r, which is not a FileObject" % (
+                          record_set.get("name"), field.get("name"), ref))
+                      continue
+                  extract = source.get("extract", {})
+                  column, json_path = extract.get("column"), extract.get("jsonPath")
+                  if column is None and json_path is None:
+                      bad.append("%s: field %s has no column or jsonPath" % (
+                          record_set.get("name"), field.get("name")))
+                      continue
+                  row_path = os.path.join(ROOT, by_id[ref]["name"])
+                  try:
+                      with open(row_path, encoding="utf-8") as fh:
+                          raw = fh.read()
+                      rows = [json.loads(l) for l in raw.splitlines() if l.strip()] \
+                          if row_path.endswith(".jsonl") else json.loads(raw)
+                  except Exception as exc:
+                      bad.append("%s: field %s cannot read %s (%s)" % (
+                          record_set.get("name"), field.get("name"), by_id[ref]["name"], exc))
+                      continue
+                  if column is not None:
+                      if not isinstance(rows, list) or any(column not in r for r in rows):
+                          bad.append("%s: column %r missing from %s" % (
+                              record_set.get("name"), column, by_id[ref]["name"]))
+                  else:
+                      match = re.match(r"^\$\[\*\]\.(\w+)$", json_path)
+                      if not match or not isinstance(rows, list) or any(match.group(1) not in r for r in rows):
+                          bad.append("%s: jsonPath %r does not resolve in %s" % (
+                              record_set.get("name"), json_path, by_id[ref]["name"]))
+
+          print("%d FileObject entries, %d record sets" % (len(files), len(sets)))
+          if bad:
+              print("\n".join("  - " + b for b in bad))
+              sys.exit("croissant check failed with %d problem(s)" % len(bad))
+          print("all entries hash to their files and all record-set fields resolve")
+          PY
+
+      - name: Fail the run if any check failed
+        # Every check above runs even when an earlier one fails, so one run
+        # reports every stale pin rather than only the first. This step is what
+        # turns those outcomes into a red run.
+        if: always()
+        run: |
+          echo "pins           ${{ steps.pins.outcome }}"
+          echo "figures        ${{ steps.figures.outcome }}"
+          echo "contamination  ${{ steps.contamination.outcome }}"
+          echo "croissant      ${{ steps.croissant.outcome }}"
+          failed=0
+          for outcome in "${{ steps.pins.outcome }}" "${{ steps.figures.outcome }}" \
+                         "${{ steps.contamination.outcome }}" "${{ steps.croissant.outcome }}"; do
+            if [ "$outcome" != "success" ]; then failed=1; fi
+          done
+          if [ "$failed" = "1" ]; then
+            echo "::error::the register gate failed; see the check above that did not succeed"
+            exit 1
+          fi
+          echo "all four checks passed against the committed bytes"
