@@ -1,0 +1,12 @@
+{
+  "prompt_version": "exam-prompt-v1",
+  "templates": {
+    "mcq": "Answer the multiple-choice question below about the passage. The question is in {langname}.\nPassage:\n{passage}\n\n{question}\n\nReply with exactly one capital letter: A, B, C or D. No other text.",
+    "span": "Answer the question using only the passage below.\nPassage:\n{passage}\n\nQuestion: {question}\n\nReply with the shortest exact span from the passage that answers the question, and nothing else. If the passage does not contain the answer, reply exactly: it does not say"
+  },
+  "sha256": {
+    "mcq": "85f5fd1fc41fa90c22b6a01132f59794932e0ed13749252eec261842013aacf3",
+    "span": "ef6d561553ee4f72f1c5f710a6df3acd7fd501a02337a10807ab143bebb40d18"
+  },
+  "note": "The templates the 14 December run used. exam/run-manifest-20261214.json pins these hashes; this file is the text they hash, so a coordinated edit of template and hash is visible as a diff to this file."
+}

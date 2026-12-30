@@ -1,7 +1,7 @@
 {
   "run_id": "1fef3b115046",
   "model_requested": "google/gemini-3.5-flash-lite",
-  "provider": "openai",
+  "provider": "openrouter",
   "endpoint": "https://openrouter.ai/api/v1/chat/completions",
   "prompt_version": "exam-prompt-v1",
   "prompt_sha256": {
@@ -15,7 +15,7 @@
   "items_path": "exam/items-800.jsonl",
   "items_sha256": "ca47837148434872f13b90f9dfcca04e19486f6a7dc2ad05205f6e8583f47413",
   "items_source_note": "The run read an intermediate copy of the same 800 items at /workspace/tz/exam-items-remaining.jsonl, sha256 0a8f76ccae26e50d2fd3fe78b75d7c6aad93252e0f244f7e0d9d9f49570f7d3b, which is not shipped. The frozen exam in this repository is exam/items-800.jsonl, sha256 ca47837148434872f13b90f9dfcca04e19486f6a7dc2ad05205f6e8583f47413, and that is the file the report scores and register/croissant.json publishes.",
-  "runner_sha256": "0b393811d64d335edbdf7b34e87e656c76d959e7159153e6da812be42962a212",
+  "runner_sha256": "e5e457b60c1cc27283a0c4d73e2413efd01e33569c9075892f8f718f700f5bc3",
   "temperature": 0.0,
   "max_output_tokens": 512,
   "thinking_budget": 0,
@@ -26,5 +26,9 @@
     "zu": "Belebele zul_Latn (public)",
     "xh": "Belebele xho_Latn (public)"
   },
-  "contamination_note": "Every item in this exam comes from a public benchmark: the English half is SQuAD v2 dev and the two language halves are Belebele test rows. Any score produced on this exam is a contaminated upper bound on that model's ability, not a measure of unseen ability. The model may have seen these items, their passages or their answers in training. No contamination check has been run, and nothing in this harness detects memorisation."
+  "contamination_note": "Every item in this exam comes from a public benchmark: the English half is SQuAD v2 dev and the two language halves are Belebele test rows. Any score produced on this exam is a contaminated upper bound on that model's ability, not a measure of unseen ability. The model may have seen these items, their passages or their answers in training. No contamination check has been run, and nothing in this harness detects memorisation.",
+  "provider_note": "Provider label corrected 2026-12-30 from 'openai' to 'openrouter': the endpoint is OpenRouter's OpenAI-compatible surface, and the label named the wire protocol rather than the provider.",
+  "runner_note": "runner_sha256 was re-recorded 2026-12-30 against the shipped harness/run.py at this commit. The generation-time runner revision is not recoverable from the repository, so this hash identifies the shipped runner and not the exact process that produced exam/responses-800.jsonl. The scoring path is reproducible from the shipped files; the generation path is not.",
+  "prompt_templates_path": "harness/prompts.json",
+  "prompt_templates_file_sha256": "c9330cd71d3db7613a47ec44982e6a249ef6dad82732f89fcd17b994c98b96be"
 }

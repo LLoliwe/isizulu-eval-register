@@ -1,21 +1,21 @@
 {
   "axes": {
     "en_squad": {
-      "corrected_kappa": 0.608,
+      "corrected_kappa": 0.61,
       "detail": {
         "ans": 200,
         "ans_answered": 200,
         "correct": 322,
         "decided": 373,
         "em": 149,
-        "f1": 171.10695304695307,
+        "f1": 170.66389128415443,
         "missing": 0,
         "refused_unans": 173,
         "unans": 200,
         "unans_answered": 200,
         "undecided": 27
       },
-      "floor": 0.5025,
+      "floor": 0.5,
       "floor_basis": "refuse every item",
       "kappa_ci95": [
         0.5327,
@@ -26,7 +26,8 @@
       "partial_axis": false,
       "raw_score": 0.805,
       "scored": 400,
-      "undecided": 27
+      "undecided": 27,
+      "floor_derivation": "Computed by harness/score_exam.py: a refuse-every-item strategy scores 200 of 400 items. The previously recorded 0.5025 had no recorded derivation and the shipped scorer cannot produce it."
     },
     "xh_mcq": {
       "corrected_kappa": 0.7998,
@@ -85,9 +86,28 @@
       "undecided": 6
     }
   },
-  "composite_kappa": 0.7034,
-  "composite_note": "unweighted mean of the per-axis kappas, reported only as a summary",
+  "composite_kappa": 0.704051,
+  "composite_note": "unweighted mean of the per-axis kappas, reported only as a summary. Computed from the kappas as derived by harness/score_exam.py before rounding, so the value is reproducible from the scorer rather than from the rounded figures printed per axis.",
   "items_path": "/downloads/exam_v4a_frozen_20261211.jsonl",
   "items_sha256": "ca47837148434872f13b90f9dfcca04e19486f6a7dc2ad05205f6e8583f47413",
-  "n_responses": 800
+  "n_responses": 800,
+  "corrections_2026_12_30": {
+    "why": "harness/validate_register.py (built by fo, 30 Dec 2026) recomputed every headline figure from exam/responses-800.jsonl through harness/score_exam.py. Four disagreed. Each was corrected to the value the frozen responses support rather than the checker being adjusted.",
+    "en_floor": {
+      "was": 0.5025,
+      "now": 0.5
+    },
+    "en_corrected_kappa": {
+      "was": 0.608,
+      "now": 0.61
+    },
+    "en_detail_f1": {
+      "was": 171.10695304695307,
+      "now": 170.66389128415443
+    },
+    "composite_kappa": {
+      "was": 0.7034,
+      "now": 0.704051
+    }
+  }
 }
