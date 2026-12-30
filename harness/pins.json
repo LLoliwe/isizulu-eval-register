@@ -30,7 +30,7 @@
         "items_sha256": "ca47837148434872f13b90f9dfcca04e19486f6a7dc2ad05205f6e8583f47413"
       },
       "rows": null,
-      "sha256": "450d9e3c28bf0ff496c0ebb9d8dabcfa08def91b7a3dc78508b8dc10a9d71be3",
+      "sha256": "3a45473c5f66d3c17a267f1728ae83ed7a322a87bb5a9af6ef962f0c82a49aa6",
       "tolerance": {
         "exact": 0
       }
@@ -65,11 +65,11 @@
         "axes": {
           "en_squad": {
             "correct": 322,
-            "corrected_kappa": 0.608,
+            "corrected_kappa": 0.61,
             "decided": 373,
             "em": 149,
-            "f1": 171.10695304695307,
-            "floor": 0.5025,
+            "f1": 170.66389128415443,
+            "floor": 0.5,
             "floor_basis": "refuse every item",
             "kappa_ci95": [
               0.5327,
@@ -118,11 +118,11 @@
             "undecided": 6
           }
         },
-        "composite_kappa": 0.7034,
+        "composite_kappa": 0.704051,
         "items_sha256": "ca47837148434872f13b90f9dfcca04e19486f6a7dc2ad05205f6e8583f47413"
       },
       "rows": null,
-      "sha256": "dc4ae5ea90957e9c15a00123c343a417053891e87e6c364a3946e792678f2647",
+      "sha256": "8c3c3fdfb512428d6b3e7566beac9ac3e9d0c67335aac688c2452719914edfc0",
       "tolerance": {
         "ci": 0.01,
         "counts": 0,

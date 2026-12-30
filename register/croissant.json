@@ -266,8 +266,8 @@
       "name": "exam/report-20261214.json",
       "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/exam/report-20261214.json",
       "encodingFormat": "application/json",
-      "contentSize": "2085",
-      "sha256": "dc4ae5ea90957e9c15a00123c343a417053891e87e6c364a3946e792678f2647"
+      "contentSize": "3100",
+      "sha256": "8c3c3fdfb512428d6b3e7566beac9ac3e9d0c67335aac688c2452719914edfc0"
     },
     {
       "@type": "cr:FileObject",
@@ -284,8 +284,8 @@
       "name": "exam/run-manifest-20261214.json",
       "contentUrl": "https://github.com/LLoliwe/isizulu-eval-register/blob/main/exam/run-manifest-20261214.json",
       "encodingFormat": "application/json",
-      "contentSize": "2381",
-      "sha256": "450d9e3c28bf0ff496c0ebb9d8dabcfa08def91b7a3dc78508b8dc10a9d71be3"
+      "contentSize": "3129",
+      "sha256": "3a45473c5f66d3c17a267f1728ae83ed7a322a87bb5a9af6ef962f0c82a49aa6"
     },
     {
       "@type": "cr:FileObject",

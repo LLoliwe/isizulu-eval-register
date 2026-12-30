@@ -60,7 +60,7 @@ JACCARD = 0.90
 # than reporting figures about it.
 INPUTS = {
     "exam/items-800.jsonl": {"sha256": "ca47837148434872f13b90f9dfcca04e19486f6a7dc2ad05205f6e8583f47413", "rows": 800},
-    "exam/run-manifest-20261214.json": {"sha256": "450d9e3c28bf0ff496c0ebb9d8dabcfa08def91b7a3dc78508b8dc10a9d71be3", "rows": None},
+    "exam/run-manifest-20261214.json": {"sha256": "3a45473c5f66d3c17a267f1728ae83ed7a322a87bb5a9af6ef962f0c82a49aa6", "rows": None},
     "holdout/MANIFEST.md": {"sha256": "e073f50deecd0a1f1747ab3ff2cfe1cde825c05d1773f9e0bec8ce9a8028df0a", "rows": None},
     "scripts/nchlt_archive_counts.py": {"sha256": "a93d553f3f87199f99a221dff28cc6ace192e6c0bd387a51dcf889d7d2358cfd", "rows": None},
 }
